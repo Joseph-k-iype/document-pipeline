@@ -26,6 +26,12 @@ class _SDKExtractor:
         self.client, self.admission = client, admission
 
     async def extract(self, document, ontology=None, *, context, scope=None):
+        result = await self.extract_result(document, ontology, context=context, scope=scope)
+        return result.as_candidate_set()
+
+    async def extract_result(self, document, ontology=None, *, context, scope=None):
+        """Keep the complete SDK outcome for host artifact acceptance."""
+
         def authorize(**kwargs):
             if self.admission:
                 self.admission()
@@ -54,7 +60,7 @@ class _SDKExtractor:
             policy=policy,
             context=execution,
         )
-        return result.as_candidate_set()
+        return result
 
 
 def configured_extractor(
@@ -83,3 +89,82 @@ def configured_extractor(
             monitor=getattr(runtime, "monitor", None),
         )
     )
+
+
+def load_accepted_extraction(runtime, payload, admission):
+    """Reload linked immutable artifacts under current host permission.
+
+    Legacy accepted candidates have no rich artifact and remain readable. SDK
+    outcomes must agree with the persisted compatibility projection exactly.
+    """
+    from entity_extract.models import ExtractionResult
+
+    from ..errors import EvidenceIntegrityError
+    from ..intelligence.extraction import CandidateAssertionSet
+    from .artifacts import ArtifactRef
+
+    admission()
+    candidate = CandidateAssertionSet.model_validate_json(
+        runtime.artifacts.get(ArtifactRef.model_validate(payload["artifact"]))
+    )
+    rich = None
+    if payload.get("sdk_result_artifact"):
+        rich = ExtractionResult.model_validate_json(
+            runtime.artifacts.get(ArtifactRef.model_validate(payload["sdk_result_artifact"]))
+        )
+        if rich.as_candidate_set() != candidate or payload.get("metadata_ids") != [
+            record.id for record in rich.metadata.records
+        ]:
+            raise EvidenceIntegrityError("Accepted extraction artifacts disagree")
+    admission()
+    return candidate, rich
+
+
+def accept_extraction_output(runtime, key, payload, principal, *, admission, parents):
+    """Accept one linked artifact pair using the existing host ledger CAS.
+
+    A competing producer may win. Always return that persisted winner, including
+    its SDK metadata association, and keep any losing attempts in their own runs.
+    """
+    from ..errors import ConflictError, ValidationFailure
+    from .artifacts import ArtifactRef
+
+    for name in ("artifact", "sdk_result_artifact"):
+        if payload.get(name):
+            ref = ArtifactRef.model_validate(payload[name])
+            if ref.key.split("/", 1)[0] != principal.tenant_id:
+                raise ValidationFailure("Extraction artifact belongs to another tenant")
+    proposed, proposed_rich = load_accepted_extraction(runtime, payload, admission)
+    try:
+        runtime._save(
+            "extraction",
+            key,
+            payload,
+            principal,
+            expected_revision=0,
+            parents=parents,
+        )
+    except ConflictError:
+        if getattr(runtime._execution, "claim", None) is not None:
+            runtime._check_execution()
+    admission()
+    winner = runtime.ledger.get("extraction", key, tenant=principal.tenant_id)
+    if winner is None:
+        raise ConflictError("No accepted extraction output is available")
+    accepted, accepted_rich = load_accepted_extraction(runtime, winner["payload"], admission)
+    if (
+        accepted.document_generation_id,
+        accepted.ontology_version_id,
+        accepted.model,
+        accepted.extraction_scope,
+    ) != (
+        proposed.document_generation_id,
+        proposed.ontology_version_id,
+        proposed.model,
+        proposed.extraction_scope,
+    ) or (
+        proposed_rich is not None
+        and (accepted_rich is None or proposed_rich.fingerprint != accepted_rich.fingerprint)
+    ):
+        raise ValidationFailure("Accepted extraction identity was reused with different inputs")
+    return winner["payload"]

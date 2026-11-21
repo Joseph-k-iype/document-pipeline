@@ -158,7 +158,7 @@ class DocumentStageRunner:
             envelope = json.loads(runtime.artifacts.get(receipt.artifact))
             self._output_policy(envelope, job, principal, request.stage)
             # Verify all immutable result/candidate dependencies before reuse.
-            for dependency in ["result", "candidate_artifact"]:
+            for dependency in ["result", "candidate_artifact", "sdk_result_artifact"]:
                 if envelope.get(dependency):
                     runtime.artifacts.get(ArtifactRef.model_validate(envelope[dependency]))
             self._admit(request, principal)
@@ -757,6 +757,7 @@ class DocumentStageRunner:
         metadata = envelope["metadata"]
         context = ProcessingContext.model_validate(job["context"])
         accepted = None
+        rich_links = {}
         if job.get("allow_external_requested", context.allow_external_processing):
             if runtime.provider is None:
                 raise CapabilityUnavailableError(
@@ -764,7 +765,6 @@ class DocumentStageRunner:
                 )
             from ..intelligence.extraction import (
                 EXTRACTION_CACHE_VERSION,
-                CandidateAssertionSet,
             )
             from .extraction_cache import AcceptedExtractionOutputs
 
@@ -795,7 +795,12 @@ class DocumentStageRunner:
             extraction_document = result.document.model_copy(
                 update={"generation_id": metadata["processing_generation"]}
             )
-            from .extraction import configured_extractor, extraction_identity
+            from .extraction import (
+                accept_extraction_output,
+                configured_extractor,
+                extraction_identity,
+                load_accepted_extraction,
+            )
 
             profile_identity = extraction_identity(runtime, job)
             cache_id = identifier(
@@ -819,9 +824,12 @@ class DocumentStageRunner:
             cached = runtime.ledger.get("extraction", cache_id, tenant=claim["tenant"])
             if cached:
                 accepted = ArtifactRef.model_validate(cached["payload"]["artifact"])
-                candidate = CandidateAssertionSet.model_validate_json(
-                    runtime.artifacts.get(accepted)
-                )
+                candidate, _ = load_accepted_extraction(runtime, cached["payload"], guarded.check)
+                rich_links = {
+                    key: cached["payload"][key]
+                    for key in ("sdk_result_artifact", "metadata_ids")
+                    if key in cached["payload"]
+                }
             else:
                 from entity_extract.ledger import LedgerMetadataStore
 
@@ -836,29 +844,47 @@ class DocumentStageRunner:
                     authorize=metadata_access,
                     claim=getattr(runtime._execution, "claim", None),
                 )
-                candidate = asyncio.run(
-                    configured_extractor(
-                        runtime,
-                        guarded,
-                        runtime.ontologies,
-                        job=job,
-                        metadata_store=extraction_metadata,
-                        **extraction_options.model_dump(),
-                        allow_partial_results=True,
-                        accepted_outputs=AcceptedExtractionOutputs(
-                            runtime.ledger,
-                            runtime.artifacts,
-                            principal,
-                            claim=getattr(runtime._execution, "claim", None),
-                            admission=guarded.check,
-                        ),
-                        context_retriever=(
-                            runtime.ontology_service.retriever(bundle, principal)
-                            if bundle
-                            else None
-                        ),
-                    ).extract(extraction_document, bundle, context=context, scope=scope)
+                extractor = configured_extractor(
+                    runtime,
+                    guarded,
+                    runtime.ontologies,
+                    job=job,
+                    metadata_store=extraction_metadata,
+                    **extraction_options.model_dump(),
+                    allow_partial_results=True,
+                    accepted_outputs=AcceptedExtractionOutputs(
+                        runtime.ledger,
+                        runtime.artifacts,
+                        principal,
+                        claim=getattr(runtime._execution, "claim", None),
+                        admission=guarded.check,
+                    ),
+                    context_retriever=(
+                        runtime.ontology_service.retriever(bundle, principal) if bundle else None
+                    ),
                 )
+                if hasattr(extractor, "extract_result"):
+                    rich = asyncio.run(
+                        extractor.extract_result(
+                            extraction_document, bundle, context=context, scope=scope
+                        )
+                    )
+                    rich_ref = runtime.artifacts.put(
+                        rich.model_dump_json().encode(),
+                        tenant_id=claim["tenant"],
+                        kind="extraction-results",
+                        content_type="application/json",
+                    )
+                    guarded.check()
+                    rich_links = {
+                        "sdk_result_artifact": rich_ref.model_dump(),
+                        "metadata_ids": [record.id for record in rich.metadata.records],
+                    }
+                    candidate = rich.as_candidate_set()
+                else:
+                    candidate = asyncio.run(
+                        extractor.extract(extraction_document, bundle, context=context, scope=scope)
+                    )
                 accepted = runtime.artifacts.put(
                     candidate.model_dump_json().encode(),
                     tenant_id=claim["tenant"],
@@ -867,17 +893,26 @@ class DocumentStageRunner:
                 )
                 guarded.check()
                 if candidate.complete:
-                    runtime._save(
-                        "extraction",
+                    winner = accept_extraction_output(
+                        runtime,
                         cache_id,
                         {
                             "artifact": accepted.model_dump(),
                             "model": candidate.model,
                             "ontology_version": ontology_version,
+                            **rich_links,
                         },
                         principal,
+                        admission=guarded.check,
                         parents=[p for p in [result.document.generation_id, ontology_version] if p],
                     )
+                    candidate, _ = load_accepted_extraction(runtime, winner, guarded.check)
+                    accepted = ArtifactRef.model_validate(winner["artifact"])
+                    rich_links = {
+                        key: winner[key]
+                        for key in ("sdk_result_artifact", "metadata_ids")
+                        if key in winner
+                    }
             guarded.check()
             runtime._save(
                 "candidates",
@@ -890,6 +925,7 @@ class DocumentStageRunner:
                     "processing_generation": extraction_document.generation_id,
                     "model": candidate.model,
                     "usage": candidate.usage,
+                    **rich_links,
                 },
                 principal,
                 parents=[p for p in [result.chunks.generation_id, ontology_version] if p],
@@ -903,6 +939,7 @@ class DocumentStageRunner:
                 window_manifest=[w.model_dump() for w in candidate.window_manifest],
                 extraction_complete=candidate.complete,
                 extraction_mode=candidate.extraction_mode,
+                **rich_links,
             )
             if not candidate.complete:
                 metadata["status"] = "partial"
@@ -914,6 +951,7 @@ class DocumentStageRunner:
                 **envelope,
                 "metadata": metadata,
                 "candidate_artifact": accepted.model_dump() if accepted else None,
+                **rich_links,
             },
             [],
             "integrate",
