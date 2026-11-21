@@ -14,6 +14,15 @@ The helper supplies configured PostgreSQL privately. Skips are graph integration
 cases requiring explicit graph test configuration. No unrelated untracked files
 were staged. ARCH-01 is closed; ARCH-02 and ARCH-05 still await ARCH-04.
 
+## Graph adapter baseline after ARCH-04
+
+`ENTITY_EXTRACT_INTEGRATION=1 .venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests/test_graph_backends.py -q`
+— **6 passed**, against the existing local FalkorDB endpoint and an isolated
+Neo4j 5.26.0 Community container. Each case creates and removes its own namespace.
+These checks establish adapter compatibility before ARCH-05; materialization
+recovery must be rechecked after that ticket. The temporary Neo4j instance has
+usage reporting disabled and is removed at final cleanup.
+
 
 ## ARCH-03 — rich accepted runtime outcomes
 
