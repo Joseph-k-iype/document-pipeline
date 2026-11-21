@@ -1,12 +1,16 @@
 """Deterministic labeled-set evaluation; no model-generated gold or provider calls."""
 
-from chunk_embed.audit import AuditSession
-from chunk_embed.provenance import ExecutionContext
+from typing import Any
 
+from chunk_embed.audit import AuditSession
+from chunk_embed.contracts import Contract
+from chunk_embed.provenance import ExecutionContext, ProvenanceBundle
+from pydantic import Field
+
+from .errors import ConflictError
 from .identity import identifier
 from .lifecycle import LifecycleResult
 from .metadata import EvalRun, MetadataBundle, MetricDefinition, MetricResult
-from .storage import revision
 
 
 def evaluate_sets(
@@ -79,10 +83,20 @@ def evaluate_sets(
     )
 
 
+class ScoredObservation(Contract):
+    """A host-observed score with optional actual governed judge evidence."""
+
+    value: float
+    denominator: int = Field(ge=0)
+    failures: int = Field(default=0, ge=0)
+    provenance: ProvenanceBundle | None = None
+    metadata: MetadataBundle | None = None
+
+
 class EvaluationClient:
     """Versioned host scorers. Call separately for extraction, retrieval and answers.
 
-    Scorers return (value, denominator, failures), not unrestricted judgment text.
+    Scorers return (value, denominator, failures) or a typed ScoredObservation.
     External/model judges belong in a governed host scorer that records its calls.
     """
 
@@ -111,11 +125,35 @@ class EvaluationClient:
             raise SecurityPolicyError("Evaluation requires current host authority")
         session = AuditSession(context, sink=self.sink)
         try:
-            results, definitions = [], []
+            results: list[MetricResult] = []
+            definitions: list[MetricDefinition] = []
+            imported: dict[str, Any] = {}
             for definition, scorer in self.metrics:
                 if definition.tenant_id not in (None, context.tenant_id):
                     raise SecurityPolicyError("Metric crosses tenant scope")
-                value, denominator, failures = scorer(predicted, labeled)
+                observed = scorer(predicted, labeled)
+                if isinstance(observed, ScoredObservation):
+                    observed = ScoredObservation.model_validate(observed.model_dump())
+                    if (
+                        observed.provenance is not None or observed.metadata is not None
+                    ) and self.authorize("import_scorer_evidence", observed) is not True:
+                        raise SecurityPolicyError("Scorer evidence access denied")
+                    if observed.provenance is not None:
+                        session.import_provenance(observed.provenance)
+                    if observed.metadata is not None:
+                        for record in observed.metadata.records:
+                            if record.tenant_id not in (None, context.tenant_id):
+                                raise SecurityPolicyError("Scorer metadata crosses tenant scope")
+                            if record.id in imported and imported[record.id] != record:
+                                raise ConflictError("Immutable scorer metadata conflicts")
+                            imported[record.id] = record
+                    value, denominator, failures = (
+                        observed.value,
+                        observed.denominator,
+                        observed.failures,
+                    )
+                else:
+                    value, denominator, failures = observed
                 results.append(
                     MetricResult(
                         metric_id=definition.id,
@@ -142,12 +180,17 @@ class EvaluationClient:
                 state="partial" if any(r.failures for r in results) else "complete",
                 annotations={"evaluation_category": category},
             )
-            metadata = MetadataBundle(records=(*definitions, run))
+            for definition in definitions:
+                if definition.id in imported and imported[definition.id] != definition:
+                    raise ConflictError("Immutable metric metadata conflicts")
+                imported[definition.id] = definition
+            if run.id in imported:
+                raise ConflictError("Evaluation identity conflicts with scorer metadata")
+            metadata = MetadataBundle(records=(*imported.values(), run))
             if self.authorize("accept_evaluation", target_ref) is not True:
                 raise SecurityPolicyError("Evaluation acceptance denied")
             if self.store:
-                for record in metadata.records:
-                    self.store.put(record, expected_revision=revision(record) - 1)
+                self.store.put_bundle(metadata)
             session.event(
                 "evaluation.completed",
                 subject_id=run.id,
