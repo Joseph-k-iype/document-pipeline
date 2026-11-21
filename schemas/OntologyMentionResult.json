@@ -1,0 +1,292 @@
+{
+  "$defs": {
+    "ExtractionScope": {
+      "additionalProperties": false,
+      "description": "An exact asserted-class selection; None permits all pinned classes.",
+      "properties": {
+        "class_uris": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 2000,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Class Uris"
+        }
+      },
+      "title": "ExtractionScope",
+      "type": "object"
+    },
+    "OntologyLexicalMention": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "block_id": {
+          "title": "Block Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "surface": {
+          "minLength": 1,
+          "title": "Surface",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/OntologyMentionCandidate"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Candidates",
+          "type": "array"
+        },
+        "ambiguous": {
+          "title": "Ambiguous",
+          "type": "boolean"
+        },
+        "resolution": {
+          "const": "unresolved",
+          "default": "unresolved",
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "block_id",
+        "start",
+        "end",
+        "quote",
+        "surface",
+        "candidates",
+        "ambiguous"
+      ],
+      "title": "OntologyLexicalMention",
+      "type": "object"
+    },
+    "OntologyMentionCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "class",
+            "property",
+            "instance",
+            "skos_concept"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "class_uris": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Class Uris",
+          "type": "array"
+        },
+        "alias": {
+          "minLength": 1,
+          "title": "Alias",
+          "type": "string"
+        },
+        "label_predicate": {
+          "title": "Label Predicate",
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "graph_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Graph Name"
+        }
+      },
+      "required": [
+        "uri",
+        "kind",
+        "alias",
+        "label_predicate"
+      ],
+      "title": "OntologyMentionCandidate",
+      "type": "object"
+    },
+    "OntologyMentionDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "alias_budget",
+            "alias_length_budget",
+            "lexicon_budget",
+            "text_budget",
+            "match_budget",
+            "candidate_budget",
+            "work_budget",
+            "excluded_blocks"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 200,
+          "title": "Message",
+          "type": "string"
+        },
+        "count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "OntologyMentionDiagnostic",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "document_generation_id": {
+      "title": "Document Generation Id",
+      "type": "string"
+    },
+    "ontology_version_id": {
+      "title": "Ontology Version Id",
+      "type": "string"
+    },
+    "extraction_scope": {
+      "$ref": "#/$defs/ExtractionScope"
+    },
+    "matcher": {
+      "const": "ontology-char-trie-v1",
+      "default": "ontology-char-trie-v1",
+      "title": "Matcher",
+      "type": "string"
+    },
+    "options_digest": {
+      "title": "Options Digest",
+      "type": "string"
+    },
+    "lexicon_digest": {
+      "title": "Lexicon Digest",
+      "type": "string"
+    },
+    "unicode_version": {
+      "title": "Unicode Version",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "complete",
+        "partial"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "mentions": {
+      "items": {
+        "$ref": "#/$defs/OntologyLexicalMention"
+      },
+      "title": "Mentions",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/OntologyMentionDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "scanned_codepoints": {
+      "minimum": 0,
+      "title": "Scanned Codepoints",
+      "type": "integer"
+    },
+    "scanned_utf8_bytes": {
+      "minimum": 0,
+      "title": "Scanned Utf8 Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "document_generation_id",
+    "ontology_version_id",
+    "extraction_scope",
+    "options_digest",
+    "lexicon_digest",
+    "unicode_version",
+    "state",
+    "complete",
+    "mentions",
+    "diagnostics",
+    "scanned_codepoints",
+    "scanned_utf8_bytes"
+  ],
+  "title": "OntologyMentionResult",
+  "type": "object"
+}

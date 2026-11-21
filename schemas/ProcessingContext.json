@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "tenant_id": {
+      "minLength": 1,
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "workspace_id": {
+      "minLength": 1,
+      "title": "Workspace Id",
+      "type": "string"
+    },
+    "source_policy_ref": {
+      "minLength": 1,
+      "title": "Source Policy Ref",
+      "type": "string"
+    },
+    "actor_id": {
+      "default": "local-operator",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "corpus_id": {
+      "default": "default",
+      "title": "Corpus Id",
+      "type": "string"
+    },
+    "classification": {
+      "default": "internal",
+      "title": "Classification",
+      "type": "string"
+    },
+    "allow_external_processing": {
+      "default": false,
+      "title": "Allow External Processing",
+      "type": "boolean"
+    },
+    "allowed_models": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Models",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "workspace_id",
+    "source_policy_ref"
+  ],
+  "title": "ProcessingContext",
+  "type": "object"
+}

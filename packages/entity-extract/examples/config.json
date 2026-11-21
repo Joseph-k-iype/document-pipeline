@@ -1,0 +1,17 @@
+{
+  "strategy": "agentic_deep",
+  "ontology_mode": "guidance",
+  "window_chars": 10000,
+  "window_bytes": 40000,
+  "max_document_chars": 128000,
+  "max_document_bytes": 512000,
+  "max_windows": 64,
+  "concurrency": 2,
+  "deadline_seconds": 300,
+  "max_calls": 128,
+  "request_timeout_seconds": 60,
+  "max_attempts": 2,
+  "max_repairs": 1,
+  "allow_partial": false,
+  "prompt_revision": "source-claims-v1"
+}

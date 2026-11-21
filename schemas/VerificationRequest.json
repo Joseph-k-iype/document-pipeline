@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "assertion_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Assertion Ids"
+    },
+    "allow_external_processing": {
+      "default": false,
+      "title": "Allow External Processing",
+      "type": "boolean"
+    },
+    "max_calls": {
+      "default": 20,
+      "maximum": 200,
+      "minimum": 1,
+      "title": "Max Calls",
+      "type": "integer"
+    },
+    "deadline_seconds": {
+      "default": 120,
+      "exclusiveMinimum": 0,
+      "maximum": 3600,
+      "title": "Deadline Seconds",
+      "type": "number"
+    },
+    "max_input_codepoints": {
+      "default": 24000,
+      "exclusiveMinimum": 0,
+      "maximum": 48000,
+      "title": "Max Input Codepoints",
+      "type": "integer"
+    },
+    "max_input_bytes": {
+      "default": 96000,
+      "exclusiveMinimum": 0,
+      "maximum": 192000,
+      "title": "Max Input Bytes",
+      "type": "integer"
+    },
+    "recover_context": {
+      "default": true,
+      "title": "Recover Context",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "candidate_id"
+  ],
+  "title": "VerificationRequest",
+  "type": "object"
+}

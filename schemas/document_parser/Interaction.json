@@ -1,0 +1,318 @@
+{
+  "$defs": {
+    "LineageReference": {
+      "additionalProperties": false,
+      "description": "A resolvable SDK identity or explicitly declared host-owned identity.",
+      "properties": {
+        "identity": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Identity",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "namespace": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Namespace"
+        },
+        "schema_version": {
+          "const": "1.2",
+          "default": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "default": "sdk",
+          "enum": [
+            "sdk",
+            "host"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "kind",
+        "identity"
+      ],
+      "title": "LineageReference",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actor Ref"
+    },
+    "annotations": {
+      "additionalProperties": true,
+      "title": "Annotations",
+      "type": "object"
+    },
+    "attempt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attempt Id"
+    },
+    "consumed": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LineageReference"
+      },
+      "maxItems": 128,
+      "title": "Consumed",
+      "type": "array"
+    },
+    "conversation_ref": {
+      "anyOf": [
+        {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conversation Ref"
+    },
+    "corpus_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Corpus Id"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "message_ref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LineageReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "operation_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Operation Id"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "policy_refs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Policy Refs",
+      "type": "array"
+    },
+    "produced": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LineageReference"
+      },
+      "maxItems": 128,
+      "title": "Produced",
+      "type": "array"
+    },
+    "record_type": {
+      "const": "interaction",
+      "default": "interaction",
+      "title": "Record Type",
+      "type": "string"
+    },
+    "reply_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LineageReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "role": {
+      "enum": [
+        "user",
+        "assistant",
+        "agent",
+        "tool"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "schema_version": {
+      "const": "1.2",
+      "default": "1.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_ref": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Session Ref",
+      "type": "string"
+    },
+    "supersedes_id": {
+      "anyOf": [
+        {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Id"
+    },
+    "tenant_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tenant Id"
+    },
+    "turn_ref": {
+      "anyOf": [
+        {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Turn Ref"
+    },
+    "workspace_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Workspace Id"
+    }
+  },
+  "required": [
+    "session_ref",
+    "role",
+    "occurred_at"
+  ],
+  "title": "Interaction",
+  "type": "object"
+}

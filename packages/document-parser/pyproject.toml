@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "document-parser"
+version = "0.1.0"
+description = "Local document parsing with exact evidence and end-to-end data lineage"
+requires-python = ">=3.11"
+dependencies = ["chunk-embed>=0.1.0,<0.2", "pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+pdf = ["pypdf==7.1.1"]
+layout = ["pymupdf>=1.26,<2", "pypdf==7.1.1"]
+office = ["python-docx>=1.2,<2", "python-pptx>=1,<2", "openpyxl>=3.1,<4"]
+anydoc = ["firecrawl-anydoc==0.2.5"]
+liteparse = ["liteparse==2.19.0", "Pillow>=11,<14", "pypdf==7.1.1"]
+images = ["Pillow>=11,<14"]
+http = ["httpx>=0.28,<1"]
+yaml = ["PyYAML>=6,<7"]
+postgres = ["chunk-embed[postgres]>=0.1.0,<0.2"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "reportlab>=4,<5", "build>=1,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/document_parser"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

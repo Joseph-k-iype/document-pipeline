@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "strategy": {
+      "default": "hybrid",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Strategy",
+      "type": "string"
+    },
+    "target_chars": {
+      "default": 1800,
+      "exclusiveMinimum": 0,
+      "title": "Target Chars",
+      "type": "integer"
+    },
+    "max_chars": {
+      "default": 2600,
+      "exclusiveMinimum": 0,
+      "title": "Max Chars",
+      "type": "integer"
+    },
+    "max_bytes": {
+      "default": 10400,
+      "minimum": 4,
+      "title": "Max Bytes",
+      "type": "integer"
+    },
+    "parent_chars": {
+      "default": 6400,
+      "exclusiveMinimum": 0,
+      "title": "Parent Chars",
+      "type": "integer"
+    },
+    "contextual_prefix": {
+      "default": true,
+      "title": "Contextual Prefix",
+      "type": "boolean"
+    },
+    "protect_clauses": {
+      "default": true,
+      "title": "Protect Clauses",
+      "type": "boolean"
+    },
+    "overlap_chars": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Overlap Chars",
+      "type": "integer"
+    },
+    "respect_page_boundaries": {
+      "default": false,
+      "title": "Respect Page Boundaries",
+      "type": "boolean"
+    },
+    "include_headers_footers": {
+      "default": false,
+      "title": "Include Headers Footers",
+      "type": "boolean"
+    },
+    "semantic_threshold": {
+      "default": 0.78,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Semantic Threshold",
+      "type": "number"
+    }
+  },
+  "title": "ChunkOptions",
+  "type": "object"
+}

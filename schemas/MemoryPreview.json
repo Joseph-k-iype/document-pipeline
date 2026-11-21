@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "content": {
+      "title": "Content",
+      "type": "string"
+    },
+    "owner_id": {
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "audience": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Audience",
+      "type": "array"
+    },
+    "origin": {
+      "title": "Origin",
+      "type": "string"
+    },
+    "document_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Document Ids",
+      "type": "array"
+    },
+    "retention": {
+      "const": "until_deleted",
+      "default": "until_deleted",
+      "title": "Retention",
+      "type": "string"
+    },
+    "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "content",
+    "owner_id",
+    "audience",
+    "origin",
+    "document_ids",
+    "enabled"
+  ],
+  "title": "MemoryPreview",
+  "type": "object"
+}

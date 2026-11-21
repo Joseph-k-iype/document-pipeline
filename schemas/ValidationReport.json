@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "ValidationViolation": {
+      "additionalProperties": false,
+      "properties": {
+        "focus_node": {
+          "title": "Focus Node",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "source_shape": {
+          "title": "Source Shape",
+          "type": "string"
+        },
+        "constraint": {
+          "title": "Constraint",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "default": "http://www.w3.org/ns/shacl#Violation",
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "focus_node",
+        "source_shape",
+        "constraint",
+        "message"
+      ],
+      "title": "ValidationViolation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conforms": {
+      "title": "Conforms",
+      "type": "boolean"
+    },
+    "violations": {
+      "items": {
+        "$ref": "#/$defs/ValidationViolation"
+      },
+      "title": "Violations",
+      "type": "array"
+    },
+    "profile": {
+      "default": "sdk-shacl-subset-v1",
+      "title": "Profile",
+      "type": "string"
+    },
+    "unsupported": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported",
+      "type": "array"
+    }
+  },
+  "required": [
+    "conforms"
+  ],
+  "title": "ValidationReport",
+  "type": "object"
+}

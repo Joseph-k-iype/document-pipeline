@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "DependencyArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "version_id": {
+          "title": "Version Id",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "syntax": {
+          "default": "turtle",
+          "title": "Syntax",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "version_id",
+        "content"
+      ],
+      "title": "DependencyArtifact",
+      "type": "object"
+    },
+    "OntologyDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "default": "info",
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "OntologyDiagnostic",
+      "type": "object"
+    },
+    "OntologyTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "definition": {
+          "default": "",
+          "title": "Definition",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "domain": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Domain",
+          "type": "array"
+        },
+        "range": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Range",
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "definitions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Definitions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "uri",
+        "label",
+        "kind"
+      ],
+      "title": "OntologyTerm",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ontology_id": {
+      "title": "Ontology Id",
+      "type": "string"
+    },
+    "version_id": {
+      "title": "Version Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "syntax": {
+      "title": "Syntax",
+      "type": "string"
+    },
+    "content": {
+      "title": "Content",
+      "type": "string"
+    },
+    "terms": {
+      "items": {
+        "$ref": "#/$defs/OntologyTerm"
+      },
+      "title": "Terms",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/OntologyDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "imports": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Imports",
+      "type": "object"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/DependencyArtifact"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "nquads": {
+      "title": "Nquads",
+      "type": "string"
+    },
+    "blank_node_scope": {
+      "title": "Blank Node Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ontology_id",
+    "version_id",
+    "name",
+    "syntax",
+    "content",
+    "terms",
+    "nquads",
+    "blank_node_scope"
+  ],
+  "title": "OntologyBundle",
+  "type": "object"
+}

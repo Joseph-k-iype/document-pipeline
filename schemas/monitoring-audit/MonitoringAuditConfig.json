@@ -1,0 +1,307 @@
+{
+  "$defs": {
+    "OTLPConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "anyOf": [
+            {
+              "enum": [
+                "grpc",
+                "http/protobuf"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protocol"
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Endpoint"
+        },
+        "traces_endpoint": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Traces Endpoint"
+        },
+        "metrics_endpoint": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metrics Endpoint"
+        },
+        "logs_endpoint": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logs Endpoint"
+        },
+        "headers_env": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Headers Env"
+        },
+        "certificate_file": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Certificate File"
+        },
+        "client_key_file": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Key File"
+        },
+        "client_certificate_file": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Certificate File"
+        },
+        "compression": {
+          "anyOf": [
+            {
+              "enum": [
+                "gzip",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compression"
+        }
+      },
+      "title": "OTLPConfig",
+      "type": "object"
+    },
+    "RuleConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "measurement": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "title": "Measurement",
+          "type": "string"
+        },
+        "threshold": {
+          "minimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "severity": {
+          "default": "warning",
+          "enum": [
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "measurement",
+        "threshold"
+      ],
+      "title": "RuleConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "otlp": {
+      "$ref": "#/$defs/OTLPConfig"
+    },
+    "metrics_transport": {
+      "default": "otlp",
+      "enum": [
+        "otlp",
+        "prometheus"
+      ],
+      "title": "Metrics Transport",
+      "type": "string"
+    },
+    "tracing": {
+      "default": true,
+      "title": "Tracing",
+      "type": "boolean"
+    },
+    "metrics": {
+      "default": true,
+      "title": "Metrics",
+      "type": "boolean"
+    },
+    "logs": {
+      "default": true,
+      "title": "Logs",
+      "type": "boolean"
+    },
+    "components": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "page_spans": {
+      "default": true,
+      "title": "Page Spans",
+      "type": "boolean"
+    },
+    "chunk_spans": {
+      "default": true,
+      "title": "Chunk Spans",
+      "type": "boolean"
+    },
+    "page_span_limit": {
+      "default": 1000,
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Page Span Limit",
+      "type": "integer"
+    },
+    "chunk_span_limit": {
+      "default": 1000,
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Chunk Span Limit",
+      "type": "integer"
+    },
+    "metadata_allowlist": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Metadata Allowlist",
+      "type": "array"
+    },
+    "rules": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RuleConfig"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "experimental_genai": {
+      "default": false,
+      "title": "Experimental Genai",
+      "type": "boolean"
+    },
+    "service_name": {
+      "default": "uslayer",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Service Name",
+      "type": "string"
+    },
+    "service_version": {
+      "default": "0.1.0",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Service Version",
+      "type": "string"
+    },
+    "environment": {
+      "default": "development",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Environment",
+      "type": "string"
+    },
+    "export_timeout_seconds": {
+      "default": 5.0,
+      "exclusiveMinimum": 0,
+      "maximum": 300,
+      "title": "Export Timeout Seconds",
+      "type": "number"
+    },
+    "audit_timeout_seconds": {
+      "default": 5.0,
+      "exclusiveMinimum": 0,
+      "maximum": 300,
+      "title": "Audit Timeout Seconds",
+      "type": "number"
+    }
+  },
+  "title": "MonitoringAuditConfig",
+  "type": "object"
+}

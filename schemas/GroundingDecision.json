@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "block_id": {
+      "title": "Block Id",
+      "type": "string"
+    },
+    "kind": {
+      "title": "Kind",
+      "type": "string"
+    },
+    "proposed_start": {
+      "title": "Proposed Start",
+      "type": "integer"
+    },
+    "proposed_end": {
+      "title": "Proposed End",
+      "type": "integer"
+    },
+    "resolved_start": {
+      "title": "Resolved Start",
+      "type": "integer"
+    },
+    "resolved_end": {
+      "title": "Resolved End",
+      "type": "integer"
+    },
+    "method": {
+      "default": "unique_exact_quote",
+      "title": "Method",
+      "type": "string"
+    }
+  },
+  "required": [
+    "block_id",
+    "kind",
+    "proposed_start",
+    "proposed_end",
+    "resolved_start",
+    "resolved_end"
+  ],
+  "title": "GroundingDecision",
+  "type": "object"
+}

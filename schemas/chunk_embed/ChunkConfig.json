@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contextual_prefix": {
+      "default": true,
+      "title": "Contextual Prefix",
+      "type": "boolean"
+    },
+    "include_headers_footers": {
+      "default": false,
+      "title": "Include Headers Footers",
+      "type": "boolean"
+    },
+    "max_bytes": {
+      "default": 10400,
+      "minimum": 4,
+      "title": "Max Bytes",
+      "type": "integer"
+    },
+    "max_chars": {
+      "default": 2600,
+      "exclusiveMinimum": 0,
+      "title": "Max Chars",
+      "type": "integer"
+    },
+    "max_semantic_units": {
+      "default": 4096,
+      "minimum": 1,
+      "title": "Max Semantic Units",
+      "type": "integer"
+    },
+    "overlap_chars": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Overlap Chars",
+      "type": "integer"
+    },
+    "parent_chars": {
+      "default": 6400,
+      "exclusiveMinimum": 0,
+      "title": "Parent Chars",
+      "type": "integer"
+    },
+    "protect_clauses": {
+      "default": true,
+      "title": "Protect Clauses",
+      "type": "boolean"
+    },
+    "respect_page_boundaries": {
+      "default": false,
+      "title": "Respect Page Boundaries",
+      "type": "boolean"
+    },
+    "semantic_batch_size": {
+      "default": 8,
+      "maximum": 128,
+      "minimum": 1,
+      "title": "Semantic Batch Size",
+      "type": "integer"
+    },
+    "semantic_threshold": {
+      "default": 0.78,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Semantic Threshold",
+      "type": "number"
+    },
+    "semantic_unit_chars": {
+      "default": 2500,
+      "exclusiveMinimum": 0,
+      "title": "Semantic Unit Chars",
+      "type": "integer"
+    },
+    "strategy": {
+      "default": "hybrid",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Strategy",
+      "type": "string"
+    },
+    "target_chars": {
+      "default": 1800,
+      "exclusiveMinimum": 0,
+      "title": "Target Chars",
+      "type": "integer"
+    },
+    "window_sentences": {
+      "default": 1,
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Window Sentences",
+      "type": "integer"
+    }
+  },
+  "title": "ChunkConfig",
+  "type": "object"
+}

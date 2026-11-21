@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "entity-extract"
+version = "0.1.0"
+description = "Evidence-grounded agentic entity and relationship extraction with integrated metadata"
+requires-python = ">=3.11"
+dependencies = ["chunk-embed>=0.1.0,<0.2", "document-parser>=0.1.0,<0.2", "monitoring-audit>=0.1.0,<0.2", "pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+http = ["httpx>=0.28,<1"]
+ontology = ["maplib==0.23.1", "pyoxigraph>=0.5,<0.6"]
+falkordb = ["falkordb>=1.8,<2"]
+neo4j = ["neo4j>=5.28,<7"]
+postgres = ["SQLAlchemy>=2.0,<3", "psycopg[binary]>=3.2,<4"]
+yaml = ["PyYAML>=6,<7"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "build>=1,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/entity_extract"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests", "../chunk-embed/src", "../document-parser/src", "../monitoring-audit/src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--import-mode=importlib"
+
+markers = ["integration: requires explicitly configured local services"]

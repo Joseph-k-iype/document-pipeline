@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "strategy": {
+      "default": "auto",
+      "title": "Strategy",
+      "type": "string"
+    },
+    "max_source_bytes": {
+      "default": 209715200,
+      "exclusiveMinimum": 0,
+      "title": "Max Source Bytes",
+      "type": "integer"
+    },
+    "max_pages": {
+      "default": 2000,
+      "exclusiveMinimum": 0,
+      "title": "Max Pages",
+      "type": "integer"
+    },
+    "max_page_stream_bytes": {
+      "default": 33554432,
+      "exclusiveMinimum": 0,
+      "title": "Max Page Stream Bytes",
+      "type": "integer"
+    },
+    "require_regions": {
+      "default": false,
+      "title": "Require Regions",
+      "type": "boolean"
+    },
+    "require_tables": {
+      "default": false,
+      "title": "Require Tables",
+      "type": "boolean"
+    },
+    "allow_partial": {
+      "default": true,
+      "title": "Allow Partial",
+      "type": "boolean"
+    },
+    "max_fallback_attempts": {
+      "default": 1,
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Max Fallback Attempts",
+      "type": "integer"
+    },
+    "sample_pages_max": {
+      "default": 8,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Sample Pages Max",
+      "type": "integer"
+    }
+  },
+  "title": "ParseOptions",
+  "type": "object"
+}

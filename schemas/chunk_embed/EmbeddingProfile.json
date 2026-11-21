@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "dimensions": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Dimensions"
+    },
+    "endpoint": {
+      "title": "Endpoint",
+      "type": "string"
+    },
+    "input_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Type"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "output_transforms": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Output Transforms",
+      "type": "array"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "purpose": {
+      "title": "Purpose",
+      "type": "string"
+    },
+    "reported_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reported Model"
+    },
+    "reported_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reported Revision"
+    },
+    "requested_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested Revision"
+    },
+    "revision_status": {
+      "default": "unknown",
+      "title": "Revision Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "endpoint",
+    "model",
+    "reported_model",
+    "dimensions",
+    "purpose"
+  ],
+  "title": "EmbeddingProfile",
+  "type": "object"
+}

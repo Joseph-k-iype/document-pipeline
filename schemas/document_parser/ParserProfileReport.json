@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "PageProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "image_count": {
+          "title": "Image Count",
+          "type": "integer"
+        },
+        "image_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Coverage"
+        },
+        "native_characters": {
+          "title": "Native Characters",
+          "type": "integer"
+        },
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "rotation_degrees": {
+          "title": "Rotation Degrees",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "page_number",
+        "native_characters",
+        "rotation_degrees",
+        "image_count"
+      ],
+      "title": "PageProfile",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "byte_size": {
+      "title": "Byte Size",
+      "type": "integer"
+    },
+    "encrypted": {
+      "default": false,
+      "title": "Encrypted",
+      "type": "boolean"
+    },
+    "media_type": {
+      "title": "Media Type",
+      "type": "string"
+    },
+    "native_text_coverage": {
+      "default": 0,
+      "title": "Native Text Coverage",
+      "type": "number"
+    },
+    "page_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page Count"
+    },
+    "page_profiles": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PageProfile"
+      },
+      "title": "Page Profiles",
+      "type": "array"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "recommended_engine": {
+      "title": "Recommended Engine",
+      "type": "string"
+    },
+    "sampled_pages": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Sampled Pages",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_sha256": {
+      "title": "Source Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_sha256",
+    "media_type",
+    "byte_size",
+    "recommended_engine",
+    "reason"
+  ],
+  "title": "ParserProfileReport",
+  "type": "object"
+}

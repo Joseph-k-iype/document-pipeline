@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "api_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Api Key"
+    },
+    "api_key_env": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Api Key Env"
+    },
+    "base_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Base Url"
+    },
+    "batch_size": {
+      "default": 8,
+      "title": "Batch Size",
+      "type": "integer"
+    },
+    "concurrency": {
+      "default": 2,
+      "title": "Concurrency",
+      "type": "integer"
+    },
+    "deadline_seconds": {
+      "default": 60.0,
+      "title": "Deadline Seconds",
+      "type": "number"
+    },
+    "dimensions": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dimensions"
+    },
+    "input_type_mapping": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Input Type Mapping",
+      "type": "object"
+    },
+    "max_attempts": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Attempts"
+    },
+    "max_item_bytes": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Item Bytes"
+    },
+    "max_item_chars": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Item Chars"
+    },
+    "max_request_bytes": {
+      "default": 192000,
+      "title": "Max Request Bytes",
+      "type": "integer"
+    },
+    "max_request_chars": {
+      "default": 48000,
+      "title": "Max Request Chars",
+      "type": "integer"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "model_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Revision"
+    },
+    "output_transforms": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Output Transforms",
+      "type": "array"
+    },
+    "provider": {
+      "default": "openrouter",
+      "title": "Provider",
+      "type": "string"
+    },
+    "require_durable_audit": {
+      "default": false,
+      "title": "Require Durable Audit",
+      "type": "boolean"
+    },
+    "response_model_aliases": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Response Model Aliases",
+      "type": "object"
+    },
+    "supported_parameters": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supported Parameters"
+    }
+  },
+  "title": "EmbeddingConfig",
+  "type": "object"
+}

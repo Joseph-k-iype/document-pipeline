@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A resolvable SDK identity or explicitly declared host-owned identity.",
+  "properties": {
+    "identity": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Identity",
+      "type": "string"
+    },
+    "kind": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Kind",
+      "type": "string"
+    },
+    "namespace": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Namespace"
+    },
+    "schema_version": {
+      "const": "1.2",
+      "default": "1.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope": {
+      "default": "sdk",
+      "enum": [
+        "sdk",
+        "host"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version"
+    }
+  },
+  "required": [
+    "kind",
+    "identity"
+  ],
+  "title": "LineageReference",
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "candidate",
+        "policy_approved",
+        "needs_review",
+        "human_verified",
+        "rejected",
+        "superseded",
+        "retracted"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "actor_id": {
+      "minLength": 1,
+      "title": "Actor Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "state",
+    "rationale",
+    "actor_id"
+  ],
+  "title": "AssertionDecision",
+  "type": "object"
+}

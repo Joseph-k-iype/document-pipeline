@@ -1,0 +1,59 @@
+# entity-extract
+
+Independent Python SDK for LLM-backed entity and relationship extraction with exact source evidence and versioned metadata. Python 3.11+. Standalone clients default to bounded `agentic_deep`; the existing application runtime retains its compatibility profile unless configured.
+
+Install local packages together in this monorepo:
+
+```sh
+uv pip install ./packages/monitoring-audit ./packages/chunk-embed ./packages/document-parser './packages/entity-extract[http,ontology,falkordb]'
+```
+
+```python
+from entity_extract import ExtractionClient, ExtractionPolicy, HTTPCompletionProvider
+from entity_extract.graphs import connect
+
+provider = HTTPCompletionProvider(model="your-explicit-model")  # OPENROUTER_API_KEY
+policy = ExtractionPolicy(
+    remote_processing_consent=True,
+    allowed_models=("your-explicit-model",),
+    allowed_providers=("openrouter",),
+)
+client = ExtractionClient(provider=provider, policy=policy)
+result = client.extract("Alice works at Acme.")
+# Supply an explicit endpoint and namespace; connect defaults to FalkorDB.
+graph = connect("redis://localhost:6379", "candidate_graph").initialize()
+written = client.write(result, graph=graph)
+```
+
+`extract/aextract`, `iter_extract/aiter_extract`, `write/awrite`, `extract_and_write/aextract_and_write`, `operation(...).execute/aexecute` and `inspect_capabilities` are public entry points. Async batch input can be an async iterable. Batch errors contain codes and retryability, excluding raw provider messages. Both sync and async batch APIs consume inputs incrementally.
+
+Use `llm_joint` for one-pass extraction, `llm_staged` for mentions → relationships → support assessment, or `agentic_deep` for staged extraction plus critique, bounded source inspection and repair. Deep defaults: 10,000 codepoints/40,000 UTF-8 bytes per window, 128,000/512,000 per document, 64 windows, concurrency ceiling 2, 300-second deadline, 128 provider attempts, 60-second request timeout, two transport attempts and one semantic repair per window. Mandatory stages reserve their transport-attempt allowance before optional work. Version custom extension implementations through a `revision` attribute or the configuration prompt revision when reusing checkpoints. No local tokenizer or implicit model selection is used.
+
+Inputs include strings, `ChunkDocument`, parser results and chunk results retaining `source_document`. Summaries and embedding-generated text cannot replace original evidence. Half-open offsets count Python Unicode codepoints. Relationships can cite several original spans. Qualifiers, source-time precision, support judgments and approvals are separate.
+
+## Extension contracts
+
+Duck-typed extension points are documented in `protocols.py`: completion provider, strategy, planner, verifier, conservative resolver, original-context reader, ontology retriever, checkpoint store, metadata store and graph adapter. Async extensions run under the remaining deadline and a bounded tool count. Providers must use the supplied completion admission path; arbitrary external I/O inside trusted host plug-ins is the host's responsibility. Source/ontology/tool contents are untrusted model data. Agents can select only `inspect_neighbor`, `retrieve_terms`, `repair`, `reconcile`.
+
+`ExtractionConfig.from_file` loads JSON, TOML or YAML (`yaml` extra). See [config.json](examples/config.json). For RDF context use `OntologyManager.import_bundle`, then `client.extract(source, ontology=bundle, class_uris=["urn:example:Person"])`. Omit `class_uris` for all eligible classes. Context neighborhoods are bounded and expose omissions. Guidance is default; set `ontology_mode="strict"` for closed vocabulary. This is not a general OWL reasoner.
+
+## Metadata and lifecycle
+
+`result.metadata` contains actual processing/context/candidate records. `written.metadata` contains graph mutation revisions, observed graph records and store mappings. Later operations return their own bundles; they never append to a terminal extraction. `MetadataBundle.authorized_dump(context=..., authorize=...)` checks every record before serialization. See [lifecycle.py](examples/lifecycle.py) and [generated schemas](../../schemas/entity_extract).
+
+`MemoryMetadataStore` provides local immutable revisions and compare-and-swap. `PostgresMetadataStore(engine=existing_engine, ...)` initializes only on explicit `initialize()`; equivalent version-1 SQL is in [migrations](migrations/001_metadata.sql). `LedgerMetadataStore` reuses the application's ledger and optional execution claim. Configure current authorization callbacks for protected use. Entitlement definitions are descriptive, not access grants. Lifecycle writes require explicit host authority; approval records bind exact target/digest and retain revocation history. No automatic promotion, retraining or ontology edits occur.
+
+FalkorDB and Neo4j implement the graph protocol. `connect(..., backend="neo4j", auth=...)` selects Neo4j. Candidate writes validate original evidence again, reject partial extraction by default (`write(..., allow_partial=True)` is an explicit opt-in), and preserve candidate state. Results larger than atomic adapter limits use a manifest of exact mutations/checksums, stable batch operations and per-batch receipts. Retry with the same result reconciles receipts before continuing; conflicting graph revisions/checksums fail. PostgreSQL and graph commits are separate: authoritative graph receipts support repair if metadata persistence fails. Memory graph receipts are not durable receipts. Neo4j's extraction adapter deliberately does not implement the application's release/lease protocol; use the existing runtime graph adapter for publication.
+
+The runtime accepts `KDOCS_EXTRACTION_CONFIG='{"strategy":"agentic_deep"}'` or `RuntimeAdapters(extraction=...)`. Consent, configured model admission, tenant fencing, ledger acceptance and publication reviews remain host-controlled. Multi-span support is carried through publication chunk links. No workbench changes are included.
+
+## Evaluation and verification
+
+`evaluate_sets` scores versioned exact labels. `EvaluationClient` accepts versioned custom scorers for extraction correctness, retrieved-evidence coverage and answer quality, recorded as separate evaluations. See [fixtures](tests/fixtures/gold.json). These fixtures verify bookkeeping and deterministic validation, not production LLM quality. Live provider quality must be measured on representative reviewed data.
+
+```sh
+make test-unit
+ENTITY_EXTRACT_INTEGRATION=1 PYTHONPATH=src:tests:packages/entity-extract/tests:packages/entity-extract/src:packages/chunk-embed/src:packages/document-parser/src:packages/monitoring-audit/src .venv/bin/pytest packages/entity-extract/tests/test_graph_backends.py -q
+```
+
+Run [pipeline.py](examples/pipeline.py) offline for parser → chunks → embeddings → extraction → graph with full lineage, or replace its deterministic fixture providers with your configured providers. Research and design rationale: [GraphRAG notes](../../docs/research/entity-extraction-graphrag.md), [ADR 0012](../../docs/adr/0012-independent-entity-extraction-and-metadata.md).

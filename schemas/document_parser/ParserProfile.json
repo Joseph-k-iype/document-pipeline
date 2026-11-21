@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_directory": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Directory"
+    },
+    "endpoint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Endpoint"
+    },
+    "engine": {
+      "enum": [
+        "anydoc_native",
+        "liteparse_native",
+        "liteparse_tesseract",
+        "liteparse_office_rendered",
+        "pymupdf",
+        "docling",
+        "mineru",
+        "unstructured",
+        "marker"
+      ],
+      "title": "Engine",
+      "type": "string"
+    },
+    "executable": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Executable"
+    },
+    "ocr": {
+      "default": false,
+      "title": "Ocr",
+      "type": "boolean"
+    },
+    "qualification_manifest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Qualification Manifest"
+    },
+    "qualification_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Qualification Sha256"
+    },
+    "regions": {
+      "default": false,
+      "title": "Regions",
+      "type": "boolean"
+    },
+    "tables": {
+      "default": false,
+      "title": "Tables",
+      "type": "boolean"
+    },
+    "tessdata_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tessdata Path"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version"
+    },
+    "wire_format": {
+      "default": "kdocs-cir-v1",
+      "enum": [
+        "kdocs-cir-v1",
+        "docling-serve-v1",
+        "mineru-structured-v4",
+        "marker-json-v1"
+      ],
+      "title": "Wire Format",
+      "type": "string"
+    }
+  },
+  "required": [
+    "engine"
+  ],
+  "title": "ParserProfile",
+  "type": "object"
+}

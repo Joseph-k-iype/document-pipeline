@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "WindowSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "title": "Block Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "block_id",
+        "start",
+        "end"
+      ],
+      "title": "WindowSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "index": {
+      "minimum": 0,
+      "title": "Index",
+      "type": "integer"
+    },
+    "window_id": {
+      "title": "Window Id",
+      "type": "string"
+    },
+    "block_spans": {
+      "items": {
+        "$ref": "#/$defs/WindowSpan"
+      },
+      "title": "Block Spans",
+      "type": "array"
+    },
+    "source_codepoints": {
+      "minimum": 0,
+      "title": "Source Codepoints",
+      "type": "integer"
+    },
+    "source_utf8_bytes": {
+      "minimum": 0,
+      "title": "Source Utf8 Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "index",
+    "window_id",
+    "block_spans",
+    "source_codepoints",
+    "source_utf8_bytes"
+  ],
+  "title": "ExtractionWindow",
+  "type": "object"
+}

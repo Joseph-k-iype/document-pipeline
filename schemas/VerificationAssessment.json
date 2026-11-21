@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "string"
+        },
+        "block_id": {
+          "title": "Block Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "quote": {
+          "maxLength": 48000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "generation_id",
+        "block_id",
+        "start",
+        "end",
+        "quote"
+      ],
+      "title": "SourceSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "assertion_id": {
+      "title": "Assertion Id",
+      "type": "string"
+    },
+    "document_generation_id": {
+      "title": "Document Generation Id",
+      "type": "string"
+    },
+    "candidate_digest": {
+      "title": "Candidate Digest",
+      "type": "string"
+    },
+    "status": {
+      "default": "unassessed",
+      "enum": [
+        "supported",
+        "contradicted",
+        "insufficient",
+        "unassessed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "checks": {
+      "additionalProperties": {
+        "enum": [
+          "supported",
+          "contradicted",
+          "insufficient",
+          "unassessed"
+        ],
+        "type": "string"
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/SourceSpan"
+      },
+      "maxItems": 20,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "profile_revision": {
+      "default": "source-assessment-v1",
+      "title": "Profile Revision",
+      "type": "string"
+    },
+    "ontology_version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ontology Version Id"
+    },
+    "scope_digest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope Digest"
+    },
+    "rationale": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "calls": {
+      "default": 0,
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Calls",
+      "type": "integer"
+    },
+    "usage": {
+      "additionalProperties": true,
+      "title": "Usage",
+      "type": "object"
+    },
+    "complete": {
+      "default": true,
+      "title": "Complete",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "assertion_id",
+    "document_generation_id",
+    "candidate_digest",
+    "model"
+  ],
+  "title": "VerificationAssessment",
+  "type": "object"
+}

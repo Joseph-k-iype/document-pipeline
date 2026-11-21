@@ -1,0 +1,573 @@
+{
+  "$defs": {
+    "AssertionDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "candidate",
+            "policy_approved",
+            "needs_review",
+            "human_verified",
+            "rejected",
+            "superseded",
+            "retracted"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "actor_id": {
+          "minLength": 1,
+          "title": "Actor Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "state",
+        "rationale",
+        "actor_id"
+      ],
+      "title": "AssertionDecision",
+      "type": "object"
+    },
+    "AssertionQualifiers": {
+      "additionalProperties": false,
+      "properties": {
+        "polarity": {
+          "default": "unknown",
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ],
+          "title": "Polarity",
+          "type": "string"
+        },
+        "modality": {
+          "default": "unknown",
+          "enum": [
+            "asserted",
+            "possible",
+            "planned",
+            "conditional",
+            "unknown"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "quantities": {
+          "items": {
+            "$ref": "#/$defs/QualifiedQuantity"
+          },
+          "maxItems": 200,
+          "title": "Quantities",
+          "type": "array"
+        },
+        "supporting_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Supporting Refs",
+          "type": "array"
+        }
+      },
+      "title": "AssertionQualifiers",
+      "type": "object"
+    },
+    "AssertionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "predicate_uri": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Predicate Uri",
+          "type": "string"
+        },
+        "object_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Id"
+        },
+        "literal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Literal"
+        },
+        "datatype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datatype"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "state": {
+          "default": "candidate",
+          "enum": [
+            "candidate",
+            "policy_approved",
+            "needs_review",
+            "human_verified",
+            "rejected",
+            "superseded",
+            "retracted"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "ontology_version": {
+          "default": "",
+          "title": "Ontology Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "anyOf": [
+            {
+              "const": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Version"
+        },
+        "qualifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssertionQualifiers"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "validity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssertionValidity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "support_groups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SupportGroup"
+              },
+              "maxItems": 200,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Support Groups"
+        }
+      },
+      "required": [
+        "id",
+        "subject_id",
+        "predicate_uri",
+        "document_ids",
+        "evidence_refs"
+      ],
+      "title": "AssertionRecord",
+      "type": "object"
+    },
+    "AssertionValidity": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recorded_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "AssertionValidity",
+      "type": "object"
+    },
+    "EntityRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "default": "urn:knowledge-docs:Entity",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "EntityRecord",
+      "type": "object"
+    },
+    "QualifiedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "supporting_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Supporting Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "QualifiedQuantity",
+      "type": "object"
+    },
+    "SemanticRecord": {
+      "additionalProperties": false,
+      "description": "Opaque immutable semantic payload, authoritative in the graph product.",
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "payload_json": {
+          "maxLength": 1000000,
+          "minLength": 2,
+          "title": "Payload Json",
+          "type": "string"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "payload_json"
+      ],
+      "title": "SemanticRecord",
+      "type": "object"
+    },
+    "SupportGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "document_ids",
+        "evidence_refs"
+      ],
+      "title": "SupportGroup",
+      "type": "object"
+    },
+    "TemporalInterval": {
+      "additionalProperties": false,
+      "description": "An unknown endpoint remains open; valid time never implies recorded time.",
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "title": "TemporalInterval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "operation_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Operation Id",
+      "type": "string"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/EntityRecord"
+      },
+      "maxItems": 200,
+      "title": "Entities",
+      "type": "array"
+    },
+    "assertions": {
+      "items": {
+        "$ref": "#/$defs/AssertionRecord"
+      },
+      "maxItems": 200,
+      "title": "Assertions",
+      "type": "array"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/AssertionDecision"
+      },
+      "maxItems": 200,
+      "title": "Decisions",
+      "type": "array"
+    },
+    "approval_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Approval Refs",
+      "type": "array"
+    },
+    "records": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/SemanticRecord"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Records"
+    },
+    "purge_record_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Purge Record Ids"
+    }
+  },
+  "required": [
+    "operation_id",
+    "expected_revision"
+  ],
+  "title": "GraphMutation",
+  "type": "object"
+}

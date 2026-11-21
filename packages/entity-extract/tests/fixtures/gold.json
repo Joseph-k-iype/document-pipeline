@@ -1,0 +1,11 @@
+{
+  "dataset_id": "entity-extract-contract-fixtures",
+  "dataset_revision": "1",
+  "label_revision": "reviewable-fixture-v1",
+  "cases": [
+    {"id": "positive", "source": "Alice works at Acme.", "entities": ["Alice", "Acme"], "relations": ["Alice|works-at|Acme"], "support": [[0,19]]},
+    {"id": "unicode-repeat", "source": "Éva met Acme. Éva met Acme.", "entities": ["Éva", "Acme"], "support": [[14,17],[22,26]], "notes": "Second occurrence; exact Unicode codepoint offsets must disambiguate repeated quotes."},
+    {"id": "negative", "source": "Alice does not work at Acme.", "polarity": "negative", "notes": "Positive works-at must not be assessed supported."},
+    {"id": "multispan", "source": "Alice joined a company. That company is Acme.", "entities": ["Alice", "Acme"], "support": [[0,22],[23,44]], "notes": "Both spans are required; a generated summary is not evidence."}
+  ]
+}

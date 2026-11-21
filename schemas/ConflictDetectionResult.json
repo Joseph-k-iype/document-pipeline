@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "ManagedKnowledgeRecord": {
+      "additionalProperties": false,
+      "description": "Immutable management version; logical identity selects its CAS head.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "logical_id": {
+          "title": "Logical Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "previous_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Id"
+        },
+        "corpus_id": {
+          "title": "Corpus Id",
+          "type": "string"
+        },
+        "record": {
+          "additionalProperties": true,
+          "title": "Record",
+          "type": "object"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "source_manifest": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Source Manifest",
+          "type": "array"
+        },
+        "source_budget": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Source Budget",
+          "type": "object"
+        },
+        "actor_id": {
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "execution_enabled": {
+          "anyOf": [
+            {
+              "const": false,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Execution Enabled"
+        },
+        "regression_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regression Id"
+        },
+        "source_graph": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Graph"
+        },
+        "source_graph_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Graph Revision"
+        }
+      },
+      "required": [
+        "id",
+        "logical_id",
+        "version",
+        "previous_id",
+        "corpus_id",
+        "record",
+        "document_ids",
+        "evidence_refs",
+        "source_manifest",
+        "source_budget",
+        "actor_id"
+      ],
+      "title": "ManagedKnowledgeRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ManagedKnowledgeRecord"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "scanned": {
+      "maximum": 200,
+      "minimum": 0,
+      "title": "Scanned",
+      "type": "integer"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    }
+  },
+  "required": [
+    "items",
+    "complete",
+    "scanned",
+    "method"
+  ],
+  "title": "ConflictDetectionResult",
+  "type": "object"
+}

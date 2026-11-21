@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "RegressionCaseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case_id",
+        "passed"
+      ],
+      "title": "RegressionCaseResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "rule-regression-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "rule_version_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Rule Version Id",
+      "type": "string"
+    },
+    "rule_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Rule Digest",
+      "type": "string"
+    },
+    "evaluator": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 10,
+      "minProperties": 2,
+      "title": "Evaluator",
+      "type": "object"
+    },
+    "case_results": {
+      "items": {
+        "$ref": "#/$defs/RegressionCaseResult"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Case Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "rule_version_id",
+    "rule_digest",
+    "evaluator",
+    "case_results"
+  ],
+  "title": "RuleRegressionReport",
+  "type": "object"
+}

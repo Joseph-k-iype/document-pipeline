@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "case_id",
+    "passed"
+  ],
+  "title": "RegressionCaseResult",
+  "type": "object"
+}

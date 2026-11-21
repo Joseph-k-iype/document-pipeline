@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "OntologyDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "default": "info",
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "OntologyDiagnostic",
+      "type": "object"
+    },
+    "OntologyTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "definition": {
+          "default": "",
+          "title": "Definition",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "domain": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Domain",
+          "type": "array"
+        },
+        "range": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Range",
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "definitions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Definitions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "uri",
+        "label",
+        "kind"
+      ],
+      "title": "OntologyTerm",
+      "type": "object"
+    },
+    "PropertyCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "domain": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Domain",
+          "type": "array"
+        },
+        "range": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Range",
+          "type": "array"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uri",
+        "label",
+        "domain",
+        "range"
+      ],
+      "title": "PropertyCandidate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ontology_version_id": {
+      "title": "Ontology Version Id",
+      "type": "string"
+    },
+    "valid_uris": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Valid Uris",
+      "type": "array"
+    },
+    "classes": {
+      "items": {
+        "$ref": "#/$defs/OntologyTerm"
+      },
+      "title": "Classes",
+      "type": "array"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PropertyCandidate"
+      },
+      "title": "Properties"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/OntologyDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "inference": {
+      "default": "asserted-rdf-only; no OWL required-field inference",
+      "title": "Inference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ontology_version_id",
+    "valid_uris",
+    "classes",
+    "properties",
+    "diagnostics"
+  ],
+  "title": "ExtractionProfile",
+  "type": "object"
+}

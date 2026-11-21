@@ -1,0 +1,124 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "engine_id": {
+      "title": "Engine Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "formats": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Formats",
+      "type": "array"
+    },
+    "native_text": {
+      "default": true,
+      "title": "Native Text",
+      "type": "boolean"
+    },
+    "ocr": {
+      "default": false,
+      "title": "Ocr",
+      "type": "boolean"
+    },
+    "tables": {
+      "default": false,
+      "title": "Tables",
+      "type": "boolean"
+    },
+    "bounding_boxes": {
+      "default": false,
+      "title": "Bounding Boxes",
+      "type": "boolean"
+    },
+    "available": {
+      "default": true,
+      "title": "Available",
+      "type": "boolean"
+    },
+    "resource_class": {
+      "default": "native",
+      "enum": [
+        "native",
+        "layout"
+      ],
+      "title": "Resource Class",
+      "type": "string"
+    },
+    "supported_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supported Requirements",
+      "type": "array"
+    },
+    "readiness": {
+      "default": "configured",
+      "enum": [
+        "ready",
+        "configured",
+        "unconfigured"
+      ],
+      "title": "Readiness",
+      "type": "string"
+    },
+    "deployment_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deployment Id"
+    },
+    "model_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Revision"
+    },
+    "qualification": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "passed",
+        "local_fixture_passed"
+      ],
+      "title": "Qualification",
+      "type": "string"
+    },
+    "qualification_manifest_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Qualification Manifest Sha256"
+    }
+  },
+  "required": [
+    "engine_id",
+    "version",
+    "formats"
+  ],
+  "title": "ParserCapabilities",
+  "type": "object"
+}

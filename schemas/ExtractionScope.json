@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "description": "An exact asserted-class selection; None permits all pinned classes.",
+  "properties": {
+    "class_uris": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Class Uris"
+    }
+  },
+  "title": "ExtractionScope",
+  "type": "object"
+}

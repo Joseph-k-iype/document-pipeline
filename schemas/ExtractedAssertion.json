@@ -1,0 +1,257 @@
+{
+  "$defs": {
+    "AssertionQualifiers": {
+      "additionalProperties": false,
+      "properties": {
+        "polarity": {
+          "default": "unknown",
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ],
+          "title": "Polarity",
+          "type": "string"
+        },
+        "modality": {
+          "default": "unknown",
+          "enum": [
+            "asserted",
+            "possible",
+            "planned",
+            "conditional",
+            "unknown"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "quantities": {
+          "items": {
+            "$ref": "#/$defs/QualifiedQuantity"
+          },
+          "maxItems": 200,
+          "title": "Quantities",
+          "type": "array"
+        },
+        "supporting_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Supporting Refs",
+          "type": "array"
+        }
+      },
+      "title": "AssertionQualifiers",
+      "type": "object"
+    },
+    "AssertionValidity": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recorded_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "AssertionValidity",
+      "type": "object"
+    },
+    "QualifiedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "supporting_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Supporting Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "QualifiedQuantity",
+      "type": "object"
+    },
+    "TemporalInterval": {
+      "additionalProperties": false,
+      "description": "An unknown endpoint remains open; valid time never implies recorded time.",
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "title": "TemporalInterval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "subject_mention": {
+      "title": "Subject Mention",
+      "type": "string"
+    },
+    "predicate_uri": {
+      "title": "Predicate Uri",
+      "type": "string"
+    },
+    "object_mention": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Object Mention"
+    },
+    "literal": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Literal"
+    },
+    "block_id": {
+      "title": "Block Id",
+      "type": "string"
+    },
+    "start": {
+      "minimum": 0,
+      "title": "Start",
+      "type": "integer"
+    },
+    "end": {
+      "minimum": 0,
+      "title": "End",
+      "type": "integer"
+    },
+    "quote": {
+      "minLength": 1,
+      "title": "Quote",
+      "type": "string"
+    },
+    "qualifiers": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssertionQualifiers"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "validity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssertionValidity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Null unless the exact assertion quote explicitly states a complete ISO date/timestamp; never infer day, time, timezone or validity from publication metadata."
+    }
+  },
+  "required": [
+    "subject_mention",
+    "predicate_uri",
+    "object_mention",
+    "literal",
+    "block_id",
+    "start",
+    "end",
+    "quote"
+  ],
+  "title": "ExtractedAssertion",
+  "type": "object"
+}

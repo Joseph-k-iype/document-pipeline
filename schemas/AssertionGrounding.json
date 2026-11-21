@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "description": "Exact accepted evidence in the original block's Python Unicode offsets.",
+  "properties": {
+    "assertion_id": {
+      "title": "Assertion Id",
+      "type": "string"
+    },
+    "block_id": {
+      "title": "Block Id",
+      "type": "string"
+    },
+    "start": {
+      "minimum": 0,
+      "title": "Start",
+      "type": "integer"
+    },
+    "end": {
+      "minimum": 0,
+      "title": "End",
+      "type": "integer"
+    },
+    "quote": {
+      "minLength": 1,
+      "title": "Quote",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "assertion_id",
+    "block_id",
+    "start",
+    "end",
+    "quote",
+    "evidence_refs"
+  ],
+  "title": "AssertionGrounding",
+  "type": "object"
+}

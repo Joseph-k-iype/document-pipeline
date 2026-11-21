@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "uri": {
+      "title": "Uri",
+      "type": "string"
+    },
+    "version_id": {
+      "title": "Version Id",
+      "type": "string"
+    },
+    "content": {
+      "title": "Content",
+      "type": "string"
+    },
+    "syntax": {
+      "default": "turtle",
+      "title": "Syntax",
+      "type": "string"
+    }
+  },
+  "required": [
+    "uri",
+    "version_id",
+    "content"
+  ],
+  "title": "DependencyArtifact",
+  "type": "object"
+}

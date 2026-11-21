@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source_sha256": {
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "media_type": {
+      "title": "Media Type",
+      "type": "string"
+    },
+    "byte_size": {
+      "title": "Byte Size",
+      "type": "integer"
+    },
+    "page_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page Count"
+    },
+    "encrypted": {
+      "default": false,
+      "title": "Encrypted",
+      "type": "boolean"
+    },
+    "sampled_pages": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Sampled Pages",
+      "type": "array"
+    },
+    "native_text_coverage": {
+      "default": 0,
+      "title": "Native Text Coverage",
+      "type": "number"
+    },
+    "recommended_engine": {
+      "title": "Recommended Engine",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_sha256",
+    "media_type",
+    "byte_size",
+    "recommended_engine",
+    "reason"
+  ],
+  "title": "DocumentProfile",
+  "type": "object"
+}

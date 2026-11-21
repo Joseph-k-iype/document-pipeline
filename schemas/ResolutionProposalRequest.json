@@ -1,0 +1,104 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "entity_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "minItems": 2,
+      "title": "Entity Ids",
+      "type": "array"
+    },
+    "canonical_entity_id": {
+      "title": "Canonical Entity Id",
+      "type": "string"
+    },
+    "state": {
+      "default": "proposed",
+      "enum": [
+        "proposed",
+        "accepted",
+        "rejected",
+        "superseded"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "basis": {
+      "default": "manual",
+      "enum": [
+        "manual",
+        "authoritative_identifier",
+        "evidence_similarity"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "rationale": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "document_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Document Ids",
+      "type": "array"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "actor_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actor Id"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "corpus_id": {
+      "default": "default",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Corpus Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "entity_ids",
+    "canonical_entity_id",
+    "rationale"
+  ],
+  "title": "ResolutionProposalRequest",
+  "type": "object"
+}

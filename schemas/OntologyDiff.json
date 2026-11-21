@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "added": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Added",
+      "type": "array"
+    },
+    "removed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Removed",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "added",
+    "removed"
+  ],
+  "title": "OntologyDiff",
+  "type": "object"
+}

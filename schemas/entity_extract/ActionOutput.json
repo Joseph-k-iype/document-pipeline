@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "inspect_neighbor",
+            "retrieve_terms",
+            "repair",
+            "reconcile"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "query": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Query",
+          "type": "string"
+        },
+        "window_index": {
+          "minimum": 0,
+          "title": "Window Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "window_index"
+      ],
+      "title": "Action",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "maxItems": 4,
+      "title": "Actions",
+      "type": "array"
+    }
+  },
+  "title": "ActionOutput",
+  "type": "object"
+}

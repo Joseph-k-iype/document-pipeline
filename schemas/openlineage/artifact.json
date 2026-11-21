@@ -1,0 +1,34 @@
+{
+  "$id": "urn:document-parser:openlineage:artifact:sha256:11300dda053adbae21ae63994cf4b590d167e5bce622758b789ca640b09cbb21",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "_producer": {
+      "format": "uri",
+      "type": "string"
+    },
+    "_schemaURL": {
+      "format": "uri",
+      "type": "string"
+    },
+    "artifactId": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "sourceVersionId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_producer",
+    "_schemaURL",
+    "artifactId",
+    "kind"
+  ],
+  "type": "object"
+}

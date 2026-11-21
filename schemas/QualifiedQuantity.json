@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Value",
+      "type": "string"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "supporting_refs": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Supporting Refs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "title": "QualifiedQuantity",
+  "type": "object"
+}

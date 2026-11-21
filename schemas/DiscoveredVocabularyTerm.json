@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "description": "A grounded model proposal, never an imported ontology or validation claim.",
+  "properties": {
+    "uri": {
+      "title": "Uri",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "class",
+        "property"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "status": {
+      "const": "proposed",
+      "default": "proposed",
+      "title": "Status",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "model_discovery",
+      "default": "model_discovery",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "uri",
+    "kind",
+    "label",
+    "model",
+    "evidence_refs"
+  ],
+  "title": "DiscoveredVocabularyTerm",
+  "type": "object"
+}

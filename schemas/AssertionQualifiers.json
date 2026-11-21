@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "QualifiedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "supporting_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Supporting Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "QualifiedQuantity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "polarity": {
+      "default": "unknown",
+      "enum": [
+        "positive",
+        "negative",
+        "unknown"
+      ],
+      "title": "Polarity",
+      "type": "string"
+    },
+    "modality": {
+      "default": "unknown",
+      "enum": [
+        "asserted",
+        "possible",
+        "planned",
+        "conditional",
+        "unknown"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "attribution": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attribution"
+    },
+    "conditions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Conditions",
+      "type": "array"
+    },
+    "quantities": {
+      "items": {
+        "$ref": "#/$defs/QualifiedQuantity"
+      },
+      "maxItems": 200,
+      "title": "Quantities",
+      "type": "array"
+    },
+    "supporting_refs": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Supporting Refs",
+      "type": "array"
+    }
+  },
+  "title": "AssertionQualifiers",
+  "type": "object"
+}

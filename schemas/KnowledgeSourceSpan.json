@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "generation_id": {
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "block_id": {
+      "title": "Block Id",
+      "type": "string"
+    },
+    "start": {
+      "minimum": 0,
+      "title": "Start",
+      "type": "integer"
+    },
+    "end": {
+      "exclusiveMinimum": 0,
+      "title": "End",
+      "type": "integer"
+    },
+    "quote": {
+      "maxLength": 48000,
+      "minLength": 1,
+      "title": "Quote",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Evidence Refs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "document_id",
+    "generation_id",
+    "block_id",
+    "start",
+    "end",
+    "quote"
+  ],
+  "title": "SourceSpan",
+  "type": "object"
+}

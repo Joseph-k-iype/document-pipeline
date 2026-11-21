@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "image_count": {
+      "title": "Image Count",
+      "type": "integer"
+    },
+    "image_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Image Coverage"
+    },
+    "native_characters": {
+      "title": "Native Characters",
+      "type": "integer"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer"
+    },
+    "rotation_degrees": {
+      "title": "Rotation Degrees",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "page_number",
+    "native_characters",
+    "rotation_degrees",
+    "image_count"
+  ],
+  "title": "PageProfile",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knowledge-docs"
+version = "0.1.0"
+description = "Evidence-preserving document intelligence with optional ontology and enterprise adapters"
+requires-python = ">=3.11"
+dependencies = ["entity-extract>=0.1.0,<0.2", "monitoring-audit>=0.1.0,<0.2", "document-parser[pdf]>=0.1.0,<0.2", "chunk-embed>=0.1.0,<0.2", "pydantic>=2.10,<3", "pypdf>=6,<8", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+chunking-langchain = ["langchain-text-splitters==1.1.3", "langchain-core==1.8.4"]
+chunking-chonkie = ["chonkie==1.7.0", "chonkie-core==0.10.2"]
+ontology = ["maplib==0.23.1", "pyoxigraph>=0.5,<0.6"]
+api = ["fastapi>=0.165,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20", "httpx>=0.28,<1"]
+postgres = ["SQLAlchemy>=2.0,<3", "psycopg[binary]>=3.2,<4", "alembic>=1.14,<2"]
+elasticsearch = ["elasticsearch>=9,<10"]
+falkordb = ["falkordb>=1.2,<2"]
+worker = ["temporalio>=1.9,<2"]
+objects = ["fsspec>=2025.3", "s3fs>=2025.3", "gcsfs>=2025.3"]
+openrouter = ["httpx>=0.28,<1"]
+docling = ["docling>=2,<3"]
+layout = ["pymupdf>=1.26,<2"]
+unstructured = ["unstructured>=0.17,<1"]
+pgvector = ["pgvector>=0.4,<1", "SQLAlchemy>=2.0,<3"]
+otel = ["monitoring-audit[otel]>=0.1.0,<0.2"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "hypothesis>=6,<7", "ruff>=0.11", "mypy>=1.15", "reportlab>=4,<5", "build>=1,<2", "types-PyYAML>=6"]
+
+[project.scripts]
+kdocs = "knowledge_docs.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowledge_docs"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+pythonpath = ["packages/entity-extract/src", "packages/entity-extract/tests", "src", "packages/monitoring-audit/src", "packages/chunk-embed/src", "packages/document-parser/src", "tests"]
+testpaths = ["packages/entity-extract/tests", "packages/monitoring-audit/tests", "tests", "packages/chunk-embed/tests", "packages/document-parser/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: requires explicitly configured external services", "benchmark: measured benchmark scenarios"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+ignore_missing_imports = true
+
+
+[tool.uv.sources]
+chunk-embed = { path = "packages/chunk-embed" }
+
+document-parser = { path = "packages/document-parser" }
+
+monitoring-audit = { path = "packages/monitoring-audit" }
+
+entity-extract = { path = "packages/entity-extract" }

@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "left_window_id": {
+      "title": "Left Window Id",
+      "type": "string"
+    },
+    "right_window_id": {
+      "title": "Right Window Id",
+      "type": "string"
+    },
+    "state": {
+      "const": "unresolved",
+      "default": "unresolved",
+      "title": "State",
+      "type": "string"
+    },
+    "reason": {
+      "const": "cross_window_relations_unassessed",
+      "default": "cross_window_relations_unassessed",
+      "title": "Reason",
+      "type": "string"
+    },
+    "shared_mention_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Shared Mention Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "left_window_id",
+    "right_window_id"
+  ],
+  "title": "WindowBoundaryLink",
+  "type": "object"
+}

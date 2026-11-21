@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "monitoring-audit"
+version = "0.1.0"
+description = "Metadata-only monitoring and transactional audit with optional OpenTelemetry integrations"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+otel = ["opentelemetry-api>=1.39,<2", "opentelemetry-sdk>=1.39,<2"]
+otlp-http = ["monitoring-audit[otel]", "opentelemetry-exporter-otlp-proto-http>=1.39,<2"]
+otlp-grpc = ["monitoring-audit[otel]", "opentelemetry-exporter-otlp-proto-grpc>=1.39,<2"]
+prometheus = ["monitoring-audit[otel]", "opentelemetry-exporter-prometheus>=0.60b0,<1"]
+postgres = ["SQLAlchemy>=2.0,<3", "psycopg[binary]>=3.2,<4"]
+yaml = ["PyYAML>=6,<7"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "build>=1,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/monitoring_audit"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--import-mode=importlib"
+pythonpath = ["src"]
+
+markers = ["integration: requires configured PostgreSQL or telemetry service"]

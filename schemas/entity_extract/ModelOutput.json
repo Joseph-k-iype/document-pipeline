@@ -1,0 +1,433 @@
+{
+  "$defs": {
+    "AssertionProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "datatype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datatype"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSpan"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "literal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Literal"
+        },
+        "object": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object"
+        },
+        "predicate_uri": {
+          "title": "Predicate Uri",
+          "type": "string"
+        },
+        "qualifiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssertionQualifiers"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "validity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssertionValidity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "subject",
+        "predicate_uri",
+        "evidence"
+      ],
+      "title": "AssertionProposal",
+      "type": "object"
+    },
+    "AssertionQualifiers": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "modality": {
+          "default": "unknown",
+          "enum": [
+            "asserted",
+            "possible",
+            "planned",
+            "conditional",
+            "unknown"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "polarity": {
+          "default": "unknown",
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ],
+          "title": "Polarity",
+          "type": "string"
+        },
+        "quantities": {
+          "items": {
+            "$ref": "#/$defs/QualifiedQuantity"
+          },
+          "maxItems": 200,
+          "title": "Quantities",
+          "type": "array"
+        },
+        "supporting_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Supporting Refs",
+          "type": "array"
+        }
+      },
+      "title": "AssertionQualifiers",
+      "type": "object"
+    },
+    "AssertionValidity": {
+      "additionalProperties": false,
+      "properties": {
+        "recorded_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_times": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SourceTime"
+              },
+              "maxItems": 20,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Times"
+        },
+        "valid_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "AssertionValidity",
+      "type": "object"
+    },
+    "EntityProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "class_uri": {
+          "title": "Class Uri",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSpan"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "local_id": {
+          "title": "Local Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "local_id",
+        "label",
+        "class_uri",
+        "evidence"
+      ],
+      "title": "EntityProposal",
+      "type": "object"
+    },
+    "EvidenceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "title": "Block Id",
+          "type": "string"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "quote": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "block_id",
+        "start",
+        "end",
+        "quote"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "QualifiedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "supporting_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Supporting Refs",
+          "type": "array"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "QualifiedQuantity",
+      "type": "object"
+    },
+    "SourceTime": {
+      "additionalProperties": false,
+      "description": "Exact source wording and stated granularity, without inventing an instant.",
+      "properties": {
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "precision": {
+          "default": "unspecified",
+          "enum": [
+            "year",
+            "month",
+            "day",
+            "minute",
+            "second",
+            "unspecified"
+          ],
+          "title": "Precision",
+          "type": "string"
+        },
+        "role": {
+          "default": "valid_time",
+          "enum": [
+            "valid_time",
+            "recorded_time",
+            "other"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "SourceTime",
+      "type": "object"
+    },
+    "TemporalInterval": {
+      "additionalProperties": false,
+      "description": "An unknown endpoint remains open; valid time never implies recorded time.",
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "title": "TemporalInterval",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assertions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AssertionProposal"
+      },
+      "maxItems": 200,
+      "title": "Assertions",
+      "type": "array"
+    },
+    "entities": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EntityProposal"
+      },
+      "maxItems": 200,
+      "title": "Entities",
+      "type": "array"
+    }
+  },
+  "title": "ModelOutput",
+  "type": "object"
+}
