@@ -640,10 +640,12 @@
   "additionalProperties": false,
   "properties": {
     "atomic_batch_limit": {
+      "minimum": 1,
       "title": "Atomic Batch Limit",
       "type": "integer"
     },
     "baseline_revision": {
+      "minimum": 0,
       "title": "Baseline Revision",
       "type": "integer"
     },

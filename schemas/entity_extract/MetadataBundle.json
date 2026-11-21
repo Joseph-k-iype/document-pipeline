@@ -2103,6 +2103,253 @@
       "title": "GraphNode",
       "type": "object"
     },
+    "Interaction": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Ref"
+        },
+        "annotations": {
+          "additionalProperties": true,
+          "title": "Annotations",
+          "type": "object"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        },
+        "consumed": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LineageReference"
+          },
+          "maxItems": 128,
+          "title": "Consumed",
+          "type": "array"
+        },
+        "conversation_ref": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversation Ref"
+        },
+        "corpus_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corpus Id"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "message_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineageReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Refs",
+          "type": "array"
+        },
+        "produced": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LineageReference"
+          },
+          "maxItems": 128,
+          "title": "Produced",
+          "type": "array"
+        },
+        "record_type": {
+          "const": "interaction",
+          "default": "interaction",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "reply_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineageReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant",
+            "agent",
+            "tool"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "schema_version": {
+          "const": "1.2",
+          "default": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_ref": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Session Ref",
+          "type": "string"
+        },
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Id"
+        },
+        "tenant_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tenant Id"
+        },
+        "turn_ref": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turn Ref"
+        },
+        "workspace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workspace Id"
+        }
+      },
+      "required": [
+        "session_ref",
+        "role",
+        "occurred_at"
+      ],
+      "title": "Interaction",
+      "type": "object"
+    },
     "KGDelta": {
       "additionalProperties": false,
       "properties": {
@@ -2672,6 +2919,771 @@
         "strategy"
       ],
       "title": "KGRun",
+      "type": "object"
+    },
+    "LegacyRunIssue": {
+      "additionalProperties": false,
+      "description": "Historical extraction 1.0 issue projection.",
+      "properties": {
+        "actor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Ref"
+        },
+        "affected_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Refs",
+          "type": "array"
+        },
+        "annotations": {
+          "additionalProperties": true,
+          "title": "Annotations",
+          "type": "object"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "corpus_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corpus Id"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created At"
+        },
+        "id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "logical_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logical Id"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Refs",
+          "type": "array"
+        },
+        "previous_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Id"
+        },
+        "record_type": {
+          "const": "run_issue",
+          "default": "run_issue",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "resolution_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution Ref"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "revision": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "severity": {
+          "default": "error",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "state": {
+          "default": "open",
+          "enum": [
+            "open",
+            "resolved",
+            "superseded"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "tenant_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tenant Id"
+        },
+        "workspace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workspace Id"
+        }
+      },
+      "required": [
+        "code",
+        "stage"
+      ],
+      "title": "LegacyRunIssue",
+      "type": "object"
+    },
+    "LegacyStoreKeyMap": {
+      "additionalProperties": false,
+      "description": "Historical extraction 1.0 materialization projection.",
+      "properties": {
+        "actor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Ref"
+        },
+        "annotations": {
+          "additionalProperties": true,
+          "title": "Annotations",
+          "type": "object"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        },
+        "corpus_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corpus Id"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created At"
+        },
+        "id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "key_ref": {
+          "title": "Key Ref",
+          "type": "string"
+        },
+        "logical_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logical Id"
+        },
+        "namespace": {
+          "title": "Namespace",
+          "type": "string"
+        },
+        "object_id": {
+          "title": "Object Id",
+          "type": "string"
+        },
+        "object_version": {
+          "title": "Object Version",
+          "type": "string"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Refs",
+          "type": "array"
+        },
+        "previous_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Id"
+        },
+        "receipt_ref": {
+          "title": "Receipt Ref",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "store_key_map",
+          "default": "store_key_map",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "revision": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "storage_version": {
+          "title": "Storage Version",
+          "type": "string"
+        },
+        "store_durable": {
+          "default": false,
+          "title": "Store Durable",
+          "type": "boolean"
+        },
+        "store_ref": {
+          "title": "Store Ref",
+          "type": "string"
+        },
+        "tenant_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tenant Id"
+        },
+        "workspace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workspace Id"
+        }
+      },
+      "required": [
+        "object_id",
+        "object_version",
+        "store_ref",
+        "namespace",
+        "key_ref",
+        "storage_version",
+        "receipt_ref"
+      ],
+      "title": "LegacyStoreKeyMap",
+      "type": "object"
+    },
+    "LegacyUserFeedback": {
+      "additionalProperties": false,
+      "description": "Historical extraction 1.0 feedback projection.",
+      "properties": {
+        "actor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Ref"
+        },
+        "annotations": {
+          "additionalProperties": true,
+          "title": "Annotations",
+          "type": "object"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        },
+        "category": {
+          "enum": [
+            "correctness",
+            "missing",
+            "identity",
+            "evidence",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "comment_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment Ref"
+        },
+        "corpus_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corpus Id"
+        },
+        "correction_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correction Ref"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created At"
+        },
+        "feedback_actor_ref": {
+          "title": "Feedback Actor Ref",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "logical_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logical Id"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "policy_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Refs",
+          "type": "array"
+        },
+        "previous_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Id"
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rating"
+        },
+        "record_type": {
+          "const": "user_feedback",
+          "default": "user_feedback",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "revision": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "target_ref": {
+          "title": "Target Ref",
+          "type": "string"
+        },
+        "target_version": {
+          "title": "Target Version",
+          "type": "string"
+        },
+        "tenant_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tenant Id"
+        },
+        "workspace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workspace Id"
+        }
+      },
+      "required": [
+        "target_ref",
+        "target_version",
+        "feedback_actor_ref",
+        "category"
+      ],
+      "title": "LegacyUserFeedback",
+      "type": "object"
+    },
+    "LineageReference": {
+      "additionalProperties": false,
+      "description": "A resolvable SDK identity or explicitly declared host-owned identity.",
+      "properties": {
+        "identity": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Identity",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "namespace": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Namespace"
+        },
+        "schema_version": {
+          "const": "1.2",
+          "default": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "default": "sdk",
+          "enum": [
+            "sdk",
+            "host"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "kind",
+        "identity"
+      ],
+      "title": "LineageReference",
       "type": "object"
     },
     "MetricDefinition": {
@@ -3679,14 +4691,6 @@
           "default": null,
           "title": "Actor Ref"
         },
-        "affected_refs": {
-          "default": [],
-          "items": {
-            "type": "string"
-          },
-          "title": "Affected Refs",
-          "type": "array"
-        },
         "annotations": {
           "additionalProperties": true,
           "title": "Annotations",
@@ -3705,6 +4709,9 @@
           "title": "Attempt Id"
         },
         "code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
           "title": "Code",
           "type": "string"
         },
@@ -3721,16 +4728,9 @@
           "title": "Corpus Id"
         },
         "created_at": {
-          "anyOf": [
-            {
-              "format": "date-time",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Created At"
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
         },
         "id": {
           "maxLength": 512,
@@ -3738,17 +4738,20 @@
           "title": "Id",
           "type": "string"
         },
-        "logical_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Logical Id"
+        "issue_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Issue Id",
+          "type": "string"
+        },
+        "occurrence_refs": {
+          "items": {
+            "$ref": "#/$defs/LineageReference"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Occurrence Refs",
+          "type": "array"
         },
         "operation_id": {
           "anyOf": [
@@ -3782,46 +4785,20 @@
           "title": "Policy Refs",
           "type": "array"
         },
-        "previous_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Previous Id"
-        },
         "record_type": {
-          "const": "run_issue",
-          "default": "run_issue",
+          "const": "_run_issue",
+          "default": "_run_issue",
           "title": "Record Type",
           "type": "string"
         },
-        "resolution_ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Resolution Ref"
-        },
-        "retryable": {
-          "default": false,
-          "title": "Retryable",
-          "type": "boolean"
-        },
-        "revision": {
-          "default": 1,
-          "minimum": 1,
-          "title": "Revision",
-          "type": "integer"
+        "resolution_refs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LineageReference"
+          },
+          "maxItems": 128,
+          "title": "Resolution Refs",
+          "type": "array"
         },
         "run_id": {
           "anyOf": [
@@ -3836,17 +4813,12 @@
           "title": "Run Id"
         },
         "schema_version": {
-          "default": "1.0",
-          "enum": [
-            "1.0",
-            "1.1",
-            "1.2"
-          ],
+          "const": "1.2",
+          "default": "1.2",
           "title": "Schema Version",
           "type": "string"
         },
         "severity": {
-          "default": "error",
           "enum": [
             "info",
             "warning",
@@ -3856,6 +4828,8 @@
           "type": "string"
         },
         "stage": {
+          "maxLength": 128,
+          "minLength": 1,
           "title": "Stage",
           "type": "string"
         },
@@ -3863,11 +4837,35 @@
           "default": "open",
           "enum": [
             "open",
+            "recovered",
             "resolved",
-            "superseded"
+            "dismissed"
           ],
           "title": "State",
           "type": "string"
+        },
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Id"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/LineageReference"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
         },
         "tenant_id": {
           "anyOf": [
@@ -3895,8 +4893,11 @@
         }
       },
       "required": [
+        "stage",
         "code",
-        "stage"
+        "severity",
+        "targets",
+        "occurrence_refs"
       ],
       "title": "RunIssue",
       "type": "object"
@@ -5013,16 +6014,9 @@
           "title": "Corpus Id"
         },
         "created_at": {
-          "anyOf": [
-            {
-              "format": "date-time",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Created At"
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
         },
         "id": {
           "maxLength": 512,
@@ -5030,32 +6024,16 @@
           "title": "Id",
           "type": "string"
         },
-        "key_ref": {
-          "title": "Key Ref",
+        "key": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Key",
           "type": "string"
-        },
-        "logical_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Logical Id"
         },
         "namespace": {
+          "maxLength": 512,
+          "minLength": 1,
           "title": "Namespace",
-          "type": "string"
-        },
-        "object_id": {
-          "title": "Object Id",
-          "type": "string"
-        },
-        "object_version": {
-          "title": "Object Version",
           "type": "string"
         },
         "operation_id": {
@@ -5090,33 +6068,22 @@
           "title": "Policy Refs",
           "type": "array"
         },
-        "previous_id": {
+        "receipt_ref": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/LineageReference"
             },
             {
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Previous Id"
-        },
-        "receipt_ref": {
-          "title": "Receipt Ref",
-          "type": "string"
+          "default": null
         },
         "record_type": {
           "const": "store_key_map",
           "default": "store_key_map",
           "title": "Record Type",
           "type": "string"
-        },
-        "revision": {
-          "default": 1,
-          "minimum": 1,
-          "title": "Revision",
-          "type": "integer"
         },
         "run_id": {
           "anyOf": [
@@ -5131,27 +6098,47 @@
           "title": "Run Id"
         },
         "schema_version": {
-          "default": "1.0",
-          "enum": [
-            "1.0",
-            "1.1",
-            "1.2"
-          ],
+          "const": "1.2",
+          "default": "1.2",
           "title": "Schema Version",
           "type": "string"
         },
         "storage_version": {
-          "title": "Storage Version",
-          "type": "string"
-        },
-        "store_durable": {
-          "default": false,
-          "title": "Store Durable",
-          "type": "boolean"
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Storage Version"
         },
         "store_ref": {
+          "maxLength": 512,
+          "minLength": 1,
           "title": "Store Ref",
           "type": "string"
+        },
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Id"
+        },
+        "target": {
+          "$ref": "#/$defs/LineageReference"
         },
         "tenant_id": {
           "anyOf": [
@@ -5179,13 +6166,10 @@
         }
       },
       "required": [
-        "object_id",
-        "object_version",
+        "target",
         "store_ref",
         "namespace",
-        "key_ref",
-        "storage_version",
-        "receipt_ref"
+        "key"
       ],
       "title": "StoreKeyMap",
       "type": "object"
@@ -5222,28 +6206,16 @@
           "default": null,
           "title": "Attempt Id"
         },
-        "category": {
-          "enum": [
-            "correctness",
-            "missing",
-            "identity",
-            "evidence",
-            "other"
-          ],
-          "title": "Category",
-          "type": "string"
-        },
         "comment_ref": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/LineageReference"
             },
             {
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Comment Ref"
+          "default": null
         },
         "corpus_id": {
           "anyOf": [
@@ -5260,6 +6232,24 @@
         "correction_ref": {
           "anyOf": [
             {
+              "$ref": "#/$defs/LineageReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "flag_code": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
               "type": "string"
             },
             {
@@ -5267,23 +6257,7 @@
             }
           ],
           "default": null,
-          "title": "Correction Ref"
-        },
-        "created_at": {
-          "anyOf": [
-            {
-              "format": "date-time",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Created At"
-        },
-        "feedback_actor_ref": {
-          "title": "Feedback Actor Ref",
-          "type": "string"
+          "title": "Flag Code"
         },
         "id": {
           "maxLength": 512,
@@ -5291,17 +6265,16 @@
           "title": "Id",
           "type": "string"
         },
-        "logical_id": {
+        "interaction_ref": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/LineageReference"
             },
             {
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Logical Id"
+          "default": null
         },
         "operation_id": {
           "anyOf": [
@@ -5335,9 +6308,11 @@
           "title": "Policy Refs",
           "type": "array"
         },
-        "previous_id": {
+        "rating_label": {
           "anyOf": [
             {
+              "maxLength": 128,
+              "minLength": 1,
               "type": "string"
             },
             {
@@ -5345,13 +6320,25 @@
             }
           ],
           "default": null,
-          "title": "Previous Id"
+          "title": "Rating Label"
         },
-        "rating": {
+        "rating_scheme_ref": {
           "anyOf": [
             {
-              "maximum": 5,
-              "minimum": 0,
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rating Scheme Ref"
+        },
+        "rating_value": {
+          "anyOf": [
+            {
               "type": "number"
             },
             {
@@ -5359,19 +6346,13 @@
             }
           ],
           "default": null,
-          "title": "Rating"
+          "title": "Rating Value"
         },
         "record_type": {
           "const": "user_feedback",
           "default": "user_feedback",
           "title": "Record Type",
           "type": "string"
-        },
-        "revision": {
-          "default": 1,
-          "minimum": 1,
-          "title": "Revision",
-          "type": "integer"
         },
         "run_id": {
           "anyOf": [
@@ -5386,22 +6367,42 @@
           "title": "Run Id"
         },
         "schema_version": {
-          "default": "1.0",
-          "enum": [
-            "1.0",
-            "1.1",
-            "1.2"
-          ],
+          "const": "1.2",
+          "default": "1.2",
           "title": "Schema Version",
           "type": "string"
         },
-        "target_ref": {
-          "title": "Target Ref",
+        "signal": {
+          "enum": [
+            "rating",
+            "flag",
+            "correction"
+          ],
+          "title": "Signal",
           "type": "string"
         },
-        "target_version": {
-          "title": "Target Version",
-          "type": "string"
+        "supersedes_id": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Id"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/LineageReference"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
         },
         "tenant_id": {
           "anyOf": [
@@ -5429,10 +6430,8 @@
         }
       },
       "required": [
-        "target_ref",
-        "target_version",
-        "feedback_actor_ref",
-        "category"
+        "targets",
+        "signal"
       ],
       "title": "UserFeedback",
       "type": "object"
@@ -5452,32 +6451,6 @@
     "records": {
       "default": [],
       "items": {
-        "discriminator": {
-          "mapping": {
-            "_kg_delta": "#/$defs/KGDelta",
-            "approval": "#/$defs/Approval",
-            "chunk_vector": "#/$defs/ChunkVector",
-            "document_section": "#/$defs/DocumentSection",
-            "entitlement_definition": "#/$defs/EntitlementDefinition",
-            "eval_run": "#/$defs/EvalRun",
-            "external_service_call": "#/$defs/ExternalServiceCall",
-            "graph_edge": "#/$defs/GraphEdge",
-            "graph_node": "#/$defs/GraphNode",
-            "kg_run": "#/$defs/KGRun",
-            "metric_definition": "#/$defs/MetricDefinition",
-            "ontology_version": "#/$defs/OntologyVersion",
-            "reference_data": "#/$defs/ReferenceData",
-            "review_item": "#/$defs/ReviewItem",
-            "run_issue": "#/$defs/RunIssue",
-            "run_item": "#/$defs/RunItem",
-            "section_fingerprint": "#/$defs/SectionFingerprint",
-            "semantic_run": "#/$defs/SemanticRun",
-            "source_record": "#/$defs/SourceRecord",
-            "store_key_map": "#/$defs/StoreKeyMap",
-            "user_feedback": "#/$defs/UserFeedback"
-          },
-          "propertyName": "record_type"
-        },
         "oneOf": [
           {
             "$ref": "#/$defs/OntologyVersion"
@@ -5531,13 +6504,25 @@
             "$ref": "#/$defs/ReviewItem"
           },
           {
+            "$ref": "#/$defs/LegacyRunIssue"
+          },
+          {
             "$ref": "#/$defs/RunIssue"
+          },
+          {
+            "$ref": "#/$defs/Interaction"
           },
           {
             "$ref": "#/$defs/Approval"
           },
           {
+            "$ref": "#/$defs/LegacyStoreKeyMap"
+          },
+          {
             "$ref": "#/$defs/StoreKeyMap"
+          },
+          {
+            "$ref": "#/$defs/LegacyUserFeedback"
           },
           {
             "$ref": "#/$defs/UserFeedback"
@@ -5548,8 +6533,12 @@
       "type": "array"
     },
     "schema_version": {
-      "const": "1.0",
       "default": "1.0",
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2"
+      ],
       "title": "Schema Version",
       "type": "string"
     }

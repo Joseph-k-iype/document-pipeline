@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
+  "description": "Historical extraction 1.0 issue projection.",
   "properties": {
     "actor_ref": {
       "anyOf": [
@@ -171,12 +172,8 @@
       "title": "Run Id"
     },
     "schema_version": {
+      "const": "1.0",
       "default": "1.0",
-      "enum": [
-        "1.0",
-        "1.1",
-        "1.2"
-      ],
       "title": "Schema Version",
       "type": "string"
     },
@@ -233,6 +230,6 @@
     "code",
     "stage"
   ],
-  "title": "RunIssue",
+  "title": "LegacyRunIssue",
   "type": "object"
 }

@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "PlanAbandonment": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_ref": {
+          "title": "Actor Ref",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "manifest_digest": {
+          "title": "Manifest Digest",
+          "type": "string"
+        },
+        "observed_receipts": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Observed Receipts",
+          "type": "array"
+        },
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "policy_revision": {
+          "title": "Policy Revision",
+          "type": "string"
+        },
+        "reason_code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tenant_id": {
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "unobserved_operation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unobserved Operation Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "plan_id",
+        "tenant_id",
+        "manifest_digest",
+        "actor_ref",
+        "policy_revision",
+        "run_id",
+        "reason_code",
+        "observed_receipts",
+        "unobserved_operation_ids"
+      ],
+      "title": "PlanAbandonment",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "abandonment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlanAbandonment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "manifest_digest": {
+      "title": "Manifest Digest",
+      "type": "string"
+    },
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "receipts": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Receipts",
+      "type": "array"
+    },
+    "unobserved_operation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unobserved Operation Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan_id",
+    "manifest_digest",
+    "receipts",
+    "unobserved_operation_ids"
+  ],
+  "title": "PlanReconciliation",
+  "type": "object"
+}

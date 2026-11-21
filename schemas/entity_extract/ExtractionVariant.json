@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "ExtractionConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_partial": {
+          "default": false,
+          "title": "Allow Partial",
+          "type": "boolean"
+        },
+        "concurrency": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "deadline_seconds": {
+          "default": 300,
+          "exclusiveMinimum": 0,
+          "title": "Deadline Seconds",
+          "type": "number"
+        },
+        "max_attempts": {
+          "default": 2,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "max_calls": {
+          "default": 128,
+          "minimum": 1,
+          "title": "Max Calls",
+          "type": "integer"
+        },
+        "max_candidates": {
+          "default": 200,
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Max Candidates",
+          "type": "integer"
+        },
+        "max_document_bytes": {
+          "default": 512000,
+          "exclusiveMinimum": 0,
+          "title": "Max Document Bytes",
+          "type": "integer"
+        },
+        "max_document_chars": {
+          "default": 128000,
+          "exclusiveMinimum": 0,
+          "title": "Max Document Chars",
+          "type": "integer"
+        },
+        "max_input_bytes": {
+          "default": 256000,
+          "exclusiveMinimum": 0,
+          "title": "Max Input Bytes",
+          "type": "integer"
+        },
+        "max_input_codepoints": {
+          "default": 64000,
+          "exclusiveMinimum": 0,
+          "title": "Max Input Codepoints",
+          "type": "integer"
+        },
+        "max_repairs": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Max Repairs",
+          "type": "integer"
+        },
+        "max_tool_actions": {
+          "default": 256,
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Max Tool Actions",
+          "type": "integer"
+        },
+        "max_windows": {
+          "default": 64,
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Max Windows",
+          "type": "integer"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "ontology_mode": {
+          "default": "guidance",
+          "enum": [
+            "guidance",
+            "strict"
+          ],
+          "title": "Ontology Mode",
+          "type": "string"
+        },
+        "prompt_revision": {
+          "default": "source-claims-v1",
+          "title": "Prompt Revision",
+          "type": "string"
+        },
+        "request_timeout_seconds": {
+          "default": 60,
+          "exclusiveMinimum": 0,
+          "title": "Request Timeout Seconds",
+          "type": "number"
+        },
+        "response_model_aliases": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Response Model Aliases",
+          "type": "array"
+        },
+        "response_reserve_chars": {
+          "default": 8000,
+          "minimum": 0,
+          "title": "Response Reserve Chars",
+          "type": "integer"
+        },
+        "strategy": {
+          "default": "agentic_deep",
+          "title": "Strategy",
+          "type": "string"
+        },
+        "window_bytes": {
+          "default": 40000,
+          "minimum": 4,
+          "title": "Window Bytes",
+          "type": "integer"
+        },
+        "window_chars": {
+          "default": 10000,
+          "maximum": 20000,
+          "minimum": 128,
+          "title": "Window Chars",
+          "type": "integer"
+        }
+      },
+      "title": "ExtractionConfig",
+      "type": "object"
+    },
+    "ProviderIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "model_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Revision"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "remote": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remote"
+        },
+        "revision_status": {
+          "default": "unavailable",
+          "enum": [
+            "pinned",
+            "reported",
+            "unavailable"
+          ],
+          "title": "Revision Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model"
+      ],
+      "title": "ProviderIdentity",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "config": {
+      "$ref": "#/$defs/ExtractionConfig"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "provider": {
+      "$ref": "#/$defs/ProviderIdentity"
+    },
+    "purpose": {
+      "default": "fixture",
+      "enum": [
+        "fixture",
+        "model"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "title": "Revision",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "revision",
+    "config",
+    "provider"
+  ],
+  "title": "ExtractionVariant",
+  "type": "object"
+}
