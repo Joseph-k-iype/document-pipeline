@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "id": "reviewable-extraction-fixtures",
+  "revision": "1",
+  "label_revision": "1",
+  "purpose": "fixture",
+  "label_status": "reviewable",
+  "review_refs": [],
+  "representative_scope_ref": null,
+  "cases": [
+    {
+      "id": "positive",
+      "source": {
+        "document_id": "inline-document_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+        "generation_id": "inline-generation_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+        "source": {
+          "document_id": "inline-document_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+          "source_version_id": "inline-source_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+          "sha256": "030549a81f2b45ad55d6ba63c629501d52f6b4a646810e4ea8b32c6d23376f79",
+          "media_type": "text/plain",
+          "byte_size": 20,
+          "filename": null,
+          "tenant_id": null,
+          "workspace_id": null,
+          "policy_refs": [],
+          "classification": null
+        },
+        "blocks": [
+          {
+            "block_id": "inline-block_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+            "type": "paragraph",
+            "text": "Alice works at Acme.",
+            "raw_text": "Alice works at Acme.",
+            "reading_order": 0,
+            "page_number": null,
+            "parent_section_id": null,
+            "section_path": [],
+            "evidence_refs": [
+              "inline-evidence_123c3ef60e3cdb8f1c8ba4ecd72e9610"
+            ],
+            "policy_refs": [],
+            "synthetic": false,
+            "extensions": {}
+          }
+        ],
+        "pages": [],
+        "tables": [],
+        "evidence": [
+          {
+            "evidence_id": "inline-evidence_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+            "source_version_id": "inline-source_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+            "page_number": null,
+            "precision": "text",
+            "bbox": null,
+            "coordinate_system": null,
+            "start": 0,
+            "end": 20,
+            "locator": {},
+            "engine": "inline-exact"
+          }
+        ],
+        "provenance": null
+      },
+      "labels": {
+        "extraction": {
+          "subject": "Alice",
+          "object": "Acme",
+          "polarity": "unknown",
+          "spans": 1
+        }
+      },
+      "slices": [
+        "positive"
+      ],
+      "failure_denominators": {},
+      "ontology": null,
+      "class_uris": null
+    },
+    {
+      "id": "negation",
+      "source": {
+        "document_id": "inline-document_2161be03cc6f59e53fb18714ead28b96",
+        "generation_id": "inline-generation_2161be03cc6f59e53fb18714ead28b96",
+        "source": {
+          "document_id": "inline-document_2161be03cc6f59e53fb18714ead28b96",
+          "source_version_id": "inline-source_2161be03cc6f59e53fb18714ead28b96",
+          "sha256": "665cc471912c64defd76d87ebe3b97fd91a0ed00d3dd07c6eb140a80beb8d3a2",
+          "media_type": "text/plain",
+          "byte_size": 28,
+          "filename": null,
+          "tenant_id": null,
+          "workspace_id": null,
+          "policy_refs": [],
+          "classification": null
+        },
+        "blocks": [
+          {
+            "block_id": "inline-block_2161be03cc6f59e53fb18714ead28b96",
+            "type": "paragraph",
+            "text": "Alice does not work at Acme.",
+            "raw_text": "Alice does not work at Acme.",
+            "reading_order": 0,
+            "page_number": null,
+            "parent_section_id": null,
+            "section_path": [],
+            "evidence_refs": [
+              "inline-evidence_2161be03cc6f59e53fb18714ead28b96"
+            ],
+            "policy_refs": [],
+            "synthetic": false,
+            "extensions": {}
+          }
+        ],
+        "pages": [],
+        "tables": [],
+        "evidence": [
+          {
+            "evidence_id": "inline-evidence_2161be03cc6f59e53fb18714ead28b96",
+            "source_version_id": "inline-source_2161be03cc6f59e53fb18714ead28b96",
+            "page_number": null,
+            "precision": "text",
+            "bbox": null,
+            "coordinate_system": null,
+            "start": 0,
+            "end": 28,
+            "locator": {},
+            "engine": "inline-exact"
+          }
+        ],
+        "provenance": null
+      },
+      "labels": {
+        "extraction": {
+          "subject": "Alice",
+          "object": "Acme",
+          "polarity": "negative",
+          "spans": 1
+        }
+      },
+      "slices": [
+        "negation"
+      ],
+      "failure_denominators": {},
+      "ontology": null,
+      "class_uris": null
+    },
+    {
+      "id": "unicode-repeat",
+      "source": {
+        "document_id": "inline-document_5f26f4f7f9b99973aaa01e961016fd12",
+        "generation_id": "inline-generation_5f26f4f7f9b99973aaa01e961016fd12",
+        "source": {
+          "document_id": "inline-document_5f26f4f7f9b99973aaa01e961016fd12",
+          "source_version_id": "inline-source_5f26f4f7f9b99973aaa01e961016fd12",
+          "sha256": "33d1dff266445951562d16f52558a23f98b35b51d8ba1acf19b7dba96f6fb585",
+          "media_type": "text/plain",
+          "byte_size": 43,
+          "filename": null,
+          "tenant_id": null,
+          "workspace_id": null,
+          "policy_refs": [],
+          "classification": null
+        },
+        "blocks": [
+          {
+            "block_id": "inline-block_5f26f4f7f9b99973aaa01e961016fd12",
+            "type": "paragraph",
+            "text": "Élodie joined Élan. Élodie joined Élan.",
+            "raw_text": "Élodie joined Élan. Élodie joined Élan.",
+            "reading_order": 0,
+            "page_number": null,
+            "parent_section_id": null,
+            "section_path": [],
+            "evidence_refs": [
+              "inline-evidence_5f26f4f7f9b99973aaa01e961016fd12"
+            ],
+            "policy_refs": [],
+            "synthetic": false,
+            "extensions": {}
+          }
+        ],
+        "pages": [],
+        "tables": [],
+        "evidence": [
+          {
+            "evidence_id": "inline-evidence_5f26f4f7f9b99973aaa01e961016fd12",
+            "source_version_id": "inline-source_5f26f4f7f9b99973aaa01e961016fd12",
+            "page_number": null,
+            "precision": "text",
+            "bbox": null,
+            "coordinate_system": null,
+            "start": 0,
+            "end": 39,
+            "locator": {},
+            "engine": "inline-exact"
+          }
+        ],
+        "provenance": null
+      },
+      "labels": {
+        "extraction": {
+          "subject": "Élodie",
+          "object": "Élan",
+          "polarity": "unknown",
+          "spans": 1,
+          "evidence_start": 20
+        }
+      },
+      "slices": [
+        "unicode",
+        "repeated_quote"
+      ],
+      "failure_denominators": {},
+      "ontology": null,
+      "class_uris": null
+    },
+    {
+      "id": "distant-support",
+      "source": {
+        "document_id": "inline-document_a0669836f653f1477cf23ae7cbc1a337",
+        "generation_id": "inline-generation_a0669836f653f1477cf23ae7cbc1a337",
+        "source": {
+          "document_id": "inline-document_a0669836f653f1477cf23ae7cbc1a337",
+          "source_version_id": "inline-source_a0669836f653f1477cf23ae7cbc1a337",
+          "sha256": "7cbe02427d65c293e05f59e8139e67cdf40c49b6eb5a67a1726157bcea234e0d",
+          "media_type": "text/plain",
+          "byte_size": 726,
+          "filename": null,
+          "tenant_id": null,
+          "workspace_id": null,
+          "policy_refs": [],
+          "classification": null
+        },
+        "blocks": [
+          {
+            "block_id": "inline-block_a0669836f653f1477cf23ae7cbc1a337",
+            "type": "paragraph",
+            "text": "Alice works for the company described later.\nOther source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. \nThe company is Acme.",
+            "raw_text": "Alice works for the company described later.\nOther source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. Other source context. \nThe company is Acme.",
+            "reading_order": 0,
+            "page_number": null,
+            "parent_section_id": null,
+            "section_path": [],
+            "evidence_refs": [
+              "inline-evidence_a0669836f653f1477cf23ae7cbc1a337"
+            ],
+            "policy_refs": [],
+            "synthetic": false,
+            "extensions": {}
+          }
+        ],
+        "pages": [],
+        "tables": [],
+        "evidence": [
+          {
+            "evidence_id": "inline-evidence_a0669836f653f1477cf23ae7cbc1a337",
+            "source_version_id": "inline-source_a0669836f653f1477cf23ae7cbc1a337",
+            "page_number": null,
+            "precision": "text",
+            "bbox": null,
+            "coordinate_system": null,
+            "start": 0,
+            "end": 726,
+            "locator": {},
+            "engine": "inline-exact"
+          }
+        ],
+        "provenance": null
+      },
+      "labels": {
+        "extraction": {
+          "subject": "Alice",
+          "object": "Acme",
+          "polarity": "unknown",
+          "spans": 2
+        }
+      },
+      "slices": [
+        "multi_span",
+        "distant_support"
+      ],
+      "failure_denominators": {},
+      "ontology": null,
+      "class_uris": null
+    },
+    {
+      "id": "year-precision",
+      "source": {
+        "document_id": "inline-document_2d5c3e0631b41d857e0b1fb6673a3481",
+        "generation_id": "inline-generation_2d5c3e0631b41d857e0b1fb6673a3481",
+        "source": {
+          "document_id": "inline-document_2d5c3e0631b41d857e0b1fb6673a3481",
+          "source_version_id": "inline-source_2d5c3e0631b41d857e0b1fb6673a3481",
+          "sha256": "86385f86ea8d9c2472821a796dbdc3b84045e9eb4925dbfc5e7e1fec8a8a6d60",
+          "media_type": "text/plain",
+          "byte_size": 26,
+          "filename": null,
+          "tenant_id": null,
+          "workspace_id": null,
+          "policy_refs": [],
+          "classification": null
+        },
+        "blocks": [
+          {
+            "block_id": "inline-block_2d5c3e0631b41d857e0b1fb6673a3481",
+            "type": "paragraph",
+            "text": "Alice joined Acme in 2020.",
+            "raw_text": "Alice joined Acme in 2020.",
+            "reading_order": 0,
+            "page_number": null,
+            "parent_section_id": null,
+            "section_path": [],
+            "evidence_refs": [
+              "inline-evidence_2d5c3e0631b41d857e0b1fb6673a3481"
+            ],
+            "policy_refs": [],
+            "synthetic": false,
+            "extensions": {}
+          }
+        ],
+        "pages": [],
+        "tables": [],
+        "evidence": [
+          {
+            "evidence_id": "inline-evidence_2d5c3e0631b41d857e0b1fb6673a3481",
+            "source_version_id": "inline-source_2d5c3e0631b41d857e0b1fb6673a3481",
+            "page_number": null,
+            "precision": "text",
+            "bbox": null,
+            "coordinate_system": null,
+            "start": 0,
+            "end": 26,
+            "locator": {},
+            "engine": "inline-exact"
+          }
+        ],
+        "provenance": null
+      },
+      "labels": {
+        "extraction": {
+          "subject": "Alice",
+          "object": "Acme",
+          "polarity": "unknown",
+          "spans": 1,
+          "year": "2020",
+          "precision": "year"
+        }
+      },
+      "slices": [
+        "temporal_precision"
+      ],
+      "failure_denominators": {},
+      "ontology": null,
+      "class_uris": null
+    },
+    {
+      "id": "ontology-modes",
+      "source": {
+        "document_id": "inline-document_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+        "generation_id": "inline-generation_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+        "source": {
+          "document_id": "inline-document_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+          "source_version_id": "inline-source_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+          "sha256": "030549a81f2b45ad55d6ba63c629501d52f6b4a646810e4ea8b32c6d23376f79",
+          "media_type": "text/plain",
+          "byte_size": 20,
+          "filename": null,
+          "tenant_id": null,
+          "workspace_id": null,
+          "policy_refs": [],
+          "classification": null
+        },
+        "blocks": [
+          {
+            "block_id": "inline-block_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+            "type": "paragraph",
+            "text": "Alice works at Acme.",
+            "raw_text": "Alice works at Acme.",
+            "reading_order": 0,
+            "page_number": null,
+            "parent_section_id": null,
+            "section_path": [],
+            "evidence_refs": [
+              "inline-evidence_123c3ef60e3cdb8f1c8ba4ecd72e9610"
+            ],
+            "policy_refs": [],
+            "synthetic": false,
+            "extensions": {}
+          }
+        ],
+        "pages": [],
+        "tables": [],
+        "evidence": [
+          {
+            "evidence_id": "inline-evidence_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+            "source_version_id": "inline-source_123c3ef60e3cdb8f1c8ba4ecd72e9610",
+            "page_number": null,
+            "precision": "text",
+            "bbox": null,
+            "coordinate_system": null,
+            "start": 0,
+            "end": 20,
+            "locator": {},
+            "engine": "inline-exact"
+          }
+        ],
+        "provenance": null
+      },
+      "labels": {
+        "extraction": {
+          "subject": "Alice",
+          "object": "Acme",
+          "polarity": "unknown",
+          "spans": 1,
+          "strict_count": 0,
+          "guidance_count": 1
+        }
+      },
+      "slices": [
+        "ontology_guidance",
+        "ontology_strict"
+      ],
+      "failure_denominators": {},
+      "ontology": {
+        "ontology_id": "fixture-ontology",
+        "version_id": "fixture-ontology-v1",
+        "name": "Fixture vocabulary scope",
+        "syntax": "turtle",
+        "content": "<urn:fixture:Person> a <http://www.w3.org/2002/07/owl#Class> .",
+        "terms": [
+          {
+            "uri": "urn:fixture:Person",
+            "label": "Person",
+            "kind": "class",
+            "definition": "",
+            "parents": [],
+            "domain": [],
+            "range": [],
+            "labels": [],
+            "definitions": []
+          }
+        ],
+        "diagnostics": [],
+        "imports": {},
+        "dependencies": [],
+        "nquads": "<urn:fixture:Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .",
+        "blank_node_scope": "fixture-ontology-v1"
+      },
+      "class_uris": null
+    }
+  ]
+}
