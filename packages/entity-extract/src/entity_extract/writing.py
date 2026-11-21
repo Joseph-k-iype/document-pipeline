@@ -24,6 +24,7 @@ from .materialization import (
     acquire_namespace,
     default_store,
     plan_identity,
+    release_namespace,
     validate_plan,
 )
 from .metadata import GraphEdge, GraphNode, KGDelta, KGRun, MetadataBundle, StageOutcome
@@ -576,7 +577,7 @@ async def write_result(
     finally:
         if lease is not None:
             try:
-                await asyncio.to_thread(lease.release)
+                await release_namespace(lease)
             except Exception:
                 if original_error is None:
                     raise
@@ -663,7 +664,7 @@ async def areconcile_write(
     try:
         return await _reconcile_plan(graph, plan, store)
     finally:
-        await asyncio.to_thread(lease.release)
+        await release_namespace(lease)
 
 
 def reconcile_write(client, plan_id, **kwargs):
@@ -750,7 +751,7 @@ async def aabandon_write(
             setattr(exc, name, value)
         raise
     finally:
-        await asyncio.to_thread(lease.release)
+        await release_namespace(lease)
 
 
 def abandon_write(client, plan_id, **kwargs):

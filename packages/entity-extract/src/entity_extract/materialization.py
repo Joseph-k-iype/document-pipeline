@@ -527,6 +527,32 @@ class PostgresNamespaceCoordinator:
             raise
 
 
+async def _finish_cleanup(cleanup):
+    """Own one cleanup task until it finishes, retaining caller cancellation."""
+    cancelled = False
+    while not cleanup.done():
+        try:
+            await asyncio.shield(cleanup)
+        except asyncio.CancelledError:
+            cancelled = True
+        except Exception:
+            break
+    try:
+        result = cleanup.result()
+    except Exception:
+        if cancelled:
+            raise asyncio.CancelledError from None
+        raise
+    if cancelled:
+        raise asyncio.CancelledError
+    return result
+
+
+async def release_namespace(lease):
+    """Release exactly once even if caller cancellation occurs while queued."""
+    await _finish_cleanup(asyncio.create_task(asyncio.to_thread(lease.release)))
+
+
 async def acquire_namespace(coordinator, namespace):
     """Cancellation cannot orphan a lock acquired by an off-thread waiter."""
     future = asyncio.create_task(asyncio.to_thread(coordinator.acquire, namespace))
@@ -538,18 +564,10 @@ async def acquire_namespace(coordinator, namespace):
             lease = await future
             await asyncio.to_thread(lease.release)
 
-        cleanup = asyncio.create_task(release_when_acquired())
         # A second cancellation must not cancel the acquisition or its release.
         # Keep ownership until the bounded acquisition and single release finish.
-        while not cleanup.done():
-            try:
-                await asyncio.shield(cleanup)
-            except asyncio.CancelledError:
-                continue
-            except Exception:
-                break
         try:
-            cleanup.result()
+            await _finish_cleanup(asyncio.create_task(release_when_acquired()))
         except (Exception, asyncio.CancelledError):
             pass  # Preserve the original cancellation, including acquisition timeout.
         raise
