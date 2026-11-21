@@ -266,3 +266,8 @@ Cleanup completed after verification: all ten clean task implementer worktrees
 were removed, retaining their branch references. Only the task-created
 `codex-entity-arch-neo4j` container was removed; existing user services and unrelated
 workspace files were preserved. No deployment, remote push or publication occurred.
+
+Final status inspection also found concurrent uncommitted provider-instrumentation
+edits in the chunk/embed and extraction clients/providers. These were not made by
+this implementation task and remain untouched and unstaged. The checks and built
+artifacts above cover the committed architecture implementation, not those edits.
