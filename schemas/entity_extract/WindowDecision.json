@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "reuse",
+        "extract"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "index": {
+      "minimum": 0,
+      "title": "Index",
+      "type": "integer"
+    },
+    "previous_payload_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Payload Sha256"
+    },
+    "previous_window_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Window Id"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "window_id": {
+      "title": "Window Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "index",
+    "window_id",
+    "action",
+    "reason"
+  ],
+  "title": "WindowDecision",
+  "type": "object"
+}

@@ -12,16 +12,22 @@ from entity_extract.postgres import PostgresMetadataStore
 
 # existing_engine, provider, policy and these authorization callbacks are host-owned.
 metadata = PostgresMetadataStore(
-    engine=existing_engine, tenant_id=tenant_id, authorize=authorize_metadata,
+    engine=existing_engine,
+    tenant_id=tenant_id,
+    authorize=authorize_metadata,
 )
 windows = PostgresCheckpointStore(
-    engine=existing_engine, tenant_id=tenant_id, authorize=authorize_checkpoint,
+    engine=existing_engine,
+    tenant_id=tenant_id,
+    authorize=authorize_checkpoint,
 )
 metadata.initialize()
 windows.initialize()
 client = ExtractionClient(
-    provider=provider, policy=policy,
-    metadata_store=metadata, checkpoint_store=windows,
+    provider=provider,
+    policy=policy,
+    metadata_store=metadata,
+    checkpoint_store=windows,
 )
 ```
 

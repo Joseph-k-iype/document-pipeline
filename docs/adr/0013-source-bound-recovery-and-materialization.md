@@ -16,6 +16,14 @@ from graph transactions. Recovery therefore reconciles receipts under fresh
 permissions rather than claiming a distributed atomic commit. Abandonment records
 release of a plan under host authority, not reversal of graph mutations.
 
+Incremental reuse keeps a separate computation pin rather than changing existing
+source-generation or cache identities. Verified structural mappings must preserve
+all consumed and context ranges; accepted output is validated and rebound through
+ordinary target-source extraction, creating fresh target identities and consumer
+lineage. Missing dependencies or opaque extensions force recomputation. Proposed
+supersession/removal remains reviewable; reprocessing does not delete graph claims.
+See the [incremental contract](../../packages/entity-extract/docs/incremental.md).
+
 Derived projections preserve source claims and evidence mappings while naming their
 retrieval scope explicitly. They do not become evidence for their own claims,
 publication approvals or a substitute graph authority. This separation lets hosts

@@ -25,7 +25,7 @@ contracts with those wire types; select the `Legacy*` schema for an old 1.0 payl
 `MetadataBundle` accepts both versions without changing immutable identities.
 A schema filename is not a migration instruction or an approval decision.
 
-Checkpoint, qualification, graph projection and graph materialization
+Checkpoint, qualification, graph projection, incremental and graph materialization
 schemas describe persisted or portable SDK data. Experiment fixtures establish
 mechanics; they do not establish semantic qualification. GraphRAG table schemas
 cover the declared structural interchange scope, not a complete retrieval index.

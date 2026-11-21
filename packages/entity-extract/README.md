@@ -75,6 +75,12 @@ existing ledger, current admission and captured claim for checkpoint acceptance;
 its original prepare provenance travels with the rich outcome. See the offline
 [checkpoint example](examples/checkpoints.py) and [storage setup](docs/storage.md).
 
+## Incremental extraction
+
+`plan_incremental(previous, edited_source, ...)` returns a reviewable `IncrementalPlan` without provider calls; `extract_incremental(previous, edited_source, plan=plan, ...)` returns the new result and proposed changes. Async equivalents are available. Execution rechecks the captured plan against current source, configuration, contexts, checkpoints and permissions. Reused work retains original producer evidence while spans and canonical identities are rebuilt for the target generation.
+
+Reuse requires verified unique structural mappings, unchanged consumed/context ranges and matching computation pins. Missing pins, ambiguous mappings, opaque extensions and deep cross-window dependencies conservatively require extraction. Pipeline-wide upstream fingerprints can invalidate all windows. Supersession/removal remains proposed; extraction does not change graph records or host review decisions. See the [eligibility and host integration details](docs/incremental.md) and offline [incremental example](examples/incremental_reprocessing.py).
+
 ## Metadata and lifecycle
 
 `result.metadata` contains actual processing/context/candidate records. `written.metadata` contains graph mutation revisions, observed graph records and store mappings. Later operations return their own bundles; they never append to a terminal extraction. `MetadataBundle.authorized_dump(context=..., authorize=...)` checks every record and each protected typed reference/lineage neighbor before serialization. Reference checks use the `serialize_reference` action with a `LineageReference`. See [lifecycle.py](examples/lifecycle.py) and [generated schemas](../../schemas/entity_extract).

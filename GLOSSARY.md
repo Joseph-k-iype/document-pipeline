@@ -95,3 +95,5 @@ _Avoid_: Original evidence, automatically verified fact
 **Graph materialization plan**: An exact ordered proposal to persist identified candidate versions into a graph namespace from a pinned baseline revision. Execution receipts describe what was applied; the plan itself grants no write or publication authority.
 
 **Evidence projection**: A derived serving representation of extracted entities and source claims that retains their canonical identities and original evidence mappings. Its retrieval structures do not add source support or approve claims.
+
+**Incremental extraction plan**: A reviewable decision about which accepted source-window computations remain eligible for a changed source and which require extraction. It does not grant reuse permission or change reviewed knowledge.
