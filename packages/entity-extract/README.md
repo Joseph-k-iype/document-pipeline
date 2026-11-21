@@ -37,6 +37,44 @@ Duck-typed extension points are documented in `protocols.py`: completion provide
 
 `ExtractionConfig.from_file` loads JSON, TOML or YAML (`yaml` extra). See [config.json](examples/config.json). For RDF context use `OntologyManager.import_bundle`, then `client.extract(source, ontology=bundle, class_uris=["urn:example:Person"])`. Omit `class_uris` for all eligible classes. Context neighborhoods are bounded and expose omissions. Guidance is default; set `ontology_mode="strict"` for closed vocabulary. This is not a general OWL reasoner.
 
+## Bounded execution and completed-window recovery
+
+Built-in strategies process independent source windows concurrently up to
+`concurrency`, then merge coverage and candidates in source order. A shared
+attempt/tool/deadline governor reserves worst-case transport capacity for mandatory
+stages before optional repair. Each window owns its assessments, context and audit
+session; extension calls within one window remain serial. Cancellation retains
+actual completed and unknown attempts, and never becomes ordinary partial success.
+Provider numeric usage must be finite and nonnegative; Boolean measurements reject.
+Nonnumeric provider detail objects are omitted from the numeric usage projection.
+
+`MemoryCheckpointStore` provides process-local accepted-window recovery. For durable
+recovery use `PostgresCheckpointStore(engine=existing_engine, tenant_id=...)`, with
+explicit `initialize()` or [003_windows.sql](migrations/003_windows.sql), or
+`LedgerCheckpointStore` with an existing host ledger and current claim. A fresh
+client resumes the exact accepted candidates, assessments and context without
+repeating verification/critique calls. Source spans and canonical identities are
+revalidated; checkpoint durability never upgrades captured audit durability.
+First acceptance wins and competing producers return that same winner. Historical
+untyped incomplete checkpoints need recomputation; the `save` spelling remains a
+compatibility alias for typed acceptance.
+
+Checkpoint identity binds source/configuration, actual prompt/schema content, model,
+RDF content, selected context, scopes and host policy. Custom extensions without an
+explicit `revision` disable reuse conservatively. That revision must cover their
+complete behavior and configuration; optional `configuration_digest` and
+`cache_identity` declarations also enter identity. The built-in ontology retriever
+binds its algorithm, index revision and RDF data. Additional source dependencies,
+including critique previews, remain distinct from admitted claim evidence.
+
+Storage and audit sinks run on a bounded execution-owned worker pool. Audit writes
+use immutable snapshots and adopt durability only after acknowledgement. An
+uncancellable backend write can finish after timeout; later recovery consults
+accepted records. No backend receipt is invented. Runtime SDK extraction uses the
+existing ledger, current admission and captured claim for checkpoint acceptance;
+its original prepare provenance travels with the rich outcome. See the offline
+[checkpoint example](examples/checkpoints.py).
+
 ## Metadata and lifecycle
 
 `result.metadata` contains actual processing/context/candidate records. `written.metadata` contains graph mutation revisions, observed graph records and store mappings. Later operations return their own bundles; they never append to a terminal extraction. `MetadataBundle.authorized_dump(context=..., authorize=...)` checks every record and each protected typed reference/lineage neighbor before serialization. Reference checks use the `serialize_reference` action with a `LineageReference`. See [lifecycle.py](examples/lifecycle.py) and [generated schemas](../../schemas/entity_extract).

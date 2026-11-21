@@ -170,4 +170,4 @@ def test_deep_repair_is_verified_and_retained_on_checkpoint_resume():
     assert len(first.assertions) == 1 and first.id == second.id
     assert first.assessments[0].verdict == "supported"
     assert p.stages.count("repair") == 1
-    assert p.stages.count("verify") == 3
+    assert p.stages.count("verify") == 2

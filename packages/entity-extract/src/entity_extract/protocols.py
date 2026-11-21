@@ -34,8 +34,10 @@ class OntologyRetriever(Protocol):
 
 
 class CheckpointStore(Protocol):
+    durable: bool
+
     def load(self, key: str) -> dict | None: ...
-    def save(self, key: str, value: dict) -> None: ...
+    def accept(self, key: str, value: dict) -> dict: ...
 
 
 class MetadataStore(Protocol):
