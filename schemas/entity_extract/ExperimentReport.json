@@ -4032,6 +4032,18 @@
           "title": "Assessments",
           "type": "array"
         },
+        "computation_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Computation Fingerprint"
+        },
         "coverage": {
           "items": {
             "$ref": "#/$defs/Coverage"

@@ -13,7 +13,8 @@ from entity_extract.writing import recover_write
 from chunk_embed.provenance import ExecutionContext
 
 plans = PostgresWritePlanStore(
-    engine=existing_engine, tenant_id="tenant",
+    engine=existing_engine,
+    tenant_id="tenant",
     authorize=host_plan_permission_check,
 )
 # Explicit installation: also creates the namespace-coordination table.
@@ -22,7 +23,9 @@ written = client.write(result, plan_store=plans, require_durable_plan=True)
 
 # A fresh client can recover using only the protected plan ID and current context.
 recovered = recover_write(
-    fresh_client, written.plan_id, plan_store=plans,
+    fresh_client,
+    written.plan_id,
+    plan_store=plans,
     context=ExecutionContext(tenant_id="tenant", actor_id="current-actor"),
 )
 ```
@@ -111,11 +114,17 @@ Future SDK resume of an abandoned plan is prohibited.
 from entity_extract.writing import abandon_write, reconcile_write
 
 decision = abandon_write(
-    client, plan_id, plan_store=plans, context=current_admin_context,
+    client,
+    plan_id,
+    plan_store=plans,
+    context=current_admin_context,
     reason_code="approval_revoked",
 )
 status = reconcile_write(
-    client, plan_id, plan_store=plans, context=current_read_context,
+    client,
+    plan_id,
+    plan_store=plans,
+    context=current_read_context,
 )
 ```
 

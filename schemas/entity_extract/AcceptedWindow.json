@@ -6430,6 +6430,18 @@
       "title": "Assessments",
       "type": "array"
     },
+    "computation_fingerprint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Computation Fingerprint"
+    },
     "context_dependencies": {
       "default": [],
       "items": {
@@ -6442,6 +6454,23 @@
       "default": true,
       "title": "Dependencies Complete",
       "type": "boolean"
+    },
+    "dependencies_scope": {
+      "anyOf": [
+        {
+          "enum": [
+            "explicit",
+            "whole_document",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dependencies Scope"
     },
     "fingerprint": {
       "title": "Fingerprint",
@@ -6505,6 +6534,21 @@
     "source_generation_id": {
       "title": "Source Generation Id",
       "type": "string"
+    },
+    "source_windows": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/AdmittedSource"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Windows"
     },
     "state": {
       "const": "complete",

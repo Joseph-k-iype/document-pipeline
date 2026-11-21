@@ -87,9 +87,13 @@ host's authorized artifact storage; this module does not create a competing stor
 
 ```python
 context = projection_client.neighborhood(
-    projection, root_ids=(entity_id,), max_hops=1,
-    max_entities=20, max_assertions=30,
-    max_evidence_chars=10000, max_evidence_bytes=40000,
+    projection,
+    root_ids=(entity_id,),
+    max_hops=1,
+    max_entities=20,
+    max_assertions=30,
+    max_evidence_chars=10000,
+    max_evidence_bytes=40000,
     context=current_context,
 )
 ```

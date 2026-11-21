@@ -7,6 +7,14 @@ from pathlib import Path
 from entity_extract.checkpoints import AcceptedWindow, AdmittedSource
 from entity_extract.config import ExtractionConfig
 from entity_extract.evaluation import ScoredObservation
+from entity_extract.incremental import (
+    ChangeProposal,
+    IncrementalPlan,
+    IncrementalResult,
+    SectionMapping,
+    SourceRange,
+    WindowDecision,
+)
 from entity_extract.materialization import (
     BatchManifest,
     PlanAbandonment,
@@ -74,6 +82,12 @@ PUBLIC_MODELS = (
     AdmittedSource,
     AcceptedWindow,
     ScoredObservation,
+    SourceRange,
+    SectionMapping,
+    WindowDecision,
+    ChangeProposal,
+    IncrementalPlan,
+    IncrementalResult,
     LabeledCase,
     QualificationDataset,
     ProviderIdentity,

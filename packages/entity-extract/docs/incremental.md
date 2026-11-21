@@ -12,9 +12,7 @@ it makes no model quality or cost claim.
 
 ```python
 plan = client.plan_incremental(previous_result, edited_document, context=context)
-outcome = client.extract_incremental(
-    previous_result, edited_document, plan=plan, context=context
-)
+outcome = client.extract_incremental(previous_result, edited_document, plan=plan, context=context)
 new_result = outcome.result
 for proposal in outcome.changes:
     assert proposal.state == "proposed"

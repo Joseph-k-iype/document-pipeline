@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "supersede",
+        "remove"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "previous_assertion_id": {
+      "title": "Previous Assertion Id",
+      "type": "string"
+    },
+    "replacement_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Replacement Ids",
+      "type": "array"
+    },
+    "state": {
+      "const": "proposed",
+      "default": "proposed",
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "previous_assertion_id",
+    "action"
+  ],
+  "title": "ChangeProposal",
+  "type": "object"
+}
