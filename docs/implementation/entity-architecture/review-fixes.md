@@ -51,3 +51,43 @@ for all three changed source modules. The private environment avoids the normal
 shared development environment's older installed SDK wheel inside isolated worker
 processes. Final installed-wheel qualification and the full suite remain integration
 checks owned by the parent implementation task.
+
+## Repeated coordinator cancellation
+
+Red: a public `MemoryNamespaceCoordinator` waiter cancelled twice while its
+acquisition thread was blocked discarded the acquired lease after the holder
+released it. A subsequent namespace acquisition failed with the configured busy
+timeout. The first shield protected acquisition only until the initial
+cancellation; directly awaiting its task during cleanup exposed it to the next one.
+
+Green: cancellation now transfers acquisition and its single release into one
+cleanup task. The caller shields that task and continues waiting through repeated
+cancellations. Cleanup retains ownership until the bounded acquisition either
+fails or returns a lease and its release finishes, then preserves the caller's
+original cancellation. It performs no retry or additional release.
+
+The regression covers both releasing the holder before acquisition timeout and
+leaving it held until the bounded timeout expires, followed by successful namespace
+reuse. The full materialization recovery module, including the existing real
+PostgreSQL advisory-lock cancellation case, passed: **23 passed in 3.86 seconds**.
+Ruff, formatting and mypy passed for the changed module/tests. This follow-up is
+based on integration `91fa9f0`; no coordinator policy or timeout configuration changed.
+
+The same review also confirmed queued release cancellation in `awrite`'s `finally`
+block. A public writer regression occupies a single-worker executor after final
+audit acceptance, cancels the writer twice while its release is queued, then
+attempts namespace reuse. Before the fix the next acquisition timed out; afterward
+it succeeds and the graph retains its one actual committed revision.
+
+A shared cleanup awaiter now protects both acquisition cleanup and each owned
+lease release in write, reconciliation, and abandonment. It dispatches release
+once, waits through repeated caller cancellation, consumes the cleanup outcome,
+and then propagates cancellation. Existing synchronous release failures still
+propagate when the caller was not cancelled.
+
+After merging integration `260634d`, the recovery and graph adapter modules passed
+with actual FalkorDB/Neo4j qualification enabled: **38 passed in 5.49 seconds**.
+This includes all six real graph cases and the real PostgreSQL cancellation test.
+Ruff and formatting passed for the three changed Python files; mypy passed for
+both affected source modules. The two cancellation regressions were each observed
+red through public coordinator/writer interfaces before their fixes.

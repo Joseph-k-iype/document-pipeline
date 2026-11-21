@@ -490,3 +490,81 @@ def test_postgres_waiter_cancellation_releases_acquired_session_lock():
         await asyncio.to_thread(final.release)
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("release_before_timeout", [True, False])
+def test_repeated_waiter_cancellation_cleans_up_before_namespace_reuse(release_before_timeout):
+    import asyncio
+
+    from entity_extract.materialization import MemoryNamespaceCoordinator, acquire_namespace
+
+    async def scenario():
+        coordinator = MemoryNamespaceCoordinator(tenant_id="repeated-cancel", timeout_seconds=0.2)
+        first = coordinator.acquire("bounded-waiter")
+        waiter = asyncio.create_task(acquire_namespace(coordinator, "bounded-waiter"))
+        await asyncio.sleep(0.02)
+        waiter.cancel()
+        await asyncio.sleep(0)
+        waiter.cancel()
+        await asyncio.sleep(0)
+        if release_before_timeout:
+            first.release()
+        with pytest.raises(asyncio.CancelledError):
+            await waiter
+        if not release_before_timeout:
+            first.release()
+        # Let the previously blocked off-thread acquisition finish. Cancellation
+        # must release its lease before a subsequent writer needs the namespace.
+        await asyncio.sleep(0.05)
+        final = await acquire_namespace(coordinator, "bounded-waiter")
+        final.release()
+
+    asyncio.run(scenario())
+
+
+def test_cancelled_writer_releases_namespace_even_when_release_is_queued():
+    import asyncio
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    from entity_extract.materialization import MemoryNamespaceCoordinator, acquire_namespace
+
+    graph = MemoryGraph("cancel-queued-release")
+    client = ExtractionClient({"strategy": "llm_joint"}, provider=Provider(), graph=graph)
+    result = client.extract("Alice works at Acme.")
+
+    async def scenario():
+        executor = ThreadPoolExecutor(max_workers=1)
+        loop = asyncio.get_running_loop()
+        loop.set_default_executor(executor)
+        blocker = Event()
+        completed = asyncio.Event()
+
+        class AuditSink:
+            durable = False
+
+            def append(self, bundle):
+                if bundle.status == "complete":
+                    # Occupy the only worker after final audit acceptance so a
+                    # lease release has to wait for executor capacity.
+                    executor.submit(blocker.wait, 1)
+                    loop.call_soon_threadsafe(completed.set)
+
+        client.sink = AuditSink()
+        coordinator = MemoryNamespaceCoordinator(tenant_id="local", timeout_seconds=0.2)
+        writing = asyncio.create_task(
+            client.awrite(result, coordinator=coordinator, namespace="queued-release")
+        )
+        await asyncio.wait_for(completed.wait(), timeout=1)
+        await asyncio.sleep(0.02)
+        writing.cancel()
+        await asyncio.sleep(0)
+        writing.cancel()
+        blocker.set()
+        with pytest.raises(asyncio.CancelledError):
+            await writing
+        final = await acquire_namespace(coordinator, "queued-release")
+        final.release()
+        assert graph.head()["revision"] == 1
+
+    asyncio.run(scenario())
