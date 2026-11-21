@@ -1,4 +1,74 @@
 {
+  "$defs": {
+    "LineageReference": {
+      "additionalProperties": false,
+      "description": "A resolvable SDK identity or explicitly declared host-owned identity.",
+      "properties": {
+        "identity": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Identity",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "namespace": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Namespace"
+        },
+        "schema_version": {
+          "const": "1.2",
+          "default": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "default": "sdk",
+          "enum": [
+            "sdk",
+            "host"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "kind",
+        "identity"
+      ],
+      "title": "LineageReference",
+      "type": "object"
+    }
+  },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -44,16 +114,9 @@
       "title": "Corpus Id"
     },
     "created_at": {
-      "anyOf": [
-        {
-          "format": "date-time",
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "title": "Created At"
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
     },
     "id": {
       "maxLength": 512,
@@ -61,32 +124,16 @@
       "title": "Id",
       "type": "string"
     },
-    "key_ref": {
-      "title": "Key Ref",
+    "key": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Key",
       "type": "string"
-    },
-    "logical_id": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Logical Id"
     },
     "namespace": {
+      "maxLength": 512,
+      "minLength": 1,
       "title": "Namespace",
-      "type": "string"
-    },
-    "object_id": {
-      "title": "Object Id",
-      "type": "string"
-    },
-    "object_version": {
-      "title": "Object Version",
       "type": "string"
     },
     "operation_id": {
@@ -121,33 +168,22 @@
       "title": "Policy Refs",
       "type": "array"
     },
-    "previous_id": {
+    "receipt_ref": {
       "anyOf": [
         {
-          "type": "string"
+          "$ref": "#/$defs/LineageReference"
         },
         {
           "type": "null"
         }
       ],
-      "default": null,
-      "title": "Previous Id"
-    },
-    "receipt_ref": {
-      "title": "Receipt Ref",
-      "type": "string"
+      "default": null
     },
     "record_type": {
       "const": "store_key_map",
       "default": "store_key_map",
       "title": "Record Type",
       "type": "string"
-    },
-    "revision": {
-      "default": 1,
-      "minimum": 1,
-      "title": "Revision",
-      "type": "integer"
     },
     "run_id": {
       "anyOf": [
@@ -162,27 +198,47 @@
       "title": "Run Id"
     },
     "schema_version": {
-      "default": "1.0",
-      "enum": [
-        "1.0",
-        "1.1",
-        "1.2"
-      ],
+      "const": "1.2",
+      "default": "1.2",
       "title": "Schema Version",
       "type": "string"
     },
     "storage_version": {
-      "title": "Storage Version",
-      "type": "string"
-    },
-    "store_durable": {
-      "default": false,
-      "title": "Store Durable",
-      "type": "boolean"
+      "anyOf": [
+        {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Storage Version"
     },
     "store_ref": {
+      "maxLength": 512,
+      "minLength": 1,
       "title": "Store Ref",
       "type": "string"
+    },
+    "supersedes_id": {
+      "anyOf": [
+        {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Id"
+    },
+    "target": {
+      "$ref": "#/$defs/LineageReference"
     },
     "tenant_id": {
       "anyOf": [
@@ -210,13 +266,10 @@
     }
   },
   "required": [
-    "object_id",
-    "object_version",
+    "target",
     "store_ref",
     "namespace",
-    "key_ref",
-    "storage_version",
-    "receipt_ref"
+    "key"
   ],
   "title": "StoreKeyMap",
   "type": "object"

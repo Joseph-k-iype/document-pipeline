@@ -89,3 +89,9 @@ _Avoid_: Original evidence, automatically verified fact
 **Storage mapping**: A host-declared association between one logical entity/version and a physical key in a named store and namespace. Several mappings may coexist; a storage version is distinct from the logical source version. Recording it performs no write.
 
 **Lineage reference**: A typed SDK identity resolved against supplied evidence, or an explicitly namespaced host identity. A declared host identity is not SDK verification, and an unknown version remains unknown.
+
+**Accepted window**: An immutable accepted extraction result for a bounded source region, including the supporting assessments, context and producer evidence needed to assess reuse. Its reuse remains subject to current permissions and valid dependencies.
+
+**Graph materialization plan**: An exact ordered proposal to persist identified candidate versions into a graph namespace from a pinned baseline revision. Execution receipts describe what was applied; the plan itself grants no write or publication authority.
+
+**Evidence projection**: A derived serving representation of extracted entities and source claims that retains their canonical identities and original evidence mappings. Its retrieval structures do not add source support or approve claims.

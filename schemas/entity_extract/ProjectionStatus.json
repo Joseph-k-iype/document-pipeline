@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "reasons": {
+      "items": {
+        "enum": [
+          "source_changed",
+          "extraction_changed"
+        ],
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "stale": {
+      "title": "Stale",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "stale",
+    "reasons"
+  ],
+  "title": "ProjectionStatus",
+  "type": "object"
+}
