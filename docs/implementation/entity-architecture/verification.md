@@ -46,3 +46,18 @@ Integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/en
 The configured PostgreSQL helper remained in use. The merge was conflict-free and
 retains shared `metadata_references` authorization. ARCH-04 is closed; ARCH-02 and
 ARCH-05 are now ready. No unrelated untracked files were staged.
+
+## ARCH-07 and ARCH-08 — qualification and downstream projections
+
+Merged `181b1a6` from `codex/arch-07` at `4db47e7` and `5268e02` from
+`codex/arch-08` at `3a5db55`. Both merges were conflict-free.
+[ARCH-07 evidence](ARCH-07.md) records pinned experiment, category scoring,
+denominator, drift, and atomic evaluation acceptance checks.
+[ARCH-08 evidence](ARCH-08.md) records both projection consumers, exact support,
+deterministic round trips, drift, bounds, and current-permission checks.
+
+Combined integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests -q`
+— **153 passed, 6 skipped**, 5 pre-existing SWIG deprecation warnings, 21.77s.
+The configured PostgreSQL helper remained in use. ARCH-07 and ARCH-08 are closed;
+ARCH-09 remains blocked on ARCH-02, ARCH-05, and ARCH-06. No unrelated untracked
+files were staged.

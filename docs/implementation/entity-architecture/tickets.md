@@ -11,8 +11,8 @@ Spec: [spec.md](spec.md). Integration: `codex/entity-architecture`.
 | ARCH-04 | A4 indexed metadata and atomic acceptance | — | closed | [ARCH-04](ARCH-04.md); merge `f0878ed` |
 | ARCH-05 | A5 durable graph materialization | ARCH-01, ARCH-04 | in progress | dependencies closed |
 | ARCH-06 | A6 dependency-scoped reprocessing | ARCH-02, ARCH-03 | blocked | pending |
-| ARCH-07 | A7 semantic qualification | ARCH-03 | in progress | dependencies closed |
-| ARCH-08 | A8 portable downstream projections | ARCH-01, ARCH-03 | in progress | dependencies closed |
+| ARCH-07 | A7 semantic qualification | ARCH-03 | closed | [ARCH-07](ARCH-07.md); merge `4db47e7` |
+| ARCH-08 | A8 portable downstream projections | ARCH-01, ARCH-03 | closed | [ARCH-08](ARCH-08.md); merge `3a5db55` |
 | ARCH-09 | schemas, docs, full verification and review fixes | ARCH-01–08 | blocked | pending |
 
 Implementation seams and acceptance scenarios are A1–A8 in the spec. Each ticket
