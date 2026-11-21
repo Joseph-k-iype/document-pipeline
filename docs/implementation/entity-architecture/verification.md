@@ -74,3 +74,17 @@ Integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/en
 The configured PostgreSQL helper remained in use. The merge was conflict-free.
 ARCH-02 is closed; ARCH-06 is now ready. ARCH-09 remains blocked on ARCH-05 and
 ARCH-06. No unrelated untracked files were staged.
+
+## ARCH-05 — durable graph materialization recovery
+
+Merged `aa5508a` from `codex/arch-05` with integration merge `d488dc6`.
+[Ticket evidence](ARCH-05.md) records immutable protected plans, authoritative
+receipt recovery, namespace coordination, abandonment, actual graph adapters,
+and current policy/approval rechecks.
+
+Integration verification: `ENTITY_EXTRACT_INTEGRATION=1 .venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests -q`
+— **204 passed**, no skips, 5 pre-existing SWIG deprecation warnings, 29.60s.
+This includes all six real FalkorDB/Neo4j conformance cases and all 21 recovery
+cases, with configured PostgreSQL supplied by the helper. The merge was
+conflict-free. ARCH-05 is closed; ARCH-09 still awaits ARCH-06, schema/documentation
+qualification, and final review. No unrelated untracked files were staged.
