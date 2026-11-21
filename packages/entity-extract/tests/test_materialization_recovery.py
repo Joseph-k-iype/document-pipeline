@@ -153,7 +153,7 @@ class TwoClaims(Provider):
 
 
 @pytest.mark.asyncio
-async def test_two_namespace_writers_receive_contiguous_noninterleaved_batches():
+async def test_two_namespace_writers_receive_contiguous_noninterleaved_batches(plan_store):
     import asyncio
 
     from chunk_embed.provenance import ExecutionContext
@@ -171,7 +171,10 @@ async def test_two_namespace_writers_receive_contiguous_noninterleaved_batches()
         for i, client in enumerate(clients)
     ]
     outcomes = await asyncio.gather(
-        *(client.awrite(result) for client, result in zip(clients, results, strict=True))
+        *(
+            client.awrite(result, plan_store=plan_store)
+            for client, result in zip(clients, results, strict=True)
+        )
     )
     revisions = sorted(tuple(r["revision"] for r in outcome.receipts) for outcome in outcomes)
     assert revisions == [(1, 2), (3, 4)]

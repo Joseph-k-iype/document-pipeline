@@ -58,7 +58,7 @@ Red: the first public recovery test failed on the missing plan-store module. The
 later governed-abandonment test failed on the absent lifecycle interface. Each
 feature was then implemented through the approved public seam.
 
-Green: **19 recovery tests** exercise all three stores, actual PostgreSQL and host
+Green: **21 recovery tests** exercise all three stores, actual PostgreSQL and host
 ledger, immutable conflicts, accepted-before-apply plans, fresh-client/store
 restart, metadata failure after commit, two contiguous competing writers, partial
 reservation recovery, post-commit permission loss, revoked approvals, governed
@@ -68,8 +68,14 @@ audit I/O, single-slot pools, and memory/PostgreSQL cancellation cleanup.
 The existing real graph qualification suite also passes: **6 passed** across
 FalkorDB `:16379` and isolated Neo4j `:17687`, using unique disposable graph
 namespaces. Combined focused verification: **25 passed**, 3.95 seconds. Ruff,
-formatting and mypy pass for the two SDK modules and recovery tests. Final
-integration/package regression evidence follows after merging the current tip.
+formatting and mypy pass for the two SDK modules and recovery tests.
+
+Merged integration `faaa150` in commit `9d3c28c`, including ARCH-02/07/08. The
+complete entity SDK suite with real graph opt-in passed: **204 passed**, five
+existing SWIG warnings, 29.04 seconds. This includes all 21 recovery cases and all
+six real graph cases. Final host policy callbacks were also offloaded; the 21
+recovery cases passed again after that final adjustment. Namespace contention now
+runs identically on memory, PostgreSQL, and host-ledger plan stores.
 
 ## Limits
 

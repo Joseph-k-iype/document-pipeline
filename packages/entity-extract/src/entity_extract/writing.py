@@ -245,7 +245,7 @@ async def write_result(
         ):
             raise SecurityPolicyError("Current graph admission denied")
 
-    check("graph_plan_read", {"plan_id": plan_id})
+    await asyncio.to_thread(check, "graph_plan_read", {"plan_id": plan_id})
     loaded = await asyncio.to_thread(store.get, plan_id) if plan_id else None
     if plan_id and loaded is None:
         raise ValidationFailure("Materialization plan was not found")
@@ -298,16 +298,16 @@ async def write_result(
     plan_persisted = loaded is not None
     original_error = None
     try:
-        admit()
+        await asyncio.to_thread(admit)
         limit = getattr(graph, "maximum_assertions_per_operation", None)
         if not isinstance(limit, int) or limit < 1:
             raise CapabilityUnavailableError("Graph adapter must declare atomic batch limit")
         lease = await acquire_namespace(coordinator, namespace)
         if await asyncio.to_thread(store.get_abandonment, plan_id) is not None:
             raise ConflictError("Materialization plan was abandoned")
-        admit()
+        await asyncio.to_thread(admit)
         if lease.active_plan_id not in (None, plan_id):
-            check("graph_plan_read", {"plan_id": lease.active_plan_id})
+            await asyncio.to_thread(check, "graph_plan_read", {"plan_id": lease.active_plan_id})
             pending = await asyncio.to_thread(store.get, lease.active_plan_id)
             if pending is None:
                 raise ConflictError("Namespace has an unfinished materialization plan")
@@ -373,7 +373,7 @@ async def write_result(
             raise CapabilityUnavailableError("Graph atomic limit is below the pinned plan batch")
         await asyncio.to_thread(lease.reserve, plan.id)
         for index, mutation in enumerate(manifest.mutations):
-            admit()
+            await asyncio.to_thread(admit)
             old = _receipt(await asyncio.to_thread(graph.marker, mutation.operation_id), mutation)
             proposed = KGDelta(
                 id=identifier("delta", context.run_id, index),
@@ -411,7 +411,7 @@ async def write_result(
                 )
                 await asyncio.to_thread(session.checkpoint)
                 await _persist(client, batch_records)
-                admit()
+                await asyncio.to_thread(admit)
                 continue
             session.event(
                 "graph.intent",
@@ -420,7 +420,9 @@ async def write_result(
             )
             await asyncio.to_thread(session.checkpoint)
             await _persist(client, [proposed])
-            admit()  # Reauthorize after metadata/audit I/O and before dispatch.
+            await asyncio.to_thread(
+                admit
+            )  # Reauthorize after metadata/audit I/O and before dispatch.
             try:
                 receipt = _receipt(await asyncio.to_thread(graph.apply, mutation), mutation)
                 if receipt is None:
@@ -460,7 +462,7 @@ async def write_result(
             records.extend(observations)
             batch_records.extend(observations)
             # Permission loss cannot change an observed committed write to unknown.
-            admit()
+            await asyncio.to_thread(admit)
             await _persist(client, batch_records)
         await asyncio.to_thread(lease.complete)
         records.append(
@@ -478,7 +480,7 @@ async def write_result(
             )
         )
         await _persist(client, [records[-1]])
-        admit()
+        await asyncio.to_thread(admit)
         session.event(
             "graph.materialized",
             subject_id=result.id,
@@ -599,7 +601,9 @@ async def _plan_access(client, plan_id, *, graph, context, policy, plan_store, c
     policy = policy or client.policy
     if (
         policy.authorizer
-        and policy.authorizer(phase="graph_plan_read", context=context, inputs={"plan_id": plan_id})
+        and await asyncio.to_thread(
+            policy.authorizer, phase="graph_plan_read", context=context, inputs={"plan_id": plan_id}
+        )
         is not True
     ):
         raise SecurityPolicyError("Current write-plan read denied")
@@ -696,7 +700,8 @@ async def aabandon_write(
         reconciliation = await _reconcile_plan(graph, plan, store)
         if (
             policy.authorizer is None
-            or policy.authorizer(
+            or await asyncio.to_thread(
+                policy.authorizer,
                 phase="graph_plan_abandon",
                 context=context,
                 inputs={
