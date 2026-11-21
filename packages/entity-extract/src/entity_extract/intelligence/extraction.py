@@ -5,7 +5,7 @@ import json
 import re
 from typing import Any, Literal
 
-from pydantic import Field, ValidationError, model_validator
+from pydantic import Field, ValidationError, field_validator, model_serializer, model_validator
 
 from ..contracts import Contract, DocumentArtifact, ProcessingContext
 from ..errors import (
@@ -68,6 +68,14 @@ def is_open_term(uri: str, kind: Literal["class", "property"]) -> bool:
     return 1 <= len(slug) <= 64 and re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", slug) is not None
 
 
+class MentionSupportSpan(Contract):
+    block_id: str
+    start: int = Field(ge=0)
+    end: int = Field(ge=0)
+    quote: str = Field(min_length=1)
+    evidence_refs: list[str] = Field(default_factory=list)
+
+
 class Mention(Contract):
     mention_id: str
     label: str = Field(
@@ -79,6 +87,21 @@ class Mention(Contract):
     start: int = Field(ge=0)
     end: int = Field(ge=0)
     quote: str = Field(min_length=1)
+
+
+class CandidateMention(Mention):
+    """Accepted mention support, separate from the legacy provider output shape."""
+
+    entity_id: str | None = None
+    supporting_spans: list[MentionSupportSpan] | None = None
+
+    @model_serializer(mode="wrap")
+    def legacy_shape(self, handler):
+        result = handler(self)
+        for name in ("entity_id", "supporting_spans"):
+            if getattr(self, name) is None:
+                result.pop(name, None)
+        return result
 
 
 class ExtractedAssertion(Contract):
@@ -146,6 +169,15 @@ class WindowFailure(Contract):
 
 
 class WindowManifestEntry(ExtractionWindow):
+    source_ranges_known: bool | None = None
+
+    @model_serializer(mode="wrap")
+    def legacy_shape(self, handler):
+        result = handler(self)
+        if self.source_ranges_known is None:
+            result.pop("source_ranges_known", None)
+        return result
+
     state: Literal["accepted", "failed"]
     candidate_id: str | None = None
     error: WindowFailure | None = None
@@ -154,7 +186,7 @@ class WindowManifestEntry(ExtractionWindow):
 class RelationEvidenceAssessment(Contract):
     assertion_id: str
     quote_location: Literal["exact_quote_located"] = "exact_quote_located"
-    entailment: Literal["unassessed"] = "unassessed"
+    entailment: Literal["unassessed", "supported", "contradicted", "insufficient"] = "unassessed"
     negation: Literal["unassessed"] = "unassessed"
     status: Literal["needs_review"] = "needs_review"
     method: str = "exact_quote_location_only"
@@ -187,7 +219,7 @@ class CandidateAssertionSet(Contract):
     extraction_mode: Literal["ontology_guided", "open"] = "ontology_guided"
     discovered_vocabulary: list[DiscoveredVocabularyTerm] = Field(default_factory=list)
     entities: list[EntityRecord]
-    mentions: list[Mention]
+    mentions: list[CandidateMention]
     assertions: list[AssertionRecord]
     model: str
     usage: dict
@@ -201,6 +233,11 @@ class CandidateAssertionSet(Contract):
     complete: bool = True
     relation_assessments: list[RelationEvidenceAssessment] = Field(default_factory=list)
     boundary_links: list[WindowBoundaryLink] = Field(default_factory=list, max_length=255)
+
+    @field_validator("mentions", mode="before")
+    @classmethod
+    def accepted_mentions(cls, values):
+        return [value.model_dump() if isinstance(value, Mention) else value for value in values]
 
     @model_validator(mode="before")
     @classmethod

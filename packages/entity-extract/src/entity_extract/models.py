@@ -119,9 +119,13 @@ class ExtractionResult(Contract):
         from .intelligence.extraction import (
             AssertionGrounding,
             CandidateAssertionSet,
+            MentionSupportSpan,
+            RelationEvidenceAssessment,
+            WindowFailure,
+            WindowManifestEntry,
         )
         from .intelligence.extraction import (
-            Mention as LegacyMention,
+            CandidateMention as LegacyMention,
         )
         from .ontology.models import ExtractionScope
 
@@ -144,6 +148,8 @@ class ExtractionResult(Contract):
                     mention_id=m.mention_id,
                     label=m.label,
                     class_uri=m.class_uri,
+                    entity_id=m.entity_id,
+                    supporting_spans=[MentionSupportSpan(**s.model_dump()) for s in m.evidence],
                     **{k: getattr(m.evidence[0], k) for k in ("block_id", "start", "end", "quote")},
                 )
                 for m in self.mentions
@@ -156,6 +162,31 @@ class ExtractionResult(Contract):
                 )
                 for e in self.evidence
                 for s in e.spans
+            ],
+            ontology_contexts=list(self.ontology_contexts),
+            relation_assessments=[
+                RelationEvidenceAssessment(
+                    assertion_id=a.assertion_id,
+                    entailment=a.verdict,
+                    method="sdk_support_assessment",
+                )
+                for a in self.assessments
+            ],
+            window_manifest=[
+                WindowManifestEntry(
+                    index=c.index,
+                    window_id=c.window_id,
+                    block_spans=[],
+                    source_codepoints=0,
+                    source_utf8_bytes=0,
+                    source_ranges_known=False,
+                    state="accepted" if c.state == "accepted" else "failed",
+                    candidate_id=self.id if c.state == "accepted" else None,
+                    error=WindowFailure(code=c.error_code or c.state)
+                    if c.state != "accepted"
+                    else None,
+                )
+                for c in self.coverage
             ],
             model=self.model,
             usage=self.usage,
