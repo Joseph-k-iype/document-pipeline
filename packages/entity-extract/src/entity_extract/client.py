@@ -31,8 +31,10 @@ from .metadata import (
     KGRun,
     MetadataBundle,
     OntologyVersion,
-    RunIssue,
     StageOutcome,
+)
+from .metadata import (
+    LegacyRunIssue as RunIssue,
 )
 from .models import (
     ActionOutput,
@@ -1215,12 +1217,20 @@ class ExtractionClient:
                         "section_fingerprint",
                         "run_item",
                         "external_service_call",
+                        "user_feedback",
+                        "_run_issue",
+                        "store_key_map",
+                        "interaction",
                     }
                 ]
                 if not any(r.record_type == "source_record" for r in shared):
                     shared.append(
                         SourceRecord(
-                            id=identifier("source-record", document.source.source_version_id),
+                            id=identifier(
+                                "source-record-scoped",
+                                document.document_id,
+                                document.source.source_version_id,
+                            ),
                             created_at=None,
                             source_id=document.document_id,
                             logical_record_id=document.document_id,
@@ -1343,7 +1353,10 @@ class ExtractionClient:
                     )
                     for a in assertions
                 )
-                metadata = MetadataBundle(records=tuple(unique(records, lambda r: r.id)))
+                metadata = MetadataBundle(
+                    records=tuple(unique(records, lambda r: r.id)),
+                    edges=execution.session.bundle.edges,
+                )
                 self._persist(metadata, context)
                 execution.authorize(
                     "persisted_accept",

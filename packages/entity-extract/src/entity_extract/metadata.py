@@ -8,12 +8,18 @@ from chunk_embed.metadata import ChunkVector, LifecycleRecord, SemanticRun
 from chunk_embed.provenance import (
     DocumentSection,
     ExternalServiceCall,
+    Interaction,
+    LineageReference,
     ProvenanceEdge,
+    RunIssue,
     RunItem,
     SectionFingerprint,
     SourceRecord,
+    StoreKeyMap,
+    UserFeedback,
 )
-from pydantic import Field, model_validator
+from chunk_embed.related import references as related_references
+from pydantic import Discriminator, Field, Tag, model_validator
 
 
 class OntologyVersion(LifecycleRecord):
@@ -149,7 +155,10 @@ class ReviewItem(LifecycleRecord):
     decision_refs: tuple[str, ...] = ()
 
 
-class RunIssue(LifecycleRecord):
+class LegacyRunIssue(LifecycleRecord):
+    """Historical extraction 1.0 issue projection."""
+
+    schema_version: Literal["1.0"] = "1.0"
     record_type: Literal["run_issue"] = "run_issue"
     code: str
     stage: str
@@ -172,7 +181,10 @@ class Approval(LifecycleRecord):
     supersedes_ref: str | None = None
 
 
-class StoreKeyMap(LifecycleRecord):
+class LegacyStoreKeyMap(LifecycleRecord):
+    """Historical extraction 1.0 materialization projection."""
+
+    schema_version: Literal["1.0"] = "1.0"
     record_type: Literal["store_key_map"] = "store_key_map"
     object_id: str
     object_version: str
@@ -184,7 +196,10 @@ class StoreKeyMap(LifecycleRecord):
     receipt_ref: str
 
 
-class UserFeedback(LifecycleRecord):
+class LegacyUserFeedback(LifecycleRecord):
+    """Historical extraction 1.0 feedback projection."""
+
+    schema_version: Literal["1.0"] = "1.0"
     record_type: Literal["user_feedback"] = "user_feedback"
     target_ref: str
     target_version: str
@@ -193,6 +208,80 @@ class UserFeedback(LifecycleRecord):
     rating: float | None = Field(default=None, ge=0, le=5)
     correction_ref: str | None = None
     comment_ref: str | None = None
+
+
+def metadata_references(record):
+    """Typed protected neighbors, including immutable observation predecessors."""
+    refs = related_references(record)
+    previous = getattr(record, "supersedes_id", None)
+    return (*refs, *((LineageReference(kind="record", identity=previous),) if previous else ()))
+
+
+def legacy_projection(record):
+    """Return an explicit 1.0 read projection; never rewrite a stored snapshot.
+
+    Shared references and occurrence history remain authoritative on the original.
+    Shapes that 1.0 cannot express fail rather than invent a value or receipt.
+    """
+    common = {
+        name: getattr(record, name)
+        for name in LifecycleRecord.model_fields
+        if name not in {"schema_version", "logical_id", "revision", "previous_id"}
+        and hasattr(record, name)
+    }
+    if isinstance(record, RunIssue):
+        return LegacyRunIssue(
+            **common,
+            code=record.code,
+            stage=record.stage,
+            severity=record.severity,
+            affected_refs=tuple(r.node_id for r in record.targets),
+            state="open" if record.state == "open" else "resolved",
+            resolution_ref=record.resolution_refs[0].node_id if record.resolution_refs else None,
+        )
+    if isinstance(record, UserFeedback):
+        if (
+            len(record.targets) != 1
+            or record.targets[0].version is None
+            or record.actor_ref is None
+        ):
+            raise ValueError("Legacy feedback requires one versioned target and an actor")
+        if record.rating_label is not None or (
+            record.rating_value is not None and not 0 <= record.rating_value <= 5
+        ):
+            raise ValueError("Legacy feedback cannot express this rating")
+        return LegacyUserFeedback.model_validate(
+            {
+                **common,
+                "target_ref": record.targets[0].identity,
+                "target_version": record.targets[0].version,
+                "feedback_actor_ref": record.actor_ref,
+                "category": record.flag_code
+                if record.flag_code in {"correctness", "missing", "identity", "evidence", "other"}
+                else "other",
+                "rating": record.rating_value,
+                "correction_ref": record.correction_ref.node_id if record.correction_ref else None,
+                "comment_ref": record.comment_ref.node_id if record.comment_ref else None,
+            }
+        )
+    if isinstance(record, StoreKeyMap):
+        if (
+            record.target.version is None
+            or record.storage_version is None
+            or record.receipt_ref is None
+        ):
+            raise ValueError("Legacy mapping requires versions and an actual receipt")
+        return LegacyStoreKeyMap(
+            **common,
+            object_id=record.target.identity,
+            object_version=record.target.version,
+            store_ref=record.store_ref,
+            namespace=record.namespace,
+            key_ref=record.key,
+            storage_version=record.storage_version,
+            receipt_ref=record.receipt_ref.node_id,
+        )
+    return record
 
 
 _CLASSES = (
@@ -213,40 +302,64 @@ _CLASSES = (
     MetricDefinition,
     EvalRun,
     ReviewItem,
+    LegacyRunIssue,
     RunIssue,
+    Interaction,
     Approval,
     StoreKeyMap,
     UserFeedback,
 )
 METADATA_TYPES = {c.model_fields["record_type"].default: c for c in _CLASSES}
+LEGACY_METADATA_TYPES = {
+    c.model_fields["record_type"].default: c
+    for c in (LegacyRunIssue, LegacyStoreKeyMap, LegacyUserFeedback)
+}
+
+
+def _record_tag(value):
+    kind = (
+        value.get("record_type") if isinstance(value, dict) else getattr(value, "record_type", None)
+    )
+    version = (
+        value.get("schema_version", "1.0")
+        if isinstance(value, dict)
+        else getattr(value, "schema_version", "1.0")
+    )
+    return f"{kind}@{version}" if kind in {"store_key_map", "user_feedback"} else kind
+
+
 Record = Annotated[
-    OntologyVersion
-    | ReferenceData
-    | EntitlementDefinition
-    | RunItem
-    | ExternalServiceCall
-    | SourceRecord
-    | DocumentSection
-    | SectionFingerprint
-    | SemanticRun
-    | ChunkVector
-    | KGRun
-    | KGDelta
-    | GraphNode
-    | GraphEdge
-    | MetricDefinition
-    | EvalRun
-    | ReviewItem
-    | RunIssue
-    | Approval
-    | StoreKeyMap
-    | UserFeedback,
-    Field(discriminator="record_type"),
+    Annotated[OntologyVersion, Tag("ontology_version")]
+    | Annotated[ReferenceData, Tag("reference_data")]
+    | Annotated[EntitlementDefinition, Tag("entitlement_definition")]
+    | Annotated[RunItem, Tag("run_item")]
+    | Annotated[ExternalServiceCall, Tag("external_service_call")]
+    | Annotated[SourceRecord, Tag("source_record")]
+    | Annotated[DocumentSection, Tag("document_section")]
+    | Annotated[SectionFingerprint, Tag("section_fingerprint")]
+    | Annotated[SemanticRun, Tag("semantic_run")]
+    | Annotated[ChunkVector, Tag("chunk_vector")]
+    | Annotated[KGRun, Tag("kg_run")]
+    | Annotated[KGDelta, Tag("_kg_delta")]
+    | Annotated[GraphNode, Tag("graph_node")]
+    | Annotated[GraphEdge, Tag("graph_edge")]
+    | Annotated[MetricDefinition, Tag("metric_definition")]
+    | Annotated[EvalRun, Tag("eval_run")]
+    | Annotated[ReviewItem, Tag("review_item")]
+    | Annotated[LegacyRunIssue, Tag("run_issue")]
+    | Annotated[RunIssue, Tag("_run_issue")]
+    | Annotated[Interaction, Tag("interaction")]
+    | Annotated[Approval, Tag("approval")]
+    | Annotated[LegacyStoreKeyMap, Tag("store_key_map@1.0")]
+    | Annotated[StoreKeyMap, Tag("store_key_map@1.2")]
+    | Annotated[LegacyUserFeedback, Tag("user_feedback@1.0")]
+    | Annotated[UserFeedback, Tag("user_feedback@1.2")],
+    Discriminator(_record_tag),
 ]
 
 
 class MetadataBundle(Contract):
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["1.0", "1.1", "1.2"] = "1.0"
     records: tuple[Record, ...] = ()
     edges: tuple[ProvenanceEdge, ...] = ()
 
@@ -274,6 +387,15 @@ class MetadataBundle(Contract):
                 or authorize("serialize", record) is not True
             ):
                 raise SecurityPolicyError("Current metadata serialization denied")
+            for reference in metadata_references(record):
+                if authorize("serialize_reference", reference) is not True:
+                    raise SecurityPolicyError("Current metadata reference serialization denied")
+        for identity in {
+            identity for edge in self.edges for identity in (edge.parent_id, edge.child_id)
+        }:
+            reference = LineageReference(kind="record", identity=identity)
+            if authorize("serialize_reference", reference) is not True:
+                raise SecurityPolicyError("Current metadata lineage serialization denied")
         return self.model_dump(mode="json")
 
     @model_validator(mode="before")
@@ -293,6 +415,11 @@ class MetadataBundle(Contract):
 
     @model_validator(mode="after")
     def unique(self):
+        object.__setattr__(
+            self,
+            "schema_version",
+            max((self.schema_version, *(r.schema_version for r in self.records))),
+        )
         ids = [r.id for r in self.records]
         if len(ids) != len(set(ids)):
             raise ValueError("metadata snapshot IDs must be unique")
