@@ -151,3 +151,59 @@ def test_immutable_replay_accepts_equivalent_mapping_order_without_rewriting(sto
     store.put(reordered, expected_revision=0)
     assert store.get("same") == first
     assert len(store.history("same")) == 1
+
+
+def test_shared_scoped_reference_permissions_are_rechecked_on_reads(store):
+    from chunk_embed.provenance import LineageReference, UserFeedback
+
+    feedback = UserFeedback(
+        id="feedback",
+        tenant_id="t",
+        signal="flag",
+        flag_code="incorrect",
+        actor_ref="reviewer",
+        targets=(
+            LineageReference(
+                scope="host", namespace="protected", kind="answer", identity="secret-answer"
+            ),
+        ),
+    )
+    store.put(feedback, expected_revision=0)
+    store.authorize = lambda action, subject: action != "read_reference"
+    with pytest.raises(SecurityPolicyError):
+        store.get("feedback")
+    with pytest.raises(SecurityPolicyError):
+        store.lineage("feedback")
+
+
+def test_lineage_follows_nested_metric_and_stage_references(store):
+    from entity_extract.metadata import EvalRun, MetricDefinition, MetricResult, StageOutcome
+
+    metric = MetricDefinition(
+        id="metric",
+        name="precision",
+        meaning="Exact precision",
+        scorer_revision="v1",
+        tenant_id="t",
+    )
+    evaluated = EvalRun(
+        id="evaluation",
+        target_ref="result",
+        target_digest="digest",
+        dataset_ref="labels",
+        dataset_revision="v1",
+        label_revision="v1",
+        scorer_revision="v1",
+        tenant_id="t",
+        results=(MetricResult(metric_id="metric", value=1.0, denominator=1),),
+    )
+    extraction = run(
+        "extraction",
+        stage_outcomes=(StageOutcome(stage="verify", state="complete", attempt_ref="evaluation"),),
+    )
+    store.put_bundle(MetadataBundle(records=(metric, evaluated, extraction)))
+    assert {r.id for r in store.lineage("metric")["records"]} == {
+        "metric",
+        "evaluation",
+        "extraction",
+    }

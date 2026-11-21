@@ -54,9 +54,23 @@ long-identity test exposed the host key limit, and equivalent mapping-order repl
 exposed overly strict PostgreSQL payload-string comparison. Each was fixed at the
 public adapter seam.
 
-Green: 27 adapter-conformance cases cover all three adapters, including actual
+Green: 33 adapter-conformance cases cover all three adapters, including actual
 PostgreSQL and the host PostgreSQL ledger: ordered revisions, rollback, whole-batch
 revalidation, filtered pagination, 1,007 stored snapshots with historical lineage,
 explicit edges, bounded traversal, denied neighbors, concurrent CAS with rollback
-of the losing prefix, long canonical IDs, and equivalent immutable replay.
-Focused regression and static-check results are recorded after final integration.
+of the losing prefix, long canonical IDs, equivalent immutable replay, scoped reference authorization, and nested metric/stage
+references.
+
+After merging integration tip `24ae8b2` (including ARCH-01), focused adapter, metadata,
+safety, runtime-integration, and shared-metadata regressions passed: **65 passed**,
+5 existing SWIG deprecation warnings, 15.96 seconds. Ruff checks and formatting
+passed for all changed Python files; mypy passed for all five changed SDK modules.
+Memory traversal sampling was then made deterministic and its 11 conformance
+cases were rerun successfully.
+
+Limits: synchronous interfaces require bounded off-thread orchestration; no throughput
+claim is made. The host ledger deliberately retains its authoritative per-record
+transaction machinery rather than bypassing audit/claim checks for bulk SQL.
+Unresolved source references are deliberately omitted from `reference_ids`, replacing
+the former permissive behavior; the legacy safety test now checks the explicit
+unresolved coverage flag.

@@ -1,11 +1,12 @@
 """Tenant-bound immutable snapshots, atomic acceptance, and indexed lineage."""
 
 from collections import defaultdict
+from heapq import nsmallest
 from threading import RLock
 from typing import Any
 
 from .errors import ConflictError, SecurityPolicyError
-from .metadata import MetadataBundle
+from .metadata import MetadataBundle, metadata_references
 from .references import links, references
 
 
@@ -31,6 +32,10 @@ class MemoryMetadataStore:
             raise SecurityPolicyError("Metadata belongs to another tenant")
         if self.authorize and self.authorize(action, record) is not True:
             raise SecurityPolicyError("Metadata access denied")
+        if action == "read" and record is not None and self.authorize:
+            for reference in metadata_references(record):
+                if self.authorize("read_reference", reference) is not True:
+                    raise SecurityPolicyError("Metadata reference access denied")
 
     def _prepare(self, bundle):
         value = MetadataBundle.model_validate(bundle.model_dump(mode="json"))
@@ -151,12 +156,12 @@ class MemoryMetadataStore:
     def _lineage_neighbors(self, identifiers, limit):
         with self._lock:
             neighbors = set()
-            for key in identifiers:
-                for neighbor in self._adjacency.get(key, ()):
-                    neighbors.add(neighbor)
-                    if len(neighbors) > limit:
-                        return sorted(neighbors), True
-            return sorted(neighbors), False
+            limited = False
+            for key in sorted(identifiers):
+                page = nsmallest(limit + 1, self._adjacency.get(key, ()))
+                limited |= len(page) > limit
+                neighbors.update(page)
+            return nsmallest(limit + 1, neighbors), limited or len(neighbors) > limit
 
     def lineage(self, subject_id, *, max_depth=8, max_nodes=1000):
         """Walk indexed identities, including historical snapshots.

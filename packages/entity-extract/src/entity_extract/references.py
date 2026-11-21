@@ -1,7 +1,8 @@
 """Explicit metadata reference extraction; never treat arbitrary strings as lineage."""
 
 from chunk_embed.provenance import LineageReference
-from chunk_embed.related import references as related_references
+
+from .metadata import metadata_references
 
 # Only declared identity/reference fields participate. Labels, comments, physical
 # store keys, vocabulary IRIs and free-form annotations never become graph links.
@@ -10,12 +11,15 @@ SINGLES = frozenset(
     "edge_id subject_id object_id assertion_ref source_version_id document_generation_id "
     "fingerprint_id record_version_id document_id chunk_id profile_id ontology_version_id "
     "plan_ref change_ref receipt_ref resolution_ref supersedes_ref dataset_ref judge_ref "
-    "usage_ref comment_ref correction_ref".split()
+    "usage_ref comment_ref correction_ref source_id logical_record_id source_object_id "
+    "staged_object_id snapshot_ref checkpoint_ref item_id request_id receipt_id "
+    "attempt_ref metric_id block_id".split()
 )
 MULTIPLES = frozenset(
     "input_ids output_ids context_ids source_ids source_record_ids evidence_refs assessment_refs "
     "issue_refs decision_refs affected_refs affected_ids receipt_refs approval_refs policy_refs "
-    "provenance_refs permitted_use_refs resource_refs block_ids".split()
+    "provenance_refs permitted_use_refs resource_refs block_ids parent_item_ids attempt_ids "
+    "source_object_ids path_refs".split()
 )
 
 
@@ -29,7 +33,10 @@ def references(record):
                 result.add(item.node_id)
             elif isinstance(item, str) and item:
                 result.add(item)
-    result.update(ref.node_id for ref in related_references(record))
+    for field in ("stage_outcomes", "results", "spans"):
+        for nested in getattr(record, field, ()):
+            result.update(references(nested))
+    result.update(ref.node_id for ref in metadata_references(record))
     return result
 
 
