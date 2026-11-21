@@ -1,0 +1,20 @@
+# Local architecture ticket graph
+
+Closure: implementation merged and acceptance evidence in `verification.md`.
+Spec: [spec.md](spec.md). Integration: `codex/entity-architecture`.
+
+| Ticket | Requirement | Blocks on | Status | Evidence |
+|---|---|---|---|---|
+| ARCH-01 | A1 shared metadata convergence | — | ready | pending |
+| ARCH-02 | A2 bounded resumable execution | ARCH-01, ARCH-04 | blocked | pending |
+| ARCH-03 | A3 rich accepted runtime outcomes | — | ready | pending |
+| ARCH-04 | A4 indexed metadata and atomic acceptance | — | ready | pending |
+| ARCH-05 | A5 durable graph materialization | ARCH-01, ARCH-04 | blocked | pending |
+| ARCH-06 | A6 dependency-scoped reprocessing | ARCH-02, ARCH-03 | blocked | pending |
+| ARCH-07 | A7 semantic qualification | ARCH-03 | blocked | pending |
+| ARCH-08 | A8 portable downstream projections | ARCH-01, ARCH-03 | blocked | pending |
+| ARCH-09 | schemas, docs, full verification and review fixes | ARCH-01–08 | blocked | pending |
+
+Implementation seams and acceptance scenarios are A1–A8 in the spec. Each ticket
+must implement its entire corresponding requirement; tests use those public seams.
+ARCH-09 closes only after both standards and spec review findings are resolved.
