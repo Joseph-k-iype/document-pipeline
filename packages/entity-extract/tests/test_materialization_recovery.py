@@ -490,3 +490,33 @@ def test_postgres_waiter_cancellation_releases_acquired_session_lock():
         await asyncio.to_thread(final.release)
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("release_before_timeout", [True, False])
+def test_repeated_waiter_cancellation_cleans_up_before_namespace_reuse(release_before_timeout):
+    import asyncio
+
+    from entity_extract.materialization import MemoryNamespaceCoordinator, acquire_namespace
+
+    async def scenario():
+        coordinator = MemoryNamespaceCoordinator(tenant_id="repeated-cancel", timeout_seconds=0.2)
+        first = coordinator.acquire("bounded-waiter")
+        waiter = asyncio.create_task(acquire_namespace(coordinator, "bounded-waiter"))
+        await asyncio.sleep(0.02)
+        waiter.cancel()
+        await asyncio.sleep(0)
+        waiter.cancel()
+        await asyncio.sleep(0)
+        if release_before_timeout:
+            first.release()
+        with pytest.raises(asyncio.CancelledError):
+            await waiter
+        if not release_before_timeout:
+            first.release()
+        # Let the previously blocked off-thread acquisition finish. Cancellation
+        # must release its lease before a subsequent writer needs the namespace.
+        await asyncio.sleep(0.05)
+        final = await acquire_namespace(coordinator, "bounded-waiter")
+        final.release()
+
+    asyncio.run(scenario())

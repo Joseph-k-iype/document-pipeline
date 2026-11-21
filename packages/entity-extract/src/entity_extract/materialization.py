@@ -533,11 +533,25 @@ async def acquire_namespace(coordinator, namespace):
     try:
         return await asyncio.shield(future)
     except asyncio.CancelledError:
-        try:
+
+        async def release_when_acquired():
             lease = await future
-        except Exception:
-            raise asyncio.CancelledError from None
-        await asyncio.to_thread(lease.release)
+            await asyncio.to_thread(lease.release)
+
+        cleanup = asyncio.create_task(release_when_acquired())
+        # A second cancellation must not cancel the acquisition or its release.
+        # Keep ownership until the bounded acquisition and single release finish.
+        while not cleanup.done():
+            try:
+                await asyncio.shield(cleanup)
+            except asyncio.CancelledError:
+                continue
+            except Exception:
+                break
+        try:
+            cleanup.result()
+        except (Exception, asyncio.CancelledError):
+            pass  # Preserve the original cancellation, including acquisition timeout.
         raise
 
 

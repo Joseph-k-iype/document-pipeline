@@ -51,3 +51,24 @@ for all three changed source modules. The private environment avoids the normal
 shared development environment's older installed SDK wheel inside isolated worker
 processes. Final installed-wheel qualification and the full suite remain integration
 checks owned by the parent implementation task.
+
+## Repeated coordinator cancellation
+
+Red: a public `MemoryNamespaceCoordinator` waiter cancelled twice while its
+acquisition thread was blocked discarded the acquired lease after the holder
+released it. A subsequent namespace acquisition failed with the configured busy
+timeout. The first shield protected acquisition only until the initial
+cancellation; directly awaiting its task during cleanup exposed it to the next one.
+
+Green: cancellation now transfers acquisition and its single release into one
+cleanup task. The caller shields that task and continues waiting through repeated
+cancellations. Cleanup retains ownership until the bounded acquisition either
+fails or returns a lease and its release finishes, then preserves the caller's
+original cancellation. It performs no retry or additional release.
+
+The regression covers both releasing the holder before acquisition timeout and
+leaving it held until the bounded timeout expires, followed by successful namespace
+reuse. The full materialization recovery module, including the existing real
+PostgreSQL advisory-lock cancellation case, passed: **23 passed in 3.86 seconds**.
+Ruff, formatting and mypy passed for the changed module/tests. This follow-up is
+based on integration `91fa9f0`; no coordinator policy or timeout configuration changed.
