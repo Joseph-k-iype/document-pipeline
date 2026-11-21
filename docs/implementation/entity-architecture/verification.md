@@ -61,3 +61,16 @@ Combined integration verification: `.venv/bin/python /tmp/entity-arch-test.py pa
 The configured PostgreSQL helper remained in use. ARCH-07 and ARCH-08 are closed;
 ARCH-09 remains blocked on ARCH-02, ARCH-05, and ARCH-06. No unrelated untracked
 files were staged.
+
+## ARCH-02 — bounded concurrent resumable extraction
+
+Merged `234a897` from `codex/arch-02` with integration merge `0501455`.
+[Ticket evidence](ARCH-02.md) records bounded overlap, mandatory budget reserves,
+window checkpoint winner/restart semantics, host fencing, current authorization,
+and off-thread atomic acceptance.
+
+Integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests tests/test_runtime_partial_extraction.py tests/test_document_stages.py -q`
+— **190 passed, 6 skipped**, 5 pre-existing SWIG deprecation warnings, 40.51s.
+The configured PostgreSQL helper remained in use. The merge was conflict-free.
+ARCH-02 is closed; ARCH-06 is now ready. ARCH-09 remains blocked on ARCH-05 and
+ARCH-06. No unrelated untracked files were staged.
