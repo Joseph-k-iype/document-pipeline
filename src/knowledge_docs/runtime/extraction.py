@@ -64,7 +64,14 @@ class _SDKExtractor:
 
 
 def configured_extractor(
-    runtime, provider, ontologies, *, job=None, metadata_store=None, **legacy_kwargs
+    runtime,
+    provider,
+    ontologies,
+    *,
+    job=None,
+    metadata_store=None,
+    checkpoint_store=None,
+    **legacy_kwargs,
 ):
     injected = runtime.adapters.extraction
     config = (
@@ -79,12 +86,14 @@ def configured_extractor(
 
         client = copy(injected)
         client.metadata_store = metadata_store or client.metadata_store
+        client.checkpoint_store = checkpoint_store or client.checkpoint_store
         return _SDKExtractor(client, getattr(provider, "check", None))
     return _SDKExtractor(
         ExtractionClient(
             config,
             provider=provider,
             metadata_store=metadata_store,
+            checkpoint_store=checkpoint_store,
             ontology_retriever=legacy_kwargs.get("context_retriever"),
             monitor=getattr(runtime, "monitor", None),
         )

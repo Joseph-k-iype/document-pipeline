@@ -831,6 +831,7 @@ class DocumentStageRunner:
                     if key in cached["payload"]
                 }
             else:
+                from entity_extract.checkpoints import LedgerCheckpointStore
                 from entity_extract.ledger import LedgerMetadataStore
 
                 def metadata_access(action, record):
@@ -850,6 +851,13 @@ class DocumentStageRunner:
                     runtime.ontologies,
                     job=job,
                     metadata_store=extraction_metadata,
+                    checkpoint_store=LedgerCheckpointStore(
+                        runtime.ledger,
+                        tenant_id=principal.tenant_id,
+                        actor=principal.actor_id,
+                        authorize=metadata_access,
+                        claim=getattr(runtime._execution, "claim", None),
+                    ),
                     **extraction_options.model_dump(),
                     allow_partial_results=True,
                     accepted_outputs=AcceptedExtractionOutputs(
@@ -864,6 +872,18 @@ class DocumentStageRunner:
                     ),
                 )
                 if hasattr(extractor, "extract_result"):
+                    from chunk_embed.documents import ChunkDocument
+                    from chunk_embed.provenance import ProvenanceBundle
+
+                    extraction_document = ChunkDocument.from_document(extraction_document)
+                    if metadata.get("provenance"):
+                        extraction_document = extraction_document.model_copy(
+                            update={
+                                "provenance": ProvenanceBundle.model_validate(
+                                    metadata["provenance"]
+                                )
+                            }
+                        )
                     rich = asyncio.run(
                         extractor.extract_result(
                             extraction_document, bundle, context=context, scope=scope

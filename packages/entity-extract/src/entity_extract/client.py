@@ -2,6 +2,8 @@
 
 import asyncio
 import json
+import math
+import re
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -13,17 +15,21 @@ from chunk_embed.audit import AuditSession
 from chunk_embed.client import _sync
 from chunk_embed.contracts import ProcessingContext
 from chunk_embed.documents import ChunkDocument
+from chunk_embed.errors import AuditPersistenceError
 from chunk_embed.provenance import ExecutionContext, ExternalServiceCall, RunItem, SourceRecord
 from monitoring_audit.monitor import get_monitor
 from pydantic import ValidationError
 
+from .checkpoints import AcceptedWindow
 from .config import ExtractionConfig
 from .errors import (
     CapabilityUnavailableError,
+    ConflictError,
     ResourceLimitError,
     SecurityPolicyError,
     ValidationFailure,
 )
+from .execution import ExecutionBudget
 from .identity import digest, identifier
 from .metadata import (
     GraphEdge,
@@ -49,7 +55,6 @@ from .models import (
     ModelOutput,
 )
 from .semantic import AssertionQualifiers, AssertionRecord, EntityRecord, SupportGroup
-from .storage import revision
 
 STAGE_INSTRUCTIONS = {
     "extract": "Extract entities and explicit qualified relationships jointly.",
@@ -122,19 +127,92 @@ class PreparedSource:
 
 
 class _Execution:
-    def __init__(self, client, document, context, policy, sink=None):
+    def __init__(
+        self, client, document, context, policy, sink=None, *, budget=None, window_key="root"
+    ):
         self.client, self.document, self.context, self.policy = client, document, context, policy
         self.config = client.config
-        self.started = time.monotonic()
-        self.calls = 0
+        self.budget = budget or ExecutionBudget(client.config)
+        self.window_key = window_key
+        self.started = self.budget.started
         self.usage = {}
         self.call_records = []
         self.session = AuditSession(context, sink=sink if sink is not None else client.sink)
         if document.provenance:
             self.session.import_provenance(document.provenance)
-        self.slots = asyncio.Semaphore(self.config.concurrency)
+        self.slots = self.budget.slots
         self.actions = []
-        self.tools = 0
+        self.call_lock = asyncio.Lock()
+
+    @property
+    def calls(self):
+        return self.budget.calls
+
+    def merge_usage(self, values):
+        if len(self.usage.keys() | values.keys()) > 128:
+            raise ValidationFailure("Provider usage exceeds bounded measurement count")
+        for key, value in values.items():
+            total = self.usage.get(key, 0) + value
+            if isinstance(total, float) and not math.isfinite(total):
+                raise ValidationFailure("Provider usage aggregation is nonfinite")
+            self.usage[key] = total
+
+    async def io(self, function, *args, **kwargs):
+        self.authorize("storage_before")
+        remaining = self.config.deadline_seconds - (time.monotonic() - self.started)
+        if remaining <= 0:
+            raise ResourceLimitError("Extraction storage deadline exhausted")
+        try:
+            result = await asyncio.wait_for(
+                self.budget.offload(function, *args, **kwargs), remaining
+            )
+        except TimeoutError as exc:
+            raise ResourceLimitError("Extraction storage deadline exhausted") from exc
+        self.authorize("storage_after")
+        return result
+
+    async def audit(self, operation, *args, **kwargs):
+        # Only acknowledged immutable snapshots replace the live session. An
+        # abandoned worker can finish without marking live evidence persisted.
+        snapshot = AuditSession(
+            context=self.context, bundle=self.session.bundle, sink=self.session.sink
+        )
+        if operation == "fail":
+            remaining = self.config.deadline_seconds - (time.monotonic() - self.started)
+            try:
+                if remaining <= 0:
+                    raise TimeoutError()
+                await asyncio.wait_for(
+                    self.budget.offload(snapshot.fail, *args, **kwargs), min(1.0, remaining)
+                )
+            except TimeoutError:
+                # The abandoned sink may later accept its snapshot. Return only
+                # what this execution observed; never wait past the total budget.
+                fallback = self.session.bundle.model_copy(
+                    update={
+                        "durability": "partial"
+                        if self.session.bundle.durability == "persisted"
+                        else "returned_only"
+                    }
+                )
+                snapshot = AuditSession(context=self.context, bundle=fallback)
+                snapshot.fail(*args, **kwargs)
+            result = None
+        else:
+            self.authorize("storage_before")
+            remaining = self.config.deadline_seconds - (time.monotonic() - self.started)
+            if remaining <= 0:
+                raise ResourceLimitError("Extraction audit deadline exhausted")
+            try:
+                result = await asyncio.wait_for(
+                    self.budget.offload(getattr(snapshot, operation), *args, **kwargs), remaining
+                )
+            except TimeoutError as exc:
+                raise ResourceLimitError("Extraction audit deadline exhausted") from exc
+        self.session.bundle = snapshot.bundle
+        if operation != "fail":
+            self.authorize("storage_after")
+        return result
 
     def authorize(self, phase, inputs=None):
         if time.monotonic() - self.started >= self.config.deadline_seconds:
@@ -149,10 +227,10 @@ class _Execution:
     async def tool(self, name, operation):
         self.authorize("tool_" + name)
         remaining = self.config.deadline_seconds - (time.monotonic() - self.started)
-        if remaining <= 0 or self.tools >= self.config.max_tool_actions:
+        if remaining <= 0 or self.budget.tools >= self.config.max_tool_actions:
             operation.close()
             raise ResourceLimitError("Extension execution budget exhausted")
-        self.tools += 1
+        self.budget.tools += 1
         try:
             value = await asyncio.wait_for(operation, timeout=remaining)
         except TimeoutError as exc:
@@ -162,6 +240,12 @@ class _Execution:
         return value
 
     async def call(self, stage, payload, output):
+        # Custom strategies may launch concurrent calls; a window's audit state
+        # remains serial while independent windows share the global semaphore.
+        async with self.call_lock:
+            return await self._call(stage, payload, output)
+
+    async def _call(self, stage, payload, output):
         user = json.dumps({"stage": stage, **payload}, ensure_ascii=False)
         schema = output.model_json_schema()
         system = INSTRUCTIONS + "\n" + STAGE_INSTRUCTIONS.get(stage, "")
@@ -196,108 +280,144 @@ class _Execution:
             actual_chars is not None and actual_chars + reserve > self.config.max_input_codepoints
         ):
             raise ResourceLimitError("Serialized provider request exceeds reserved request budget")
-        async with self.slots:
-            prior_call_id = None
-            for attempt in range(self.config.max_attempts):
-                self.authorize("attempt", payload)
-                remaining = self.config.deadline_seconds - (time.monotonic() - self.started)
-                if remaining <= 0 or self.calls >= self.config.max_calls:
-                    raise ResourceLimitError("Extraction execution budget exhausted")
-                self.calls += 1
-                call_id = identifier(
-                    "completion", self.context.run_id, self.context.operation_id, self.calls
-                )
-                intent = ExternalServiceCall(
-                    id=call_id,
-                    tenant_id=self.context.tenant_id,
-                    run_id=self.context.run_id,
-                    operation_id=self.context.operation_id,
-                    attempt_id=call_id,
-                    service=self.client.provider.capabilities.get("provider", "custom"),
-                    action=stage,
-                    model=self.client.provider.capabilities["model"],
-                    status="intent",
-                    input_digest=metadata["input_digest"],
-                    request_bytes=metadata.get("request_bytes"),
-                    started_at=datetime.now(UTC),
-                    retry_of_call_id=prior_call_id,
-                )
-                self.session.record(intent)
-                self.session.event("extraction.call.intent", subject_id=call_id)
-                self.session.checkpoint()
-                started = time.monotonic()
-                try:
-                    pcontext = ProcessingContext(
-                        tenant_id=self.context.tenant_id or "local",
-                        workspace_id=self.context.workspace_id or "local",
-                        source_policy_ref=self.context.policy_ref or self.policy.policy_revision,
-                        actor_id=self.context.actor_id or "local-operator",
-                        corpus_id=self.context.corpus_id or "default",
-                        allow_external_processing=self.policy.remote_processing_consent,
-                        allowed_models=list(self.policy.allowed_models),
+        token = self.budget.begin(self.window_key)
+        try:
+            async with self.slots:
+                prior_call_id = None
+                for attempt in range(self.config.max_attempts):
+                    self.authorize("attempt", payload)
+                    remaining = self.config.deadline_seconds - (time.monotonic() - self.started)
+                    if remaining <= 0 or self.calls >= self.config.max_calls:
+                        raise ResourceLimitError("Extraction execution budget exhausted")
+                    self.budget.attempt(token)
+                    call_id = identifier(
+                        "completion", self.context.run_id, self.context.operation_id, self.calls
                     )
-                    response = await asyncio.wait_for(
-                        self.client.provider.complete_json(system, user, schema, context=pcontext),
-                        timeout=min(remaining, self.config.request_timeout_seconds),
+                    intent = ExternalServiceCall(
+                        id=call_id,
+                        tenant_id=self.context.tenant_id,
+                        run_id=self.context.run_id,
+                        operation_id=self.context.operation_id,
+                        attempt_id=call_id,
+                        service=self.client.provider.capabilities.get("provider", "custom"),
+                        action=stage,
+                        model=self.client.provider.capabilities["model"],
+                        status="intent",
+                        input_digest=metadata["input_digest"],
+                        request_bytes=metadata.get("request_bytes"),
+                        started_at=datetime.now(UTC),
+                        retry_of_call_id=prior_call_id,
                     )
-                    self.authorize("response", payload)
+                    self.session.record(intent)
+                    self.session.event("extraction.call.intent", subject_id=call_id)
+                    await self.audit("checkpoint")
+                    started = time.monotonic()
                     try:
-                        accepted = output.model_validate(response.content)
-                    except ValidationError as exc:
-                        raise ValidationFailure("Completion violates extraction schema") from exc
-                    if getattr(response, "model", None) not in (
-                        self.client.provider.capabilities["model"],
-                        *self.config.response_model_aliases,
-                    ):
-                        raise ValidationFailure("Provider returned an unconfigured model identity")
-                    numeric = {
-                        k: v
-                        for k, v in (getattr(response, "usage", {}) or {}).items()
-                        if isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0
-                    }
-                    for k, v in numeric.items():
-                        self.usage[k] = self.usage.get(k, 0) + v
-                    receipt = intent.model_copy(
-                        update={
-                            "id": call_id + ":receipt",
-                            "status": "complete",
-                            "completed_at": datetime.now(UTC),
-                            "response_bytes": getattr(response, "response_bytes", None),
-                            "receipt_id": call_id + ":receipt",
-                            "duration_ms": (time.monotonic() - started) * 1000,
-                            "output_digest": digest(accepted),
-                            "usage": numeric,
-                            "provider_request_id": getattr(response, "request_id", None),
-                        }
-                    )
-                    self.session.record(receipt)
-                    self.call_records.extend([intent, receipt])
-                    self.actions.append({"stage": stage, "call_id": call_id, "state": "accepted"})
-                    return accepted
-                except BaseException as exc:
-                    receipt = intent.model_copy(
-                        update={
-                            "id": call_id + ":receipt",
-                            "status": "unknown"
-                            if isinstance(exc, (TimeoutError, asyncio.CancelledError))
-                            else "failed",
-                            "error_code": getattr(exc, "code", "completion_failed"),
-                            "completed_at": datetime.now(UTC),
-                            "receipt_id": call_id + ":receipt",
-                            "duration_ms": (time.monotonic() - started) * 1000,
-                        }
-                    )
-                    self.session.record(receipt)
-                    self.call_records.extend([intent, receipt])
-                    prior_call_id = call_id
-                    if isinstance(exc, asyncio.CancelledError):
-                        raise
-                    if (
-                        not getattr(exc, "retryable", False)
-                        or attempt + 1 == self.config.max_attempts
-                    ):
-                        raise
-            raise ResourceLimitError("Provider attempts exhausted")
+                        pcontext = ProcessingContext(
+                            tenant_id=self.context.tenant_id or "local",
+                            workspace_id=self.context.workspace_id or "local",
+                            source_policy_ref=self.context.policy_ref
+                            or self.policy.policy_revision,
+                            actor_id=self.context.actor_id or "local-operator",
+                            corpus_id=self.context.corpus_id or "default",
+                            allow_external_processing=self.policy.remote_processing_consent,
+                            allowed_models=list(self.policy.allowed_models),
+                        )
+                        response = await asyncio.wait_for(
+                            self.client.provider.complete_json(
+                                system, user, schema, context=pcontext
+                            ),
+                            timeout=min(remaining, self.config.request_timeout_seconds),
+                        )
+                        self.authorize("response", payload)
+                        try:
+                            accepted = output.model_validate(response.content)
+                        except ValidationError as exc:
+                            raise ValidationFailure(
+                                "Completion violates extraction schema"
+                            ) from exc
+                        if getattr(response, "model", None) not in (
+                            self.client.provider.capabilities["model"],
+                            *self.config.response_model_aliases,
+                        ):
+                            raise ValidationFailure(
+                                "Provider returned an unconfigured model identity"
+                            )
+                        supplied_usage = getattr(response, "usage", {}) or {}
+                        if not isinstance(supplied_usage, Mapping):
+                            raise ValidationFailure("Provider usage must be a measurement mapping")
+                        numeric = {}
+                        for key, value in supplied_usage.items():
+                            if (
+                                isinstance(value, bool)
+                                or isinstance(value, (int, float))
+                                and (
+                                    value < 0
+                                    or isinstance(value, float)
+                                    and not math.isfinite(value)
+                                )
+                            ):
+                                raise ValidationFailure(
+                                    "Provider numeric usage must be finite and nonnegative"
+                                )
+                            if isinstance(value, (int, float)):
+                                if (
+                                    not isinstance(key, str)
+                                    or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]{0,63}", key)
+                                    or re.search(
+                                        r"password|secret|credential|authorization|api.?key",
+                                        key,
+                                        re.I,
+                                    )
+                                ):
+                                    raise ValidationFailure("Provider measurement name is invalid")
+                                numeric[key] = value
+                        self.merge_usage(numeric)
+                        receipt = intent.model_copy(
+                            update={
+                                "id": call_id + ":receipt",
+                                "status": "complete",
+                                "completed_at": datetime.now(UTC),
+                                "response_bytes": getattr(response, "response_bytes", None),
+                                "receipt_id": call_id + ":receipt",
+                                "duration_ms": (time.monotonic() - started) * 1000,
+                                "output_digest": digest(accepted),
+                                "usage": numeric,
+                                "provider_request_id": getattr(response, "request_id", None),
+                            }
+                        )
+                        self.session.record(receipt)
+                        self.call_records.extend([intent, receipt])
+                        self.actions.append(
+                            {"stage": stage, "call_id": call_id, "state": "accepted"}
+                        )
+                        return accepted
+                    except BaseException as exc:
+                        receipt = intent.model_copy(
+                            update={
+                                "id": call_id + ":receipt",
+                                "status": "unknown"
+                                if isinstance(exc, (TimeoutError, asyncio.CancelledError))
+                                else "failed",
+                                "error_code": getattr(exc, "code", "completion_failed"),
+                                "completed_at": datetime.now(UTC),
+                                "receipt_id": call_id + ":receipt",
+                                "duration_ms": (time.monotonic() - started) * 1000,
+                            }
+                        )
+                        self.session.record(receipt)
+                        self.call_records.extend([intent, receipt])
+                        prior_call_id = call_id
+                        if isinstance(exc, asyncio.CancelledError):
+                            raise
+                        if (
+                            not getattr(exc, "retryable", False)
+                            or attempt + 1 == self.config.max_attempts
+                        ):
+                            raise
+                raise ResourceLimitError("Provider attempts exhausted")
+        finally:
+            self.budget.end(token)
 
 
 class ExtractionClient:
@@ -318,6 +438,8 @@ class ExtractionClient:
         ontology_retriever=None,
         context_reader=None,
         checkpoint_store=None,
+        write_plan_store=None,
+        write_coordinator=None,
     ):
         self.config = ExtractionConfig.model_validate(config or {})
         self.provider = provider
@@ -336,6 +458,7 @@ class ExtractionClient:
         self.planner, self.verifier, self.resolver = planner, verifier, resolver
         self.ontology_retriever, self.context_reader = ontology_retriever, context_reader
         self.checkpoint_store = checkpoint_store
+        self.write_plan_store, self.write_coordinator = write_plan_store, write_coordinator
 
     def inspect_capabilities(self):
         return {
@@ -721,7 +844,7 @@ class ExtractionClient:
                 values.records if isinstance(values, MetadataBundle) else values
             )
         config = self.config
-        coverage = []
+        coverage: list[Any] = []
         entities: list[Any] = []
         mentions: list[Any] = []
         assertions: list[Any] = []
@@ -729,13 +852,23 @@ class ExtractionClient:
         assessments: list[Any] = []
         unmapped = set()
         contexts = []
-        out_of_vocabulary = []
-        issues = []
+        out_of_vocabulary: list[Any] = []
+        issues: list[Any] = []
         plan_digest = digest(
             {
                 "source": document.generation_id,
                 "source_content": digest(document.model_dump(exclude={"provenance"})),
                 "config": config,
+                "prompt_content": digest(
+                    {
+                        "instructions": INSTRUCTIONS,
+                        "stages": STAGE_INSTRUCTIONS,
+                        "schemas": [
+                            value.model_json_schema()
+                            for value in (ModelOutput, AssessmentOutput, ActionOutput)
+                        ],
+                    }
+                ),
                 "upstream_profile": getattr(source, "fingerprint", None)
                 or getattr(source, "representation_fingerprint", None),
                 "upstream_metadata_profiles": [
@@ -758,6 +891,8 @@ class ExtractionClient:
                     k: {
                         "type": type(v).__module__ + "." + type(v).__qualname__,
                         "revision": getattr(v, "revision", None),
+                        "configuration_digest": getattr(v, "configuration_digest", None),
+                        "cache_identity": getattr(v, "cache_identity", None),
                     }
                     for k, v in {
                         "planner": self.planner,
@@ -769,7 +904,9 @@ class ExtractionClient:
                     }.items()
                     if v is not None
                 },
-                "ontology": ontology.version_id if ontology else None,
+                "ontology": {"version": ontology.version_id, "content": digest(ontology.nquads)}
+                if ontology
+                else None,
                 "scope": class_uris,
                 "reference_data": [r.model_dump() for r in reference_data],
                 "policy": {
@@ -812,7 +949,7 @@ class ExtractionClient:
                     raise ValidationFailure("Unknown extraction strategy")
                 ontology_payload, view = await execution.tool(
                     "ontology",
-                    asyncio.to_thread(
+                    execution.budget.offload(
                         self._ontology,
                         ontology,
                         class_uris,
@@ -821,6 +958,19 @@ class ExtractionClient:
                 )
                 if view:
                     contexts.append(ontology_payload)
+                plan_digest = digest({"plan": plan_digest, "ontology_context": ontology_payload})
+                cache_safe = all(
+                    getattr(extension, "revision", None) is not None
+                    for extension in (
+                        self.planner,
+                        self.verifier,
+                        self.resolver,
+                        self.context_reader,
+                        self.ontology_retriever,
+                        *self.strategies.values(),
+                    )
+                    if extension is not None
+                )
                 refs = [r.model_dump(mode="json") for r in reference_data]
                 for record in (*reference_data, *entitlement_definitions):
                     if record.tenant_id not in (None, context.tenant_id):
@@ -832,7 +982,42 @@ class ExtractionClient:
                         "plan", self.planner.plan(document, windows=windows, context=context)
                     )
                     planned_actions = ActionOutput.model_validate(planned).actions
-                for index, blocks in enumerate(windows):
+                stages = (
+                    1
+                    if config.strategy == "llm_joint"
+                    else 4
+                    if config.strategy == "agentic_deep"
+                    else 3
+                )
+                for i in range(len(windows)):
+                    if not execution.budget.reserve(i, stages):
+                        raise ResourceLimitError("Mandatory stages do not fit call budget")
+                parent_execution = execution
+                window_slots = asyncio.Semaphore(config.concurrency)
+                children = []
+
+                async def process_window(index, blocks, initial_ontology):
+                    from chunk_embed.client import child_context
+
+                    execution = _Execution(
+                        self,
+                        document,
+                        child_context(context),
+                        policy,
+                        sink=parent_execution.session.sink,
+                        budget=parent_execution.budget,
+                        window_key=index,
+                    )
+                    children.append(execution)
+                    coverage: list[Any] = []
+                    entities: list[Any] = []
+                    mentions: list[Any] = []
+                    assertions: list[Any] = []
+                    evidence: list[Any] = []
+                    assessments: list[Any] = []
+                    unmapped, contexts, out_of_vocabulary, issues = set(), [], [], []
+                    ontology_payload = initial_ontology
+                    view = None
                     wid = identifier("window", plan_digest, index, blocks)
                     coverage.append(Coverage(window_id=wid, index=index, state="pending"))
                     payload = {
@@ -842,12 +1027,47 @@ class ExtractionClient:
                     }
                     try:
                         window_omissions = []
+                        admitted_sources = list(blocks)
+                        context_dependencies = list(blocks)
+                        if config.strategy == "agentic_deep":
+                            context_dependencies.extend(
+                                {**piece, "text": piece["text"][:120]}
+                                for window in windows
+                                for piece in window
+                            )
+                        if ontology:
+                            context_dependencies.extend(
+                                {"block_id": block.block_id, "start": 0, "text": block.text[:200]}
+                                for block in document.blocks[:10]
+                            )
+                        if self.planner or self.context_reader or self.verifier:
+                            context_dependencies.extend(
+                                {"block_id": block.block_id, "start": 0, "text": block.text}
+                                for block in document.blocks
+                            )
                         cached = None
-                        if self.checkpoint_store:
+                        if self.checkpoint_store and cache_safe:
                             execution.authorize("cache_reuse")
-                            cached = self.checkpoint_store.load(wid)
+                            cached = await execution.io(self.checkpoint_store.load, wid)
                             if cached:
-                                if cached.get("fingerprint") != plan_digest:
+                                try:
+                                    cached = AcceptedWindow.model_validate(
+                                        cached.model_dump(mode="json")
+                                        if isinstance(cached, AcceptedWindow)
+                                        else cached
+                                    ).model_dump(mode="json")
+                                except ValidationError as exc:
+                                    raise ValidationFailure("Accepted window is invalid") from exc
+                            if cached:
+                                if (
+                                    cached.get("fingerprint") != plan_digest
+                                    or cached["strategy"] != config.strategy
+                                    or cached["key"] != wid
+                                    or cached["index"] != index
+                                    or cached["source_generation_id"] != document.generation_id
+                                    or cached["source_digest"]
+                                    != digest(document.model_dump(exclude={"provenance"}))
+                                ):
                                     raise ValidationFailure("Checkpoint input identity differs")
                                 from chunk_embed.provenance import ProvenanceBundle
 
@@ -922,10 +1142,19 @@ class ExtractionClient:
                                     for v in saved_assertions
                                 ),
                             )
-                            original_blocks = [
-                                {"block_id": b.block_id, "start": 0, "text": b.text}
-                                for b in document.blocks
-                            ]
+                            original_blocks = cached["admitted"]
+                            source_blocks = {b.block_id: b.text for b in document.blocks}
+                            if any(
+                                b["block_id"] not in source_blocks
+                                or source_blocks[b["block_id"]][
+                                    b["start"] : b["start"] + len(b["text"])
+                                ]
+                                != b["text"]
+                                for b in (*original_blocks, *cached["context_dependencies"])
+                            ):
+                                raise ValidationFailure(
+                                    "Checkpoint admitted context differs from original source"
+                                )
                             checked = self._validate(
                                 restored, document, original_blocks, ontology, class_uris
                             )
@@ -954,7 +1183,15 @@ class ExtractionClient:
                                 checked[3],
                                 checked[4],
                             )
-                        if config.strategy != "llm_joint":
+                        if cached:
+                            assessments.extend(
+                                AssessmentOutput.model_validate(
+                                    {"assessments": cached["assessments"]}
+                                ).assessments
+                            )
+                            contexts.extend(cached["ontology_contexts"])
+                            execution.actions.extend(cached["actions"])
+                        if not cached and config.strategy != "llm_joint":
                             verified = (
                                 await execution.call(
                                     "verify",
@@ -985,7 +1222,7 @@ class ExtractionClient:
                                     "Verifier omitted or invented assertion identities"
                                 )
                             assessments.extend(verified.assessments)
-                        if config.strategy == "agentic_deep":
+                        if not cached and config.strategy == "agentic_deep":
                             critique = await execution.call(
                                 "critique",
                                 {
@@ -1012,12 +1249,7 @@ class ExtractionClient:
                             selected_actions = (*planned_actions, *critique.actions)
                             for action in selected_actions[: config.max_repairs]:
                                 # Reserve calls required by unprocessed windows before optional work.
-                                if (
-                                    execution.calls
-                                    + 4 * config.max_attempts * (len(windows) - index - 1)
-                                    + 2 * config.max_attempts
-                                    > config.max_calls
-                                ):
+                                if not execution.budget.reserve(execution.window_key, 2):
                                     break
                                 if action.window_index >= len(windows):
                                     raise ValidationFailure("Agent requested unavailable window")
@@ -1026,7 +1258,7 @@ class ExtractionClient:
                                 if action.action == "retrieve_terms":
                                     ontology_payload, view = await execution.tool(
                                         "ontology",
-                                        asyncio.to_thread(
+                                        execution.budget.offload(
                                             self._ontology, ontology, class_uris, action.query
                                         ),
                                     )
@@ -1054,6 +1286,9 @@ class ExtractionClient:
                                             "Context reader returned non-source content"
                                         )
                                     admitted = [*admitted, *selected]
+                                admitted_sources.extend(
+                                    b for b in admitted if b not in admitted_sources
+                                )
                                 repaired = await execution.call(
                                     "reconcile" if action.action == "reconcile" else "repair",
                                     {
@@ -1103,26 +1338,73 @@ class ExtractionClient:
                             target.extend(items)
                         unmapped.update(values[4])
                         coverage[-1] = Coverage(window_id=wid, index=index, state="accepted")
-                        if self.checkpoint_store:
+                        execution.session.event("extraction.window.accepted", subject_id=wid)
+                        await execution.audit(
+                            "finish",
+                            output_ids=[v.id for v in values[0]] + [v.id for v in values[2]],
+                        )
+                        if self.checkpoint_store and cache_safe and not cached:
                             execution.authorize("checkpoint")
-                            execution.session.checkpoint()
-                            self.checkpoint_store.save(
-                                wid,
-                                {
-                                    "fingerprint": plan_digest,
-                                    "output": output.model_dump(mode="json"),
-                                    "out_of_vocabulary": window_omissions,
-                                    "accepted": [
-                                        [v.model_dump(mode="json") for v in part]
-                                        for part in values[:4]
-                                    ]
-                                    + [sorted(values[4])],
-                                    "provenance": execution.session.bundle.model_dump(mode="json"),
-                                },
+                            snapshot = AcceptedWindow(
+                                key=wid,
+                                fingerprint=plan_digest,
+                                strategy=config.strategy,
+                                index=index,
+                                source_generation_id=document.generation_id,
+                                source_digest=digest(document.model_dump(exclude={"provenance"})),
+                                output=output,
+                                admitted=tuple(admitted_sources),
+                                context_dependencies=tuple(
+                                    [*context_dependencies, *admitted_sources]
+                                ),
+                                accepted=(
+                                    tuple(values[0]),
+                                    tuple(values[1]),
+                                    tuple(values[2]),
+                                    tuple(values[3]),
+                                    tuple(sorted(values[4])),
+                                ),
+                                assessments=tuple(assessments),
+                                ontology_contexts=tuple(contexts),
+                                actions=tuple(execution.actions),
+                                out_of_vocabulary=tuple(window_omissions),
+                                provenance=execution.session.bundle,
                             )
-                    except asyncio.CancelledError:
+                            accept = (
+                                getattr(self.checkpoint_store, "accept", None)
+                                or self.checkpoint_store.save
+                            )
+                            winner = await execution.io(
+                                accept, wid, snapshot.model_dump(mode="json")
+                            )
+                            if winner is None:
+                                winner = await execution.io(self.checkpoint_store.load, wid)
+                            winner = AcceptedWindow.model_validate(
+                                winner.model_dump(mode="json")
+                                if isinstance(winner, AcceptedWindow)
+                                else winner
+                            )
+                            execution.authorize("checkpoint_accept", winner)
+                            if winner.payload_sha256 != snapshot.payload_sha256:
+                                # Reload through the same source-validation path; retain the losing
+                                # attempt evidence separately on the parent consumer execution.
+                                parent_execution.session.import_provenance(execution.session.bundle)
+                                parent_execution.call_records.extend(execution.call_records)
+                                parent_execution.merge_usage(execution.usage)
+                                return await process_window(index, blocks, initial_ontology)
+                    except asyncio.CancelledError as exc:
+                        await execution.audit("fail", exc)
+                        parent_execution.session.import_provenance(execution.session.bundle)
+                        parent_execution.call_records.extend(execution.call_records)
                         raise
                     except Exception as exc:
+                        await execution.audit("fail", exc)
+                        entities.clear()
+                        mentions.clear()
+                        assertions.clear()
+                        evidence.clear()
+                        assessments.clear()
+                        unmapped.clear()
                         coverage[-1] = Coverage(
                             window_id=wid,
                             index=index,
@@ -1140,8 +1422,77 @@ class ExtractionClient:
                                 retryable=bool(getattr(exc, "retryable", False)),
                             )
                         )
-                        if isinstance(exc, SecurityPolicyError) or not config.allow_partial:
+                        if (
+                            isinstance(
+                                exc,
+                                (
+                                    SecurityPolicyError,
+                                    ConflictError,
+                                    ResourceLimitError,
+                                    AuditPersistenceError,
+                                ),
+                            )
+                            or not config.allow_partial
+                        ):
+                            parent_execution.session.import_provenance(execution.session.bundle)
+                            parent_execution.call_records.extend(execution.call_records)
                             raise
+                    return {
+                        "coverage": coverage,
+                        "entities": entities,
+                        "mentions": mentions,
+                        "assertions": assertions,
+                        "evidence": evidence,
+                        "assessments": assessments,
+                        "unmapped": unmapped,
+                        "contexts": contexts,
+                        "outside": out_of_vocabulary,
+                        "issues": issues,
+                        "execution": execution,
+                    }
+
+                async def bounded_window(index, blocks):
+                    async with window_slots:
+                        try:
+                            return await process_window(index, blocks, ontology_payload)
+                        finally:
+                            parent_execution.budget.release(index)
+
+                tasks = [asyncio.create_task(bounded_window(i, b)) for i, b in enumerate(windows)]
+                try:
+                    outcomes = await asyncio.gather(*tasks)
+                except BaseException:
+                    for task in tasks:
+                        task.cancel()
+                    await asyncio.gather(*tasks, return_exceptions=True)
+                    known_calls = {r.id for r in parent_execution.call_records}
+                    for child in children:
+                        parent_execution.session.import_provenance(child.session.bundle)
+                        parent_execution.call_records.extend(
+                            r for r in child.call_records if r.id not in known_calls
+                        )
+                        known_calls.update(r.id for r in child.call_records)
+                    raise
+                execution = parent_execution
+                for outcome in outcomes:
+                    for target, name in (
+                        (coverage, "coverage"),
+                        (entities, "entities"),
+                        (mentions, "mentions"),
+                        (assertions, "assertions"),
+                        (evidence, "evidence"),
+                        (assessments, "assessments"),
+                        (contexts, "contexts"),
+                        (out_of_vocabulary, "outside"),
+                        (issues, "issues"),
+                    ):
+                        target.extend(outcome[name])
+                    unmapped.update(outcome["unmapped"])
+                    child = outcome["execution"]
+                    execution.session.import_provenance(child.session.bundle)
+                    execution.call_records.extend(child.call_records)
+                    execution.actions.extend(child.actions)
+                    execution.merge_usage(child.usage)
                 execution.authorize(
                     "accept",
                     {
@@ -1357,7 +1708,7 @@ class ExtractionClient:
                     records=tuple(unique(records, lambda r: r.id)),
                     edges=execution.session.bundle.edges,
                 )
-                self._persist(metadata, context)
+                await execution.io(self._persist, metadata, context)
                 execution.authorize(
                     "persisted_accept",
                     {"entities": entities, "assertions": assertions, "metadata": metadata},
@@ -1367,7 +1718,7 @@ class ExtractionClient:
                     subject_id=result_id,
                     details={"calls": execution.calls, "windows": len(coverage), "state": state},
                 )
-                provenance = execution.session.finish(status=state, output_ids=[result_id])
+                provenance = await execution.audit("finish", status=state, output_ids=[result_id])
                 return ExtractionResult(
                     id=result_id,
                     fingerprint=plan_digest,
@@ -1394,12 +1745,12 @@ class ExtractionClient:
                     model=self.provider.capabilities["model"],
                 )
             except BaseException as exc:
-                execution.session.fail(exc)
-                if isinstance(exc, asyncio.CancelledError):
-                    raise
+                await execution.audit("fail", exc)
                 exc.provenance = execution.session.bundle  # type: ignore[attr-defined]
                 failure_issue = RunIssue(
-                    code=getattr(exc, "code", "extraction_failed"),
+                    code="cancelled"
+                    if isinstance(exc, asyncio.CancelledError)
+                    else getattr(exc, "code", "extraction_failed"),
                     stage="extraction",
                     tenant_id=context.tenant_id,
                     run_id=context.run_id,
@@ -1409,7 +1760,7 @@ class ExtractionClient:
                 )
                 failure_run = KGRun(
                     strategy=config.strategy,
-                    state="failed",
+                    state="cancelled" if isinstance(exc, asyncio.CancelledError) else "failed",
                     tenant_id=context.tenant_id,
                     run_id=context.run_id,
                     operation_id=context.operation_id,
@@ -1417,34 +1768,56 @@ class ExtractionClient:
                     calls=execution.calls,
                     stopping_reason=failure_issue.code,
                 )
-                exc.metadata = MetadataBundle(  # type: ignore[attr-defined]
+                failure_metadata = MetadataBundle(
                     records=(*execution.call_records, failure_issue, failure_run)
                 )
+                exc.metadata = failure_metadata  # type: ignore[attr-defined]
                 # Preserve the original failure even if its audit/metadata backend is unavailable.
                 if self.metadata_store:
                     try:
-                        self._persist(exc.metadata, context)  # type: ignore[attr-defined]
+                        remaining = config.deadline_seconds - (time.monotonic() - execution.started)
+                        if remaining > 0:
+                            await asyncio.wait_for(
+                                execution.budget.offload(self._persist, failure_metadata, context),
+                                min(1.0, remaining),
+                            )
                     except Exception:
                         pass
                 raise
+            finally:
+                execution.budget.close()
 
     def _persist(self, bundle, context):
         store = self.metadata_store
         if store:
-            for record in bundle.records:
-                store.put(record, expected_revision=revision(record) - 1)
+            store.put_bundle(bundle)
+
+    @staticmethod
+    def _batch_options(kwargs):
+        from chunk_embed.client import child_context
+
+        return (
+            {**kwargs, "context": child_context(kwargs["context"])}
+            if kwargs.get("context") is not None
+            else kwargs
+        )
 
     async def aiter_extract(self, sources, **kwargs):
         index = 0
         if hasattr(sources, "__aiter__"):
             async for source in sources:
                 try:
-                    yield BatchResult(index=index, result=await self.aextract(source, **kwargs))
+                    yield BatchResult(
+                        index=index,
+                        result=await self.aextract(source, **self._batch_options(kwargs)),
+                    )
                 except Exception as exc:
                     yield BatchResult(
                         index=index,
                         error=BatchError(
-                            code=getattr(exc, "code", "extraction_failed"),
+                            code="cancelled"
+                            if isinstance(exc, asyncio.CancelledError)
+                            else getattr(exc, "code", "extraction_failed"),
                             retryable=bool(getattr(exc, "retryable", False)),
                         ),
                     )
@@ -1452,12 +1825,17 @@ class ExtractionClient:
         else:
             for index, source in enumerate(sources):
                 try:
-                    yield BatchResult(index=index, result=await self.aextract(source, **kwargs))
+                    yield BatchResult(
+                        index=index,
+                        result=await self.aextract(source, **self._batch_options(kwargs)),
+                    )
                 except Exception as exc:
                     yield BatchResult(
                         index=index,
                         error=BatchError(
-                            code=getattr(exc, "code", "extraction_failed"),
+                            code="cancelled"
+                            if isinstance(exc, asyncio.CancelledError)
+                            else getattr(exc, "code", "extraction_failed"),
                             retryable=bool(getattr(exc, "retryable", False)),
                         ),
                     )
@@ -1465,12 +1843,16 @@ class ExtractionClient:
     def iter_extract(self, sources, **kwargs):
         for index, source in enumerate(sources):
             try:
-                yield BatchResult(index=index, result=self.extract(source, **kwargs))
+                yield BatchResult(
+                    index=index, result=self.extract(source, **self._batch_options(kwargs))
+                )
             except Exception as exc:
                 yield BatchResult(
                     index=index,
                     error=BatchError(
-                        code=getattr(exc, "code", "extraction_failed"),
+                        code="cancelled"
+                        if isinstance(exc, asyncio.CancelledError)
+                        else getattr(exc, "code", "extraction_failed"),
                         retryable=bool(getattr(exc, "retryable", False)),
                     ),
                 )

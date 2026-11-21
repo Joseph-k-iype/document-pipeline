@@ -118,6 +118,22 @@ class OntologyContextRetriever:
         self.bundle = bundle
         self.index = index or LocalOntologyTermIndex(bundle)
 
+    @property
+    def revision(self):
+        """Declare the complete built-in retrieval behavior and pinned index data."""
+        revision = getattr(self.index, "revision", None)
+        return (
+            digest(
+                {
+                    "algorithm": "bounded-rdf-neighborhood-v1",
+                    "index": revision,
+                    "rdf": digest(self.bundle.nquads),
+                }
+            )
+            if revision is not None
+            else None
+        )
+
     def retrieve(self, *, ontology_version_id, scope, query, budget) -> OntologyContextView:
         from .manager import OntologyManager
 
