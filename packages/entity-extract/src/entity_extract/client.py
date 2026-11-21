@@ -20,7 +20,7 @@ from chunk_embed.provenance import ExecutionContext, ExternalServiceCall, RunIte
 from monitoring_audit.monitor import get_monitor
 from pydantic import ValidationError
 
-from .checkpoints import AcceptedWindow
+from .checkpoints import AcceptedWindow, restore_accepted_output
 from .config import ExtractionConfig
 from .errors import (
     CapabilityUnavailableError,
@@ -1169,40 +1169,9 @@ class ExtractionClient:
                         values = self._validate(output, document, blocks, ontology, class_uris)
                         if cached and cached.get("accepted"):
                             saved = cached["accepted"]
-                            from .models import AssertionProposal, EntityProposal
-
-                            saved_mentions = [Mention.model_validate(v) for v in saved[1]]
-                            saved_assertions = [AssertionRecord.model_validate(v) for v in saved[2]]
-                            saved_evidence = {
-                                v["assertion_id"]: ClaimEvidence.model_validate(v).spans
-                                for v in saved[3]
-                            }
-                            unique_mentions = {m.entity_id: m for m in saved_mentions}
-                            restored = ModelOutput(
-                                entities=tuple(
-                                    EntityProposal(
-                                        local_id=m.entity_id,
-                                        label=m.label,
-                                        class_uri=m.class_uri,
-                                        evidence=m.evidence,
-                                    )
-                                    for m in unique_mentions.values()
-                                ),
-                                assertions=tuple(
-                                    AssertionProposal(
-                                        subject=v.subject_id,
-                                        predicate_uri=v.predicate_uri,
-                                        object=v.object_id,
-                                        literal=v.literal,
-                                        datatype=v.datatype,
-                                        language=v.language,
-                                        evidence=saved_evidence.get(v.id, ()),
-                                        qualifiers=v.qualifiers,
-                                        validity=v.validity,
-                                    )
-                                    for v in saved_assertions
-                                ),
-                            )
+                            accepted_window = AcceptedWindow.model_validate(cached)
+                            saved_mentions = list(accepted_window.accepted[1])
+                            restored = restore_accepted_output(accepted_window)
                             original_blocks = cached["admitted"]
                             source_blocks = {b.block_id: b.text for b in document.blocks}
                             if any(

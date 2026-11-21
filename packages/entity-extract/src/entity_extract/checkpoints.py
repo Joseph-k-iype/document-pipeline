@@ -1,5 +1,6 @@
 """Typed accepted-window snapshots with immutable first-winner acceptance."""
 
+from collections.abc import Callable, Sequence
 from copy import deepcopy
 from threading import RLock
 from typing import Literal
@@ -10,7 +11,15 @@ from pydantic import Field, model_serializer, model_validator
 
 from .errors import ConflictError, SecurityPolicyError
 from .identity import digest
-from .models import Assessment, ClaimEvidence, Mention, ModelOutput
+from .models import (
+    AssertionProposal,
+    Assessment,
+    ClaimEvidence,
+    EntityProposal,
+    EvidenceSpan,
+    Mention,
+    ModelOutput,
+)
 from .semantic import AssertionRecord, EntityRecord
 
 
@@ -78,6 +87,75 @@ class AcceptedWindow(Contract):
         ):
             raise ValueError("Completed staged windows require every support assessment")
         return self
+
+
+def restore_accepted_output(
+    snapshot: AcceptedWindow,
+    *,
+    span_mapper: Callable[[EvidenceSpan], EvidenceSpan] | None = None,
+    refs_mapper: Callable[[Sequence[str]], Sequence[str]] | None = None,
+) -> ModelOutput:
+    """Reconstruct accepted proposals for ordinary source validation.
+
+    Entity order follows first mention occurrence; the last mention for each
+    entity supplies its accepted fields. Only the explicit mappers may rebind
+    original spans or qualifier/source-time references. Candidate identity and
+    source validation remain the caller's responsibility.
+    """
+    span_mapper = span_mapper or (lambda value: value)
+    refs_mapper = refs_mapper or (lambda value: value)
+    mentions = {m.entity_id: m for m in snapshot.accepted[1]}
+    evidence = {e.assertion_id: e.spans for e in snapshot.accepted[3]}
+    assertions = []
+    for a in snapshot.accepted[2]:
+        q = a.qualifiers
+        if q:
+            q = q.model_copy(
+                update={
+                    "supporting_refs": refs_mapper(q.supporting_refs),
+                    "quantities": [
+                        v.model_copy(update={"supporting_refs": refs_mapper(v.supporting_refs)})
+                        for v in q.quantities
+                    ],
+                }
+            )
+        validity = a.validity
+        if validity:
+            validity = validity.model_copy(
+                update={
+                    "source_times": tuple(
+                        v.model_copy(update={"evidence_refs": tuple(refs_mapper(v.evidence_refs))})
+                        for v in validity.source_times
+                    )
+                    if validity.source_times is not None
+                    else None
+                }
+            )
+        assertions.append(
+            AssertionProposal(
+                subject=a.subject_id,
+                predicate_uri=a.predicate_uri,
+                object=a.object_id,
+                literal=a.literal,
+                datatype=a.datatype,
+                language=a.language,
+                evidence=tuple(span_mapper(s) for s in evidence[a.id]),
+                qualifiers=q,
+                validity=validity,
+            )
+        )
+    return ModelOutput(
+        entities=tuple(
+            EntityProposal(
+                local_id=m.entity_id,
+                label=m.label,
+                class_uri=m.class_uri,
+                evidence=tuple(span_mapper(s) for s in m.evidence),
+            )
+            for m in mentions.values()
+        ),
+        assertions=tuple(assertions),
+    )
 
 
 class MemoryCheckpointStore:

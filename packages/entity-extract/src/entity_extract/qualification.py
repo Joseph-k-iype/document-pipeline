@@ -481,12 +481,26 @@ class ExperimentRunner:
                             self._check("read_evaluation_failure", provenance)
                         else:
                             provenance = None
+                        metadata = getattr(exc, "metadata", None)
+                        if isinstance(metadata, MetadataBundle):
+                            metadata = MetadataBundle.model_validate(metadata.model_dump())
+                            if provenance is None or any(
+                                record.tenant_id not in (None, evaluation_context.tenant_id)
+                                for record in metadata.records
+                            ):
+                                raise SecurityPolicyError(
+                                    "Invalid evaluation metadata scope"
+                                ) from None
+                            self._check("read_evaluation_failure", metadata)
+                        else:
+                            metadata = None
                         evaluations.append(
                             CaseEvaluation(
                                 category=category,
                                 state="failed",
                                 error_code="evaluation_failed",
                                 provenance=provenance,
+                                metadata=metadata,
                             )
                         )
                         continue
