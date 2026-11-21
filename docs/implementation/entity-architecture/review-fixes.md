@@ -91,3 +91,19 @@ This includes all six real graph cases and the real PostgreSQL cancellation test
 Ruff and formatting passed for the three changed Python files; mypy passed for
 both affected source modules. The two cancellation regressions were each observed
 red through public coordinator/writer interfaces before their fixes.
+
+## Shared accepted-window reconstruction (optional standards finding)
+
+The two accepted-window-to-model-output conversions now share the pure
+`checkpoints.restore_accepted_output` helper. Ordinary checkpoint reuse passes no
+transformations; incremental rebinding supplies explicit span and reference
+mappers. The helper preserves first-appearance entity order and last accepted
+mention fields, all assertion qualifiers/quantities and source-time references.
+Both callers retain their original source and canonical-identity validation; the
+helper itself performs no access, I/O or identity assignment.
+
+Existing public checkpoint, incremental and recovery tests passed before and after
+this review refactor: **28 passed in 3.17 seconds** before and **28 passed in 2.45
+seconds** after. The execution/cache suite also passed: **16 passed in 1.23
+seconds**. Mypy passed for all three source modules; Ruff and formatting passed.
+No internal helper tests or new behavior were added.

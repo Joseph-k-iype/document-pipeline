@@ -14,11 +14,11 @@ from chunk_embed.contracts import Contract
 from chunk_embed.provenance import ExecutionContext
 from pydantic import Field, model_validator
 
-from .checkpoints import AcceptedWindow, AdmittedSource
+from .checkpoints import AcceptedWindow, AdmittedSource, restore_accepted_output
 from .errors import ConflictError, SecurityPolicyError, ValidationFailure
 from .identity import digest, identifier
 from .metadata import MetadataBundle
-from .models import AssertionProposal, EntityProposal, ExtractionResult, ModelOutput
+from .models import ExtractionResult
 
 
 class SourceRange(Contract):
@@ -361,61 +361,6 @@ async def plan_incremental(client, previous, source, **kwargs):
         raise ResourceLimitError("Incremental planning deadline exhausted") from exc
 
 
-def _restored(snapshot, span_mapper=lambda value: value, refs_mapper=lambda value: value):
-    mentions = {m.entity_id: m for m in snapshot.accepted[1]}
-    evidence = {e.assertion_id: e.spans for e in snapshot.accepted[3]}
-    assertions = []
-    for a in snapshot.accepted[2]:
-        q = a.qualifiers
-        if q:
-            q = q.model_copy(
-                update={
-                    "supporting_refs": refs_mapper(q.supporting_refs),
-                    "quantities": [
-                        v.model_copy(update={"supporting_refs": refs_mapper(v.supporting_refs)})
-                        for v in q.quantities
-                    ],
-                }
-            )
-        validity = a.validity
-        if validity:
-            validity = validity.model_copy(
-                update={
-                    "source_times": tuple(
-                        v.model_copy(update={"evidence_refs": tuple(refs_mapper(v.evidence_refs))})
-                        for v in validity.source_times
-                    )
-                    if validity.source_times is not None
-                    else None
-                }
-            )
-        assertions.append(
-            AssertionProposal(
-                subject=a.subject_id,
-                predicate_uri=a.predicate_uri,
-                object=a.object_id,
-                literal=a.literal,
-                datatype=a.datatype,
-                language=a.language,
-                evidence=tuple(span_mapper(s) for s in evidence[a.id]),
-                qualifiers=q,
-                validity=validity,
-            )
-        )
-    return ModelOutput(
-        entities=tuple(
-            EntityProposal(
-                local_id=m.entity_id,
-                label=m.label,
-                class_uri=m.class_uri,
-                evidence=tuple(span_mapper(s) for s in m.evidence),
-            )
-            for m in mentions.values()
-        ),
-        assertions=tuple(assertions),
-    )
-
-
 class _RebindingStore:
     def __init__(self, client, previous, target, plan, context, policy, ontology, class_uris):
         self.client, self.store = client, client.checkpoint_store
@@ -439,7 +384,7 @@ class _RebindingStore:
         old = AcceptedWindow.model_validate(self.store.load(decision.previous_window_id))
         if old.payload_sha256 != decision.previous_payload_sha256 or old.source_windows is None:
             raise ConflictError("Incremental source checkpoint changed")
-        restored = _restored(old)
+        restored = restore_accepted_output(old)
         checked = self.client._validate(
             restored,
             self.previous.document,
@@ -488,7 +433,7 @@ class _RebindingStore:
                 }
             )
 
-        output = _restored(old, span, refs)
+        output = restore_accepted_output(old, span_mapper=span, refs_mapper=refs)
         admitted = tuple(_piece(v, self.plan.mappings) for v in old.admitted)
         values = self.client._validate(
             output, self.target, [v.model_dump() for v in admitted], self.ontology, self.class_uris
