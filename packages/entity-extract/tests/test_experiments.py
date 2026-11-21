@@ -823,3 +823,75 @@ def test_failed_experiment_evaluation_retains_prior_governed_judge_evidence(allo
     assert not report.qualified
     card = next(card for card in report.scorecards if card.category == "extraction")
     assert card.failed_cases == 1 and card.assessed_cases == 0
+
+
+@pytest.mark.parametrize("deny_at", [None, "evaluator", "experiment", "foreign_tenant"])
+def test_failed_experiment_preserves_metadata_only_judge_observations(deny_at):
+    from entity_extract.errors import SecurityPolicyError
+    from entity_extract.evaluation import ScoredObservation
+    from entity_extract.metadata import MetadataBundle
+    from entity_extract.qualification import (
+        ExperimentRunner,
+        ExtractionVariant,
+        LabeledCase,
+        QualificationDataset,
+    )
+
+    client = ExtractionClient({"strategy": "llm_joint"}, provider=Provider())
+    judge = ExtractionClient({"strategy": "llm_joint"}, provider=Provider()).extract(
+        "Alice works at Acme.",
+        context=ExecutionContext(tenant_id="other" if deny_at == "foreign_tenant" else "t"),
+    )
+    observed = MetadataBundle(schema_version="1.2", records=judge.provenance.external_service_calls)
+    assert observed.records
+
+    def unavailable(result, labels):
+        raise RuntimeError("Protected metadata-only scorer diagnostics")
+
+    evaluator = EvaluationClient(
+        [
+            (
+                metric("observed"),
+                lambda p, g: ScoredObservation(value=1.0, denominator=1, metadata=observed),
+            ),
+            (metric("unavailable"), unavailable),
+        ],
+        authorize=lambda action, target: (
+            action != "read_evaluation_failure" or deny_at != "evaluator"
+        ),
+    )
+    dataset = QualificationDataset(
+        id="metadata-only-failure",
+        revision="1",
+        label_revision="1",
+        cases=(
+            LabeledCase(
+                id="alice",
+                source=ChunkDocument.from_text("Alice works at Acme."),
+                labels={"extraction": 1},
+            ),
+        ),
+    )
+    runner = ExperimentRunner(
+        {"joint": client},
+        evaluators={"extraction": evaluator},
+        authorize=lambda action, target: (
+            action != "read_evaluation_failure" or deny_at != "experiment"
+        ),
+    )
+    variant = ExtractionVariant.from_client("joint", "1", client)
+    context = ExecutionContext(tenant_id="t")
+    if deny_at:
+        with pytest.raises(SecurityPolicyError):
+            runner.run(dataset, (variant,), context=context)
+        return
+    report = runner.run(dataset, (variant,), context=context)
+    failure = report.outcomes[0].evaluations[0]
+    assert failure.state == "failed" and failure.metrics == ()
+    assert failure.metadata == observed
+    assert failure.provenance.status == "failed"
+    assert failure.provenance.external_service_calls == ()
+    assert all(record.record_type == "external_service_call" for record in failure.metadata.records)
+    assert "Protected metadata-only scorer diagnostics" not in report.model_dump_json()
+    assert report.scorecards[0].failed_cases == 1
+    assert report.scorecards[0].assessed_cases == 0

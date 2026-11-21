@@ -67,3 +67,20 @@ model-purpose variants with explicit pinned model revisions, passing thresholds,
 case failures. The SDK does not adjudicate labels or verify representativeness from
 a reference string. Fixture datasets/variants always remain unqualified, even when
 all mechanics thresholds pass. Feedback does not change labels or qualify a model.
+
+
+Failed scorer evidence remains protected evidence. `EvaluationClient` validates
+and authorizes each `ScoredObservation` using `import_scorer_evidence` before
+importing its provenance or metadata. Metadata may be supplied independently of
+provenance. If a later scorer fails, the original exception receives `.metadata`
+containing only already-observed metadata (or `None`), after a current
+`read_evaluation_failure` check whose subject is that typed `MetadataBundle`.
+A denied check raises `SecurityPolicyError`; it does not return the protected bundle.
+
+`ExperimentRunner` independently checks `read_evaluation_failure` for the failed
+child `ProvenanceBundle` and, when present, the `MetadataBundle`. Callbacks must
+handle these actual typed subjects. The runner revalidates exact child execution
+scope and metadata tenants before returning either. Failed `CaseEvaluation`
+outputs retain those observations with `metrics=()` and no synthesized completed
+`EvalRun`. Judge calls are absent when none were observed. Scorer exception
+messages and arbitrary exception attributes are not copied into reports.

@@ -28,7 +28,7 @@ class MemoryMetadataStore:
         self._lock = RLock()
 
     def _check(self, action, record=None):
-        if record is not None and record.tenant_id not in (None, self.tenant_id):
+        if record is not None and getattr(record, "tenant_id", None) not in (None, self.tenant_id):
             raise SecurityPolicyError("Metadata belongs to another tenant")
         if self.authorize and self.authorize(action, record) is not True:
             raise SecurityPolicyError("Metadata access denied")
@@ -41,6 +41,8 @@ class MemoryMetadataStore:
         value = MetadataBundle.model_validate(bundle.model_dump(mode="json"))
         for record in value.records:
             self._check("write", record)
+        for edge in value.edges:
+            self._check("write", edge)
         return value
 
     @staticmethod

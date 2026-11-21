@@ -1,10 +1,10 @@
 """Deterministic labeled-set evaluation; no model-generated gold or provider calls."""
 
-from typing import Any
+from typing import Any, Literal
 
 from chunk_embed.audit import AuditSession
 from chunk_embed.contracts import Contract
-from chunk_embed.provenance import ExecutionContext, ProvenanceBundle
+from chunk_embed.provenance import ExecutionContext, ProvenanceBundle, ProvenanceEdge
 from pydantic import Field
 
 from .errors import ConflictError
@@ -124,10 +124,12 @@ class EvaluationClient:
         if self.authorize is None or self.authorize("evaluate", target_ref) is not True:
             raise SecurityPolicyError("Evaluation requires current host authority")
         session = AuditSession(context, sink=self.sink)
+        observed_records: dict[str, Any] = {}
+        observed_edges: dict[ProvenanceEdge, None] = {}
+        observed_schema_version: Literal["1.0", "1.1", "1.2"] = "1.0"
         try:
             results: list[MetricResult] = []
             definitions: list[MetricDefinition] = []
-            imported: dict[str, Any] = {}
             for definition, scorer in self.metrics:
                 if definition.tenant_id not in (None, context.tenant_id):
                     raise SecurityPolicyError("Metric crosses tenant scope")
@@ -144,9 +146,18 @@ class EvaluationClient:
                         for record in observed.metadata.records:
                             if record.tenant_id not in (None, context.tenant_id):
                                 raise SecurityPolicyError("Scorer metadata crosses tenant scope")
-                            if record.id in imported and imported[record.id] != record:
+                            if (
+                                record.id in observed_records
+                                and observed_records[record.id] != record
+                            ):
                                 raise ConflictError("Immutable scorer metadata conflicts")
-                            imported[record.id] = record
+                        # Accept an observation's complete metadata batch only
+                        # after every record passes scope and immutable-ID checks.
+                        observed_records.update((r.id, r) for r in observed.metadata.records)
+                        observed_edges.update((edge, None) for edge in observed.metadata.edges)
+                        observed_schema_version = max(
+                            observed_schema_version, observed.metadata.schema_version
+                        )
                     value, denominator, failures = (
                         observed.value,
                         observed.denominator,
@@ -180,13 +191,18 @@ class EvaluationClient:
                 state="partial" if any(r.failures for r in results) else "complete",
                 annotations={"evaluation_category": category},
             )
+            imported = dict(observed_records)
             for definition in definitions:
                 if definition.id in imported and imported[definition.id] != definition:
                     raise ConflictError("Immutable metric metadata conflicts")
                 imported[definition.id] = definition
             if run.id in imported:
                 raise ConflictError("Evaluation identity conflicts with scorer metadata")
-            metadata = MetadataBundle(records=(*imported.values(), run))
+            metadata = MetadataBundle(
+                schema_version=observed_schema_version,
+                records=(*imported.values(), run),
+                edges=tuple(observed_edges),
+            )
             if self.authorize("accept_evaluation", target_ref) is not True:
                 raise SecurityPolicyError("Evaluation acceptance denied")
             if self.store:
@@ -199,4 +215,24 @@ class EvaluationClient:
             return LifecycleResult(metadata, session.finish(output_ids=[run.id]))
         except BaseException as exc:
             session.fail(exc)
+            failure_metadata = (
+                MetadataBundle(
+                    schema_version=observed_schema_version,
+                    records=tuple(observed_records.values()),
+                    edges=tuple(observed_edges),
+                )
+                if observed_records or observed_edges
+                else None
+            )
+            if (
+                failure_metadata is not None
+                and self.authorize("read_evaluation_failure", failure_metadata) is not True
+            ):
+                raise SecurityPolicyError("Scorer failure evidence access denied") from None
+            try:
+                # Replace arbitrary scorer exception attributes with only the
+                # already validated, authorized observations; never synthesize a run.
+                setattr(exc, "metadata", failure_metadata)  # noqa: B010
+            except (AttributeError, TypeError):
+                pass
             raise

@@ -107,3 +107,49 @@ this review refactor: **28 passed in 3.17 seconds** before and **28 passed in 2.
 seconds** after. The execution/cache suite also passed: **16 passed in 1.23
 seconds**. Mypy passed for all three source modules; Ruff and formatting passed.
 No internal helper tests or new behavior were added.
+
+## Formal spec finding P1: explicit lineage write authorization
+
+All metadata adapters now authorize every explicit `ProvenanceEdge` in a bundle
+with the existing `write` action, in addition to authorizing its records. The
+callback receives the actual typed edge, with its parent, child and relation;
+it receives no fabricated metadata record. The store's trusted tenant determines
+the namespace. The callback contract is documented in `docs/storage.md`.
+All schema, record and edge checks precede mutation acceptance, so denying an edge
+also rejects accompanying records without changing lineage or advancing history.
+The PostgreSQL and host-ledger adapters inherit the same preparation path and
+retain their existing transaction/fence authorities.
+
+Red: nine public conformance cases failed across memory, actual PostgreSQL, and
+host ledger: generic write denial failed to block edge-only acceptance, and typed
+edge denial failed to block both edge-only and mixed bundles. Green: all nine now
+reject writes and preserve prior query/lineage results. No existing IDs changed.
+
+## Formal spec finding P2: metadata-only failed judge evidence
+
+`EvaluationClient` now keeps validated, authorized scorer metadata separate from
+new metric definitions and evaluation results. A later scorer failure attaches
+only those already-observed records and edges to the original exception after
+current `read_evaluation_failure` authority. It preserves the original bundle
+schema version and rejects an entire incoming metadata observation before import
+if a tenant or immutable identity check fails. Arbitrary exception metadata is
+replaced; no incomplete score or synthetic completed `EvalRun` is attached.
+`ExperimentRunner` revalidates the protected bundle, verifies tenant and failed
+child scope, rechecks current authority, and retains it on `CaseEvaluation`.
+The actual callback subjects and exception/result behavior are documented in
+`examples/QUALIFICATION.md`; public models and generated schemas are unchanged.
+
+Red: the public two-scorer case lost actual calls supplied solely through metadata,
+and denial at the evaluator's failure read was not checked. Green: supplied call
+identities and schema version survive, evaluator and experiment read denials fail
+closed, foreign tenant evidence is rejected, and source-bearing exception messages
+remain absent from reports. Failed cases still contribute to denominators without
+claiming assessed metrics. The combined storage/experiment modules passed:
+**64 passed in 16.30 seconds**. Ruff/format passed for all five changed Python
+files; mypy passed for all six source modules across the three formal findings.
+
+Final SDK qualification after all three formal fixes, with
+`ENTITY_EXTRACT_INTEGRATION=1`: **234 passed**, five existing SWIG warnings,
+34.18 seconds. This includes the actual PostgreSQL/ledger conformance and all
+six real FalkorDB/Neo4j graph cases. Full repository and installed-wheel checks
+remain owned by the parent integration task.

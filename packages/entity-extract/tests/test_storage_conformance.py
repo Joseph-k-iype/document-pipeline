@@ -207,3 +207,31 @@ def test_lineage_follows_nested_metric_and_stage_references(store):
         "evaluation",
         "extraction",
     }
+
+
+def test_edge_only_bundle_requires_current_write_authority(store):
+    from chunk_embed.provenance import ProvenanceEdge
+
+    store.put_bundle(MetadataBundle(records=(run("a"), run("b"))))
+    store.authorize = lambda action, subject: action != "write"
+    edge = ProvenanceEdge(parent_id="a", child_id="b", relation="derived_from")
+    with pytest.raises(SecurityPolicyError):
+        store.put_bundle(MetadataBundle(edges=(edge,)))
+    assert {record.id for record in store.lineage("a")["records"]} == {"a"}
+
+
+@pytest.mark.parametrize("include_record", [False, True])
+def test_denied_explicit_edge_does_not_accept_any_bundle_mutations(store, include_record):
+    from chunk_embed.provenance import ProvenanceEdge
+
+    store.put_bundle(MetadataBundle(records=(run("a"), run("b"))))
+    store.authorize = lambda action, subject: (
+        action != "write" or not isinstance(subject, ProvenanceEdge)
+    )
+    edge = ProvenanceEdge(parent_id="a", child_id="b", relation="derived_from")
+    with pytest.raises(SecurityPolicyError):
+        store.put_bundle(
+            MetadataBundle(records=(run("new"),) if include_record else (), edges=(edge,))
+        )
+    assert store.get("new") is None
+    assert {record.id for record in store.lineage("a")["records"]} == {"a"}

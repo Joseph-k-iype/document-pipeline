@@ -61,3 +61,13 @@ Metadata `put_bundle` accepts all immutable records and explicit lineage edges
 atomically within its backend transaction. A failed record or revision check
 rejects the bundle. Graph commits use separate receipts and recovery boundaries;
 see [graph materialization](materialization.md).
+
+The metadata `authorize(action, subject)` callback receives each typed metadata
+record for `write`, and each actual `chunk_embed.provenance.ProvenanceEdge` for an
+explicit bundle-edge `write`. An edge has `parent_id`, `child_id`, and `relation`;
+it has no record identity or independent tenant grant. Its namespace is the trusted
+store tenant. The host must authorize the exact edge endpoints and relationship.
+Returning false for `write` rejects all mutations, including edge-only bundles.
+All record and explicit-edge checks finish before any batch mutation is accepted;
+a denied edge rejects accompanying records as well. Existing scope-level reads
+still pass `None`, and protected reference reads pass typed lineage references.
