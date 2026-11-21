@@ -17,12 +17,20 @@ class JenaValidator:
     Immutable fragments retain named-graph source artifacts; validation uses a
     disk-backed union. No source-wide Python string or Maplib instance is built
     by the fragment path. Shapes receive a separately bounded security preflight.
+    The host supplies protected artifact storage and a sandboxed executor through
+    factories; this independent package does not own a runtime process launcher.
     """
 
     profile = "jena-shacl-core-v1"
 
     def __init__(
-        self, executable: str, *, timeout_seconds: float = 120, max_bytes: int = 64 * 1024 * 1024
+        self,
+        executable: str,
+        *,
+        timeout_seconds: float = 120,
+        max_bytes: int = 64 * 1024 * 1024,
+        artifact_store_factory=None,
+        executor_factory=None,
     ):
         path = Path(executable)
         if not path.is_absolute() or not path.is_file():
@@ -31,14 +39,19 @@ class JenaValidator:
             )
         self.executable = str(path)
         self.timeout_seconds, self.max_bytes = timeout_seconds, max_bytes
+        self.artifact_store_factory = artifact_store_factory
+        self.executor_factory = executor_factory
 
     def validate(self, data: str, shapes: str, syntax="turtle"):
-        from ..runtime.artifacts import LocalArtifactStore
+        if self.artifact_store_factory is None:
+            raise CapabilityUnavailableError("Configure a protected artifact store factory")
 
         if len(data.encode()) + len(shapes.encode()) > self.max_bytes:
             raise ValidationFailure("Release validation exceeds its explicit RDF byte budget")
         with tempfile.TemporaryDirectory(prefix="kdocs-jena-artifacts-") as temporary:
-            store = LocalArtifactStore(temporary, max_bytes=max(self.max_bytes, 32 * 1024 * 1024))
+            store = self.artifact_store_factory(
+                temporary, max_bytes=max(self.max_bytes, 32 * 1024 * 1024)
+            )
 
             def put(text):
                 return store.put(text.encode(), tenant_id="validation", kind="rdf")
@@ -48,18 +61,13 @@ class JenaValidator:
             )
 
     def validate_fragments(self, refs, shapes, *, syntax="nquads", artifacts, tenant_id):
-        from ..runtime.ontology_worker import OntologyExecutor, WorkerLimits
-
-        executor = OntologyExecutor(
+        if self.executor_factory is None:
+            raise CapabilityUnavailableError("Configure a network-denied bounded RDF executor")
+        executor = self.executor_factory(
             artifacts,
             tenant_id=tenant_id,
-            limits=WorkerLimits(
-                wall_seconds=self.timeout_seconds,
-                max_input_bytes=self.max_bytes,
-                max_output_bytes=self.max_bytes,
-                max_triples=2_000_000,
-                resident_memory_bytes=1024 * 1024 * 1024,
-            ),
+            timeout_seconds=self.timeout_seconds,
+            max_bytes=self.max_bytes,
         )
         result = executor.validate(
             refs, shapes, syntax=syntax, validator_executable=self.executable

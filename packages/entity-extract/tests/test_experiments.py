@@ -1,5 +1,6 @@
 """Qualification experiments use public SDK outcomes and reviewable labels."""
 
+import pytest
 from chunk_embed.documents import ChunkDocument
 from chunk_embed.provenance import ExecutionContext
 from entity_extract import ExtractionClient
@@ -333,7 +334,9 @@ def test_invalid_scorer_result_is_recorded_as_a_failed_case_without_fabricated_e
     )
     evaluation = report.outcomes[0].evaluations[0]
     assert evaluation.state == "failed"
-    assert evaluation.metadata is None and evaluation.provenance is None
+    assert evaluation.metadata is None and evaluation.metrics == ()
+    assert evaluation.provenance.status == "failed"
+    assert evaluation.provenance.external_service_calls == ()
     assert report.outcomes[0].result.assertions
     aggregate = next(c for c in report.scorecards if c.category == "extraction" and c.slice is None)
     assert aggregate.metrics[0].denominator == 1
@@ -739,3 +742,84 @@ def test_host_scorer_cannot_import_another_tenants_evidence():
             context=ExecutionContext(tenant_id="t"),
         )
     assert store.query() == []
+
+
+@pytest.mark.parametrize("allow_failure_evidence", [True, False])
+def test_failed_experiment_evaluation_retains_prior_governed_judge_evidence(allow_failure_evidence):
+    from entity_extract.evaluation import ScoredObservation
+    from entity_extract.qualification import (
+        ExperimentRunner,
+        ExtractionVariant,
+        LabeledCase,
+        QualificationDataset,
+    )
+
+    client = ExtractionClient({"strategy": "llm_joint"}, provider=Provider())
+    judge = ExtractionClient({"strategy": "llm_joint"}, provider=Provider()).extract(
+        "Alice works at Acme.", context=ExecutionContext(tenant_id="t")
+    )
+    assert judge.provenance.external_service_calls
+
+    def unavailable(result, labels):
+        raise RuntimeError("Protected scorer diagnostics and source text")
+
+    evaluator = EvaluationClient(
+        [
+            (
+                metric("observed"),
+                lambda p, g: ScoredObservation(
+                    value=1.0, denominator=1, provenance=judge.provenance
+                ),
+            ),
+            (metric("unavailable"), unavailable),
+        ],
+        authorize=lambda *args: True,
+    )
+    dataset = QualificationDataset(
+        id="failure-evidence",
+        revision="1",
+        label_revision="1",
+        cases=(
+            LabeledCase(
+                id="alice",
+                source=ChunkDocument.from_text("Alice works at Acme."),
+                labels={"extraction": 1},
+            ),
+        ),
+    )
+    context = ExecutionContext(tenant_id="t", actor_id="reviewer", policy_ref="policy-v1")
+    accesses = []
+
+    def authorize(action, target):
+        accesses.append(action)
+        return allow_failure_evidence if action == "read_evaluation_failure" else True
+
+    runner = ExperimentRunner(
+        {"joint": client}, evaluators={"extraction": evaluator}, authorize=authorize
+    )
+    variant = ExtractionVariant.from_client("joint", "1", client)
+    if not allow_failure_evidence:
+        from entity_extract.errors import SecurityPolicyError
+
+        with pytest.raises(SecurityPolicyError):
+            runner.run(dataset, (variant,), context=context)
+        assert "read_evaluation_failure" in accesses
+        return
+    report = runner.run(dataset, (variant,), context=context)
+    failed = report.outcomes[0].evaluations[0]
+    assert failed.state == "failed" and failed.error_code == "evaluation_failed"
+    assert failed.provenance is not None
+    assert failed.provenance.status == "failed"
+    assert failed.provenance.context.parent_run_id == context.run_id
+    assert failed.provenance.context.actor_id == "reviewer"
+    assert failed.provenance.context.policy_ref == "policy-v1"
+    assert {call.id for call in judge.provenance.external_service_calls} <= {
+        call.id for call in failed.provenance.external_service_calls
+    }
+    assert failed.metadata is None and failed.metrics == ()
+    assert any(event.event_type == "operation.failed" for event in failed.provenance.events)
+    assert "read_evaluation_failure" in accesses
+    assert "Protected scorer diagnostics" not in report.model_dump_json()
+    assert not report.qualified
+    card = next(card for card in report.scorecards if card.category == "extraction")
+    assert card.failed_cases == 1 and card.assessed_cases == 0

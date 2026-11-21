@@ -12,6 +12,7 @@ from threading import RLock
 from typing import Annotated, Literal
 
 from chunk_embed.client import child_context
+from chunk_embed.composition import compose_provenance
 from chunk_embed.contracts import Contract
 from chunk_embed.documents import ChunkDocument
 from chunk_embed.provenance import ExecutionContext, ProvenanceBundle
@@ -443,6 +444,7 @@ class ExperimentRunner:
                         evaluations.append(CaseEvaluation(category=category, state="unassessed"))
                         continue
                     self._check("evaluate_case", case)
+                    evaluation_context = child_context(context)
                     try:
                         evaluation = await asyncio.to_thread(
                             evaluator.evaluate,
@@ -459,14 +461,32 @@ class ExperimentRunner:
                             label_revision=dataset.label_revision,
                             category=category,
                             judge_ref=self.judge_refs.get(category),
-                            context=child_context(context),
+                            context=evaluation_context,
                         )
                     except SecurityPolicyError:
                         raise
-                    except Exception:
+                    except Exception as exc:
+                        provenance = getattr(exc, "provenance", None)
+                        if isinstance(provenance, ProvenanceBundle):
+                            if (
+                                provenance.context != evaluation_context
+                                or provenance.status not in {"failed", "cancelled"}
+                            ):
+                                raise SecurityPolicyError(
+                                    "Invalid evaluation failure scope"
+                                ) from None
+                            # Revalidate immutable copies, identity conflicts and every
+                            # imported producer's tenant before current host access.
+                            provenance = compose_provenance(provenance)
+                            self._check("read_evaluation_failure", provenance)
+                        else:
+                            provenance = None
                         evaluations.append(
                             CaseEvaluation(
-                                category=category, state="failed", error_code="evaluation_failed"
+                                category=category,
+                                state="failed",
+                                error_code="evaluation_failed",
+                                provenance=provenance,
                             )
                         )
                         continue
