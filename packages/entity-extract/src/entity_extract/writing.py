@@ -21,9 +21,13 @@ from .metadata import (
     KGDelta,
     KGRun,
     MetadataBundle,
-    RunIssue,
     StageOutcome,
-    StoreKeyMap,
+)
+from .metadata import (
+    LegacyRunIssue as RunIssue,
+)
+from .metadata import (
+    LegacyStoreKeyMap as StoreKeyMap,
 )
 from .models import ExtractionResult
 from .semantic import AssertionRecord, EntityRecord, GraphMutation

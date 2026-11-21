@@ -2,7 +2,7 @@
 
 from entity_extract.identity import digest
 from entity_extract.lifecycle import LifecycleClient
-from entity_extract.metadata import Approval, ReviewItem, UserFeedback
+from entity_extract.metadata import Approval, LineageReference, ReviewItem, UserFeedback
 from entity_extract.storage import MemoryMetadataStore
 
 store = MemoryMetadataStore(tenant_id="example")
@@ -40,11 +40,24 @@ revoked = host.record(
 )
 feedback = host.record(
     UserFeedback(
-        target_ref=target,
-        target_version=target_digest,
-        feedback_actor_ref="reviewer:1",
-        category="evidence",
-        comment_ref="protected-artifact:comment",
+        targets=(
+            LineageReference(
+                scope="host",
+                namespace="example",
+                kind="candidate",
+                identity=target,
+                version=target_digest,
+            ),
+        ),
+        actor_ref="reviewer:1",
+        signal="flag",
+        flag_code="evidence",
+        comment_ref=LineageReference(
+            scope="host",
+            namespace="example",
+            kind="artifact",
+            identity="protected-artifact:comment",
+        ),
         tenant_id="example",
     )
 )

@@ -39,7 +39,27 @@ Duck-typed extension points are documented in `protocols.py`: completion provide
 
 ## Metadata and lifecycle
 
-`result.metadata` contains actual processing/context/candidate records. `written.metadata` contains graph mutation revisions, observed graph records and store mappings. Later operations return their own bundles; they never append to a terminal extraction. `MetadataBundle.authorized_dump(context=..., authorize=...)` checks every record before serialization. See [lifecycle.py](examples/lifecycle.py) and [generated schemas](../../schemas/entity_extract).
+`result.metadata` contains actual processing/context/candidate records. `written.metadata` contains graph mutation revisions, observed graph records and store mappings. Later operations return their own bundles; they never append to a terminal extraction. `MetadataBundle.authorized_dump(context=..., authorize=...)` checks every record and each protected typed reference/lineage neighbor before serialization. Reference checks use the `serialize_reference` action with a `LineageReference`. See [lifecycle.py](examples/lifecycle.py) and [generated schemas](../../schemas/entity_extract).
+
+
+Shared `UserFeedback`, `RunIssue`, and `StoreKeyMap` names are identical aliases of
+`chunk_embed.provenance` contracts. Canonical issues serialize as `_run_issue`;
+shared observations use schema 1.2, and mixed bundles report their highest record
+version. Source-to-extraction composition retains these observations, interactions,
+and declared lineage edges. `LifecycleClient.record(record, provenance=...)` accepts
+producer evidence for typed SDK targets, validates immutable supersession, and
+checks `record_reference` permission for each protected neighbor before storage.
+Each new observation retains its own independent execution.
+
+Historical extraction 1.0 payloads remain readable without rewriting snapshots.
+Use explicit `LegacyUserFeedback`, `LegacyRunIssue`, and `LegacyStoreKeyMap` names
+for that historical shape. `legacy_projection(record)` is an explicit read
+projection, never a storage migration; detailed shared references and occurrence
+history remain on the canonical original. It rejects feedback ratings or mapping
+receipts that 1.0 cannot represent truthfully. Automatic extraction issue and graph
+materialization records currently retain their explicit legacy projections.
+The catalog includes the 21 requested categories plus `_run_issue` and shared
+`interaction`; `chunck_vector` remains an input-only alias.
 
 `MemoryMetadataStore` provides local immutable revisions and compare-and-swap. `PostgresMetadataStore(engine=existing_engine, ...)` initializes only on explicit `initialize()`; equivalent version-1 SQL is in [migrations](migrations/001_metadata.sql). `LedgerMetadataStore` reuses the application's ledger and optional execution claim. Configure current authorization callbacks for protected use. Entitlement definitions are descriptive, not access grants. Lifecycle writes require explicit host authority; approval records bind exact target/digest and retain revocation history. No automatic promotion, retraining or ontology edits occur.
 
