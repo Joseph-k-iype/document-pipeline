@@ -147,6 +147,17 @@ def test_runtime_sdk_pins_config_and_persists_metadata_to_host_ledger(tmp_path):
     )
     assert any(r.record_type == "kg_run" for r in store.query())
     assert store.lineage(next(r.id for r in store.query() if r.record_type == "kg_run"))["records"]
+    from entity_extract.checkpoints import AcceptedWindow, LedgerCheckpointStore
+
+    windows = runtime.ledger.list("extraction_sdk_window", tenant="t")
+    assert len(windows) == 1
+    checkpoint = LedgerCheckpointStore(
+        runtime.ledger, tenant_id="t", actor="operator", authorize=lambda *args: True
+    )
+    accepted_window = AcceptedWindow.model_validate(checkpoint.load(windows[0]["id"]))
+    assert accepted_window.state == "complete"
+    assert accepted_window.provenance.records
+    assert accepted_window.provenance.context.tenant_id == "t"
 
 
 def test_postgres_metadata_concurrent_advance_is_atomic():
