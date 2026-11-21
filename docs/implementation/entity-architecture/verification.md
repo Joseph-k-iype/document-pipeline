@@ -114,3 +114,19 @@ The fake executable egress-denial case and two real pinned Jena cases reproduce
 the defect. They are assigned to the final review-fix implementer; this is not a
 passing release check. The final suite must rerun after this repair and ARCH-06.
 
+
+## Initial known corrections — Jena execution and failed judge evidence
+
+Merged `d0bf2c3` from `codex/arch-review-fixes` with integration merge `9a73ea9`.
+[Correction evidence](review-fixes.md) records the real-Jena worker and
+multi-scorer failure red/green checks. SDK Jena execution now receives explicit
+host artifact/executor factories; observed failed evaluation evidence survives
+under current authorization without inventing a completed EvalRun.
+
+Integration-focused verification:
+`.venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests/test_experiments.py packages/entity-extract/tests/test_integration_contracts.py -q`
+— **26 passed**, 5 pre-existing SWIG deprecation warnings, 4.02s.
+The merger did not alter the shared virtual environment. Root integration must
+refresh workspace packages before its installed-worker Jena and full configured
+checks; those checks remain pending. Formal standards/spec review and ARCH-06
+remain pending, and ARCH-09 is not closed. No unrelated untracked files were staged.
