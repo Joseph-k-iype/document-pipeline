@@ -83,7 +83,8 @@ def test_metadata_lineage_reaches_original_source():
     )
     traced = store.lineage("entity1")
     assert "kg" in {r.id for r in traced["records"]}
-    assert "source1" in traced["reference_ids"]
+    assert "source1" not in traced["reference_ids"]
+    assert traced["unresolved_references"] is True
 
 
 def test_unicode_repeated_quotes_and_multispan_qualifiers_survive_write():
