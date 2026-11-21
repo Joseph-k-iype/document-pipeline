@@ -25,3 +25,15 @@ Integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/en
 — **103 passed, 6 skipped**, 5 pre-existing SWIG deprecation warnings, 21.86s.
 The configured PostgreSQL helper remained in use. ARCH-03 is closed; ARCH-07 and
 ARCH-08 are now ready. No unrelated untracked files were staged.
+
+## ARCH-04 — indexed metadata and atomic bundle acceptance
+
+Merged `28b32ef` from `codex/arch-04` with integration merge `f0878ed`.
+[Ticket evidence](ARCH-04.md) records adapter red/green acceptance, lineage,
+authorization, rollback, pagination, historical revisions, and concurrent CAS.
+
+Integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests -q`
+— **123 passed, 6 skipped**, 5 pre-existing SWIG deprecation warnings, 21.10s.
+The configured PostgreSQL helper remained in use. The merge was conflict-free and
+retains shared `metadata_references` authorization. ARCH-04 is closed; ARCH-02 and
+ARCH-05 are now ready. No unrelated untracked files were staged.
