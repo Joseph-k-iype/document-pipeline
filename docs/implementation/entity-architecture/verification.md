@@ -130,3 +130,18 @@ The merger did not alter the shared virtual environment. Root integration must
 refresh workspace packages before its installed-worker Jena and full configured
 checks; those checks remain pending. Formal standards/spec review and ARCH-06
 remain pending, and ARCH-09 is not closed. No unrelated untracked files were staged.
+
+## ARCH-06 — dependency-scoped incremental reprocessing
+
+Merged `102f53a` from `codex/arch-06` with integration merge `00363fc`.
+[Ticket evidence](ARCH-06.md) records exact structural/range mapping, source-bound
+rebinding and new identities, dependency invalidation, conservative fallbacks,
+current permissions, host captured-plan execution and reviewable changes.
+
+Integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests tests/test_reprocessing.py tests/test_runtime_partial_extraction.py -q`
+— **222 passed, 6 skipped**, 5 pre-existing SWIG deprecation warnings, 55.15s.
+The configured PostgreSQL helper remained in use. Graph cases require explicit
+live-backend opt-in; no new graph behavior is part of this ticket. The merge was
+conflict-free. ARCH-06 is closed. ARCH-09 still awaits final contract exports,
+full configured qualification, formal standards/spec review and review fixes.
+No unrelated untracked files were staged.

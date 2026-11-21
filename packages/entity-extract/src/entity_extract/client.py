@@ -498,6 +498,22 @@ class ExtractionClient:
             copy(self), pinned, MappingProxyType({k: snapshot(v) for k, v in kwargs.items()})
         )
 
+    def plan_incremental(self, previous, source, **kwargs):
+        return _sync(self.aplan_incremental(previous, source, **kwargs))
+
+    async def aplan_incremental(self, previous, source, **kwargs):
+        from .incremental import plan_incremental
+
+        return await plan_incremental(self, previous, source, **kwargs)
+
+    def extract_incremental(self, previous, source, **kwargs):
+        return _sync(self.aextract_incremental(previous, source, **kwargs))
+
+    async def aextract_incremental(self, previous, source, **kwargs):
+        from .incremental import extract_incremental
+
+        return await extract_incremental(self, previous, source, **kwargs)
+
     def extract(self, source, **kwargs):
         return _sync(self.aextract(source, **kwargs))
 
@@ -815,6 +831,97 @@ class ExtractionClient:
         )
         return ModelOutput(entities=entities, assertions=assertions), omitted
 
+    def _identity_inputs(
+        self,
+        source,
+        document,
+        config,
+        context,
+        policy,
+        ontology,
+        class_uris,
+        reference_data,
+        entitlement_definitions,
+        upstream_metadata,
+    ):
+        return {
+            "source": document.generation_id,
+            "source_content": digest(document.model_dump(exclude={"provenance"})),
+            "config": config,
+            "prompt_content": digest(
+                {
+                    "instructions": INSTRUCTIONS,
+                    "stages": STAGE_INSTRUCTIONS,
+                    "schemas": [
+                        value.model_json_schema()
+                        for value in (ModelOutput, AssessmentOutput, ActionOutput)
+                    ],
+                }
+            ),
+            "upstream_profile": getattr(source, "fingerprint", None)
+            or getattr(source, "representation_fingerprint", None),
+            "upstream_metadata_profiles": [
+                {
+                    k: getattr(r, k, None)
+                    for k in (
+                        "record_type",
+                        "strategy",
+                        "config_digest",
+                        "profile_id",
+                        "chunk_id",
+                        "input_sha256",
+                        "vector_sha256",
+                    )
+                }
+                for r in upstream_metadata
+                if r.record_type in {"semantic_run", "chunk_vector"}
+            ],
+            "extensions": {
+                k: {
+                    "type": type(v).__module__ + "." + type(v).__qualname__,
+                    "revision": getattr(v, "revision", None),
+                    "configuration_digest": getattr(v, "configuration_digest", None),
+                    "cache_identity": getattr(v, "cache_identity", None),
+                }
+                for k, v in {
+                    "planner": self.planner,
+                    "verifier": self.verifier,
+                    "resolver": self.resolver,
+                    "context_reader": self.context_reader,
+                    "ontology_retriever": self.ontology_retriever,
+                    **self.strategies,
+                }.items()
+                if v is not None
+            },
+            "ontology": {"version": ontology.version_id, "content": digest(ontology.nquads)}
+            if ontology
+            else None,
+            "scope": class_uris,
+            "reference_data": [r.model_dump() for r in reference_data],
+            "policy": {
+                "revision": policy.policy_revision,
+                "consent": policy.remote_processing_consent,
+                "models": policy.allowed_models,
+                "providers": policy.allowed_providers,
+            },
+            "authorization_context": {
+                k: getattr(context, k)
+                for k in (
+                    "tenant_id",
+                    "workspace_id",
+                    "corpus_id",
+                    "actor_id",
+                    "actor_ref",
+                    "policy_id",
+                    "policy_ref",
+                    "source_refs",
+                    "annotations",
+                )
+            },
+            "entitlement_definitions": [r.model_dump() for r in entitlement_definitions],
+            "provider": self.provider.capabilities,
+        }
+
     async def aextract(
         self,
         source,
@@ -854,85 +961,20 @@ class ExtractionClient:
         contexts = []
         out_of_vocabulary: list[Any] = []
         issues: list[Any] = []
-        plan_digest = digest(
-            {
-                "source": document.generation_id,
-                "source_content": digest(document.model_dump(exclude={"provenance"})),
-                "config": config,
-                "prompt_content": digest(
-                    {
-                        "instructions": INSTRUCTIONS,
-                        "stages": STAGE_INSTRUCTIONS,
-                        "schemas": [
-                            value.model_json_schema()
-                            for value in (ModelOutput, AssessmentOutput, ActionOutput)
-                        ],
-                    }
-                ),
-                "upstream_profile": getattr(source, "fingerprint", None)
-                or getattr(source, "representation_fingerprint", None),
-                "upstream_metadata_profiles": [
-                    {
-                        k: getattr(r, k, None)
-                        for k in (
-                            "record_type",
-                            "strategy",
-                            "config_digest",
-                            "profile_id",
-                            "chunk_id",
-                            "input_sha256",
-                            "vector_sha256",
-                        )
-                    }
-                    for r in upstream_metadata
-                    if r.record_type in {"semantic_run", "chunk_vector"}
-                ],
-                "extensions": {
-                    k: {
-                        "type": type(v).__module__ + "." + type(v).__qualname__,
-                        "revision": getattr(v, "revision", None),
-                        "configuration_digest": getattr(v, "configuration_digest", None),
-                        "cache_identity": getattr(v, "cache_identity", None),
-                    }
-                    for k, v in {
-                        "planner": self.planner,
-                        "verifier": self.verifier,
-                        "resolver": self.resolver,
-                        "context_reader": self.context_reader,
-                        "ontology_retriever": self.ontology_retriever,
-                        **self.strategies,
-                    }.items()
-                    if v is not None
-                },
-                "ontology": {"version": ontology.version_id, "content": digest(ontology.nquads)}
-                if ontology
-                else None,
-                "scope": class_uris,
-                "reference_data": [r.model_dump() for r in reference_data],
-                "policy": {
-                    "revision": policy.policy_revision,
-                    "consent": policy.remote_processing_consent,
-                    "models": policy.allowed_models,
-                    "providers": policy.allowed_providers,
-                },
-                "authorization_context": {
-                    k: getattr(context, k)
-                    for k in (
-                        "tenant_id",
-                        "workspace_id",
-                        "corpus_id",
-                        "actor_id",
-                        "actor_ref",
-                        "policy_id",
-                        "policy_ref",
-                        "source_refs",
-                        "annotations",
-                    )
-                },
-                "entitlement_definitions": [r.model_dump() for r in entitlement_definitions],
-                "provider": self.provider.capabilities,
-            }
+        identity_inputs = self._identity_inputs(
+            source,
+            document,
+            config,
+            context,
+            policy,
+            ontology,
+            class_uris,
+            reference_data,
+            entitlement_definitions,
+            upstream_metadata,
         )
+        plan_digest = digest(identity_inputs)
+
         with self.monitor.operation("entity_extract.extract", context=context):
             try:
                 execution.authorize("admission")
@@ -959,6 +1001,25 @@ class ExtractionClient:
                 if view:
                     contexts.append(ontology_payload)
                 plan_digest = digest({"plan": plan_digest, "ontology_context": ontology_payload})
+                computation_fingerprint = digest(
+                    {
+                        **{
+                            k: v
+                            for k, v in identity_inputs.items()
+                            if k not in {"source", "source_content"}
+                        },
+                        "source_context": {
+                            k: getattr(document.source, k)
+                            for k in ("tenant_id", "workspace_id", "policy_refs", "classification")
+                        },
+                        "ontology_context": ontology_payload,
+                        "ontology_query": digest(
+                            " ".join(b.text[:200] for b in document.blocks[:10])
+                        )
+                        if ontology
+                        else None,
+                    }
+                )
                 cache_safe = all(
                     getattr(extension, "revision", None) is not None
                     for extension in (
@@ -1353,6 +1414,20 @@ class ExtractionClient:
                                 source_generation_id=document.generation_id,
                                 source_digest=digest(document.model_dump(exclude={"provenance"})),
                                 output=output,
+                                computation_fingerprint=computation_fingerprint,
+                                source_windows=tuple(blocks),
+                                dependencies_scope="whole_document"
+                                if any(
+                                    (
+                                        self.planner,
+                                        self.verifier,
+                                        self.resolver,
+                                        self.context_reader,
+                                        self.ontology_retriever,
+                                    )
+                                )
+                                or self.strategies
+                                else "explicit",
                                 admitted=tuple(admitted_sources),
                                 context_dependencies=tuple(
                                     [*context_dependencies, *admitted_sources]
@@ -1722,6 +1797,7 @@ class ExtractionClient:
                 return ExtractionResult(
                     id=result_id,
                     fingerprint=plan_digest,
+                    computation_fingerprint=computation_fingerprint,
                     document=document,
                     entities=tuple(entities),
                     mentions=tuple(mentions),

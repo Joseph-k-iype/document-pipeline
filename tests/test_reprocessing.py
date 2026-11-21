@@ -187,3 +187,54 @@ def test_reprocessing_dispatch_failure_rolls_back_plan_job_and_submission_accept
     current[0] = 131
     resumed = runtime.submit_reprocessing(plan["id"], actor)
     assert runtime.submit_reprocessing(plan["id"], actor) == resumed
+
+
+def test_sdk_reprocessing_captures_and_executes_dependency_plan(tmp_path):
+    from dataclasses import replace
+
+    from entity_extract import ExtractionClient
+    from entity_extract.incremental import IncrementalResult
+
+    from knowledge_docs.runtime.artifacts import ArtifactRef
+
+    runtime, model, actor, job = runtime_fixture(tmp_path)
+    runtime.adapters = replace(
+        runtime.adapters, extraction=ExtractionClient({"strategy": "llm_joint"}, provider=model)
+    )
+    runtime.run_pending()
+    original = runtime._get("document", job["document_id"], actor)["payload"]
+    assert original.get("sdk_result_artifact")
+    calls = model.calls
+    preview = runtime.preview_reprocessing(request_for(runtime, actor, job), actor)
+    assert preview["incremental_summary"]["reuse_windows"] == 1
+    assert "incremental_plan_artifact" not in preview
+    submitted = runtime.submit_reprocessing(preview["id"], actor)
+    runtime.run_pending()
+    operation = runtime._get("job", submitted["id"], actor)["payload"]
+    assert operation["state"] == "complete", operation.get("error")
+    current = runtime._get("document", job["document_id"], actor)["payload"]
+    outcome = IncrementalResult.model_validate_json(
+        runtime.artifacts.get(ArtifactRef.model_validate(current["incremental_result_artifact"]))
+    )
+    assert outcome.plan.id == preview["incremental_summary"]["id"]
+    assert outcome.result.document.generation_id == preview["processing_generation"]
+    assert model.calls == calls
+    assert current["result"] == original["result"]
+
+
+def test_sdk_incremental_preview_does_not_authorize_revoked_execution(tmp_path):
+    from dataclasses import replace
+
+    from entity_extract import ExtractionClient
+
+    runtime, model, actor, job = runtime_fixture(tmp_path)
+    runtime.adapters = replace(
+        runtime.adapters, extraction=ExtractionClient({"strategy": "llm_joint"}, provider=model)
+    )
+    runtime.run_pending()
+    preview = runtime.preview_reprocessing(request_for(runtime, actor, job), actor)
+    calls = model.calls
+    runtime.authorization.set_acl(job["document_id"], tenant="t", readers=[])
+    with pytest.raises(SecurityPolicyError):
+        runtime.submit_reprocessing(preview["id"], actor)
+    assert model.calls == calls

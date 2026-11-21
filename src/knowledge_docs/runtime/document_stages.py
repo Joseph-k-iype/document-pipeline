@@ -158,7 +158,13 @@ class DocumentStageRunner:
             envelope = json.loads(runtime.artifacts.get(receipt.artifact))
             self._output_policy(envelope, job, principal, request.stage)
             # Verify all immutable result/candidate dependencies before reuse.
-            for dependency in ["result", "candidate_artifact", "sdk_result_artifact"]:
+            for dependency in [
+                "result",
+                "candidate_artifact",
+                "sdk_result_artifact",
+                "incremental_result_artifact",
+                "incremental_plan_artifact",
+            ]:
                 if envelope.get(dependency):
                     runtime.artifacts.get(ArtifactRef.model_validate(envelope[dependency]))
             self._admit(request, principal)
@@ -827,7 +833,12 @@ class DocumentStageRunner:
                 candidate, _ = load_accepted_extraction(runtime, cached["payload"], guarded.check)
                 rich_links = {
                     key: cached["payload"][key]
-                    for key in ("sdk_result_artifact", "metadata_ids")
+                    for key in (
+                        "sdk_result_artifact",
+                        "metadata_ids",
+                        "incremental_result_artifact",
+                        "incremental_plan_artifact",
+                    )
                     if key in cached["payload"]
                 }
             else:
@@ -884,11 +895,51 @@ class DocumentStageRunner:
                                 )
                             }
                         )
-                    rich = asyncio.run(
-                        extractor.extract_result(
-                            extraction_document, bundle, context=context, scope=scope
+                    incremental_links = {}
+                    if job.get("incremental_plan_artifact"):
+                        from entity_extract.incremental import IncrementalPlan
+                        from entity_extract.models import ExtractionResult
+
+                        guarded.check()
+                        previous = ExtractionResult.model_validate_json(
+                            runtime.artifacts.get(
+                                ArtifactRef.model_validate(job["previous_sdk_result_artifact"])
+                            )
                         )
-                    )
+                        incremental_plan = IncrementalPlan.model_validate_json(
+                            runtime.artifacts.get(
+                                ArtifactRef.model_validate(job["incremental_plan_artifact"])
+                            )
+                        )
+                        guarded.check()
+                        incremental = asyncio.run(
+                            extractor.extract_incremental_result(
+                                previous,
+                                extraction_document,
+                                incremental_plan,
+                                bundle,
+                                context=context,
+                                scope=scope,
+                            )
+                        )
+                        rich = incremental.result
+                        incremental_ref = runtime.artifacts.put(
+                            incremental.model_dump_json().encode(),
+                            tenant_id=claim["tenant"],
+                            kind="incremental-results",
+                            content_type="application/json",
+                        )
+                        guarded.check()
+                        incremental_links = {
+                            "incremental_result_artifact": incremental_ref.model_dump(),
+                            "incremental_plan_artifact": job["incremental_plan_artifact"],
+                        }
+                    else:
+                        rich = asyncio.run(
+                            extractor.extract_result(
+                                extraction_document, bundle, context=context, scope=scope
+                            )
+                        )
                     rich_ref = runtime.artifacts.put(
                         rich.model_dump_json().encode(),
                         tenant_id=claim["tenant"],
@@ -899,6 +950,7 @@ class DocumentStageRunner:
                     rich_links = {
                         "sdk_result_artifact": rich_ref.model_dump(),
                         "metadata_ids": [record.id for record in rich.metadata.records],
+                        **incremental_links,
                     }
                     candidate = rich.as_candidate_set()
                 else:
@@ -930,7 +982,12 @@ class DocumentStageRunner:
                     accepted = ArtifactRef.model_validate(winner["artifact"])
                     rich_links = {
                         key: winner[key]
-                        for key in ("sdk_result_artifact", "metadata_ids")
+                        for key in (
+                            "sdk_result_artifact",
+                            "metadata_ids",
+                            "incremental_result_artifact",
+                            "incremental_plan_artifact",
+                        )
                         if key in winner
                     }
             guarded.check()
