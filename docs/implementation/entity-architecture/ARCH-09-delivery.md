@@ -1,8 +1,9 @@
 # ARCH-09 delivery artifacts
 
-Status: delivery artifacts ready; full configured verification, final code review
-and ticket closure remain owned by the integration task. This report does not
-close ARCH-09 or establish production semantic quality.
+Status: delivery artifacts integrated. [ARCH-09 closure](ARCH-09.md) and
+[verification](verification.md) record final configured checks and independent
+review resolution. This delivery report does not establish production semantic
+quality.
 
 The schema exporter selects public contract classes explicitly. It emits canonical
 shared metadata and explicitly named historical `Legacy*` shapes, completed-window

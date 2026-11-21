@@ -13,7 +13,7 @@ Spec: [spec.md](spec.md). Integration: `codex/entity-architecture`.
 | ARCH-06 | A6 dependency-scoped reprocessing | ARCH-02, ARCH-03 | closed | [ARCH-06](ARCH-06.md); merge `00363fc` |
 | ARCH-07 | A7 semantic qualification | ARCH-03 | closed | [ARCH-07](ARCH-07.md); merge `4db47e7` |
 | ARCH-08 | A8 portable downstream projections | ARCH-01, ARCH-03 | closed | [ARCH-08](ARCH-08.md); merge `3a5db55` |
-| ARCH-09 | schemas, docs, full verification and review fixes | ARCH-01–08 | blocked | pending |
+| ARCH-09 | schemas, docs, full verification and review fixes | ARCH-01–08 | closed | [ARCH-09](ARCH-09.md); final code merge `0a85795` |
 
 Implementation seams and acceptance scenarios are A1–A8 in the spec. Each ticket
 must implement its entire corresponding requirement; tests use those public seams.

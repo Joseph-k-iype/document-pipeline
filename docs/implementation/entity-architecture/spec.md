@@ -1,6 +1,7 @@
 # Entity SDK architecture implementation
 
-Status: approved direction; implementation in progress, 2026-11-21.
+Status: implemented and verified, 2026-11-21. All local tickets are closed;
+[verification](verification.md) records configured checks and remaining test skips.
 
 Origin: the eight opportunities in the architecture review accepted by the user.
 The user authorized planning, implementation, testing, and repository-local tickets.

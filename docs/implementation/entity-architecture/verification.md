@@ -189,3 +189,80 @@ Integration-focused verification:
 ARCH-09 remains open for the final full configured run, installed-package checks
 and reviewer confirmation. No unrelated untracked files, including root
 `review.md`, were staged.
+
+## Final integration qualification and ARCH-09 closure
+
+Final code merge `0a85795` includes all eight architecture changes and all formal
+review corrections. The full run used documentation/evidence tip `3772a3b` with
+the same source, freshly rebuilt installed SDK/runtime wheels, and configured
+PostgreSQL, FalkorDB and the task's isolated Neo4j 5.26.0 Community instance.
+
+`KDOCS_INTEGRATION=1 ENTITY_EXTRACT_INTEGRATION=1 .venv/bin/python /tmp/entity-arch-test.py -q -ra`
+— **1,302 passed, 8 skipped, 5 existing SWIG deprecation warnings**, 356.46 seconds,
+exit 0. The helper sets the configured PostgreSQL URL privately and selects
+workspace source through `PYTHONPATH`; root pytest configuration provides isolated
+test schemas. Isolated workers also have refreshed installed wheels available.
+All six real FalkorDB/Neo4j adapter cases passed. The runtime ontology worker cases,
+including real pinned Jena execution, passed.
+
+To repeat without the temporary helper, configure `KDOCS_TEST_POSTGRES_URL` with
+the existing test database and the graph endpoints documented by the SDK, then run:
+
+```sh
+KDOCS_INTEGRATION=1 ENTITY_EXTRACT_INTEGRATION=1 PYTHONPATH=src:tests:packages/entity-extract/tests:packages/entity-extract/src:packages/chunk-embed/src:packages/document-parser/src:packages/monitoring-audit/src .venv/bin/python -m pytest -c pyproject.toml -q -ra
+```
+
+Refresh installed workspace wheels first when testing isolated runtime workers.
+
+The eight skips are explicit remaining infrastructure/configuration gates:
+
+- One artifact deletion case needs reference MinIO credentials in its test environment.
+- One separate Jena CLI smoke case needs `KDOCS_JENA`; the runtime worker Jena cases ran.
+- Two object-store cases require their explicit compose-profile test configuration.
+- Four provider/workflow cases require the official Temporal test server and/or
+  `KDOCS_TEMPORAL_INTEGRATION=1` plus reference stores.
+
+Required static checks on final source:
+
+```sh
+.venv/bin/ruff check src tests packages/chunk-embed packages/document-parser packages/monitoring-audit packages/entity-extract scripts/export_entity_extract_schemas.py
+.venv/bin/ruff format --check src tests packages/chunk-embed packages/document-parser packages/monitoring-audit packages/entity-extract scripts/export_entity_extract_schemas.py
+.venv/bin/mypy src/knowledge_docs packages/chunk-embed/src/chunk_embed packages/document-parser/src/document_parser packages/monitoring-audit/src/monitoring_audit packages/entity-extract/src/entity_extract
+```
+
+All pass: **362 files formatted**, **179 source files type-checked**. No broad
+formatting changes were made to unrelated historical research notes.
+
+Build and installed-artifact checks:
+
+- `python -m build --outdir /tmp/entity-arch-dist packages/entity-extract` builds
+  both sdist and wheel (wheel from sdist) using isolated Hatchling 1.33.0.
+- `python -m build --wheel --outdir /tmp/entity-arch-dist .` builds the host wheel.
+- Fresh wheels installed into the normal test environment before the full run,
+  and into `/tmp/entity-arch-install`, a clean core-only environment. All five
+  package imports resolve from site-packages. Import checks find all four packaged
+  SQL migrations and 23 wire metadata types covering the 21 requested categories;
+  Neo4j, FalkorDB, SQLAlchemy, Maplib and PyOxigraph are not initialized by core imports.
+- All seven examples pass using the clean installed environment with empty
+  `PYTHONPATH`: pipeline, lifecycle, checkpoints, materialization, projections,
+  qualification and incremental reprocessing. Fresh-client checkpoint recovery
+  reports zero new calls; materialization reports zero reapplied mutations.
+  The qualification example reports 36 fixture outcomes, six mechanical thresholds
+  met, `qualified=false`, and `usage_complete=false`.
+- Exported all **71 schemas** again from final workspace source; filenames and
+  bytes match checked-in schemas, and system Python's Draft202012Validator accepts
+  every schema. No optional schema-validation dependency was added to the SDK.
+- Final SDK wheel/sdist are copied to `packages/entity-extract/dist`; the refreshed
+  host wheel is in `dist`. These local build artifacts remain ignored by Git.
+
+The independent Standards reviewer confirmed the P3 shared reconstruction finding
+resolved. The independent Spec reviewer confirmed both defects resolved and reran
+storage/experiment tests: **64 passed**, 16.28 seconds. The complete reports and
+separate-axis outcomes are retained in [review.md](review.md): no outstanding
+Standards or Spec findings. ARCH-09 is closed; fixture checks make no production
+semantic-quality claim.
+
+Cleanup completed after verification: all ten clean task implementer worktrees
+were removed, retaining their branch references. Only the task-created
+`codex-entity-arch-neo4j` container was removed; existing user services and unrelated
+workspace files were preserved. No deployment, remote push or publication occurred.
