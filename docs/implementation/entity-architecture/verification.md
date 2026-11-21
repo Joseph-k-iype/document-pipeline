@@ -88,3 +88,19 @@ This includes all six real FalkorDB/Neo4j conformance cases and all 21 recovery
 cases, with configured PostgreSQL supplied by the helper. The merge was
 conflict-free. ARCH-05 is closed; ARCH-09 still awaits ARCH-06, schema/documentation
 qualification, and final review. No unrelated untracked files were staged.
+
+## ARCH-09 — initial delivery slice (not closed)
+
+Merged `ffb2497` from `codex/arch-09` with integration merge `b1fb390`.
+[Delivery evidence](ARCH-09-delivery.md) describes initial documentation,
+explicit schema exports, and the offline materialization example. This slice adds
+no SDK runtime behavior and does not close ARCH-09.
+
+Integration checks regenerated **65 JSON schemas** into
+`/tmp/entity-arch-09-merge-schemas`; every generated JSON file matched its checked-in
+counterpart byte-for-byte. The offline materialization example completed with
+one observed receipt, zero reapplied mutations, `plan_durable=false`, and
+`coordination_durable=false`. Protected example artifacts were written only to
+`/tmp/entity-arch-09-merge-example`. ARCH-06 contract exports, full configured
+verification, formal code review and review fixes remain pending. No unrelated
+untracked files were staged.
