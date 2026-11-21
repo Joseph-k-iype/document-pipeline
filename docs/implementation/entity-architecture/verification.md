@@ -14,3 +14,14 @@ The helper supplies configured PostgreSQL privately. Skips are graph integration
 cases requiring explicit graph test configuration. No unrelated untracked files
 were staged. ARCH-01 is closed; ARCH-02 and ARCH-05 still await ARCH-04.
 
+
+## ARCH-03 — rich accepted runtime outcomes
+
+Merged `bd86cdd` from `codex/arch-03` with integration merge `f09f9e4`.
+[Ticket evidence](ARCH-03.md) records red/green checks at the accepted artifact and
+compatibility projection interfaces.
+
+Integration verification: `.venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests tests/test_runtime_partial_extraction.py tests/test_document_stages.py -q`
+— **103 passed, 6 skipped**, 5 pre-existing SWIG deprecation warnings, 21.86s.
+The configured PostgreSQL helper remained in use. ARCH-03 is closed; ARCH-07 and
+ARCH-08 are now ready. No unrelated untracked files were staged.

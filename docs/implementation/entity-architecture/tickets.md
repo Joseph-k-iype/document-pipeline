@@ -7,12 +7,12 @@ Spec: [spec.md](spec.md). Integration: `codex/entity-architecture`.
 |---|---|---|---|---|
 | ARCH-01 | A1 shared metadata convergence | — | closed | [ARCH-01](ARCH-01.md); merge `5b6ebcd` |
 | ARCH-02 | A2 bounded resumable execution | ARCH-01, ARCH-04 | blocked | pending |
-| ARCH-03 | A3 rich accepted runtime outcomes | — | in progress | isolated ticket worktree |
+| ARCH-03 | A3 rich accepted runtime outcomes | — | closed | [ARCH-03](ARCH-03.md); merge `f09f9e4` |
 | ARCH-04 | A4 indexed metadata and atomic acceptance | — | in progress | isolated ticket worktree |
 | ARCH-05 | A5 durable graph materialization | ARCH-01, ARCH-04 | blocked | pending |
 | ARCH-06 | A6 dependency-scoped reprocessing | ARCH-02, ARCH-03 | blocked | pending |
-| ARCH-07 | A7 semantic qualification | ARCH-03 | blocked | pending |
-| ARCH-08 | A8 portable downstream projections | ARCH-01, ARCH-03 | blocked | pending |
+| ARCH-07 | A7 semantic qualification | ARCH-03 | ready | dependencies closed |
+| ARCH-08 | A8 portable downstream projections | ARCH-01, ARCH-03 | ready | dependencies closed |
 | ARCH-09 | schemas, docs, full verification and review fixes | ARCH-01–08 | blocked | pending |
 
 Implementation seams and acceptance scenarios are A1–A8 in the spec. Each ticket
