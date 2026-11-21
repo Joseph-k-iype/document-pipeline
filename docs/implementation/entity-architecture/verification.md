@@ -174,3 +174,18 @@ Integration verification:
 cases, real PostgreSQL advisory-lock cancellation, and both new public cancellation
 regressions. Formal review, full configured verification and package qualification
 remain pending; ARCH-09 stays open. No unrelated untracked files were staged.
+
+## Formal review corrections — lineage authorization and failed scorer metadata
+
+Merged `2b92b67` from `codex/arch-review-fixes` with integration merge `0a85795`,
+including shared accepted-window reconstruction `ee2b171`.
+[Correction evidence](review-fixes.md) records explicit edge-write authorization
+across all three stores and retained metadata-only scorer evidence under current
+failure-read authorization. Public contract shapes remain unchanged.
+
+Integration-focused verification:
+`.venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests/test_storage_conformance.py packages/entity-extract/tests/test_experiments.py packages/entity-extract/tests/test_checkpoint_storage.py packages/entity-extract/tests/test_incremental.py packages/entity-extract/tests/test_recovery.py -q`
+— **92 passed**, no skips, 18.68s, against configured PostgreSQL/host adapters.
+ARCH-09 remains open for the final full configured run, installed-package checks
+and reviewer confirmation. No unrelated untracked files, including root
+`review.md`, were staged.
