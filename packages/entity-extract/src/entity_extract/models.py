@@ -5,7 +5,7 @@ from typing import Literal
 from chunk_embed.contracts import Contract
 from chunk_embed.documents import ChunkDocument
 from chunk_embed.provenance import ProvenanceBundle
-from pydantic import Field, model_validator
+from pydantic import Field, model_serializer, model_validator
 
 from .metadata import MetadataBundle
 from .semantic import AssertionQualifiers, AssertionRecord, AssertionValidity, EntityRecord
@@ -95,6 +95,7 @@ class ExtractionResult(Contract):
     schema_version: str = "1.0"
     id: str
     fingerprint: str
+    computation_fingerprint: str | None = None
     document: ChunkDocument
     entities: tuple[EntityRecord, ...]
     mentions: tuple[Mention, ...]
@@ -114,6 +115,13 @@ class ExtractionResult(Contract):
     metadata: MetadataBundle
     resolved_config: dict
     model: str
+
+    @model_serializer(mode="wrap")
+    def legacy_shape(self, handler):
+        result = handler(self)
+        if self.computation_fingerprint is None:
+            result.pop("computation_fingerprint", None)
+        return result
 
     def as_candidate_set(self):
         from .intelligence.extraction import (
