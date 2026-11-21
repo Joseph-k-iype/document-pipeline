@@ -145,3 +145,17 @@ live-backend opt-in; no new graph behavior is part of this ticket. The merge was
 conflict-free. ARCH-06 is closed. ARCH-09 still awaits final contract exports,
 full configured qualification, formal standards/spec review and review fixes.
 No unrelated untracked files were staged.
+
+## ARCH-09 — final delivery contracts (not closed)
+
+Merged `7339c02` from `codex/arch-09` with integration merge `ca47bf3`.
+[Delivery evidence](ARCH-09-delivery.md) now includes all six incremental contracts,
+seven offline examples, runtime JSON artifact validation, and required formatting.
+No SDK runtime behavior changed in this documentation/schema slice.
+
+Integration regeneration produced **71 JSON schemas** in
+`/tmp/entity-arch-09-final-merge-schemas`; all generated JSON files matched their
+checked-in counterparts byte-for-byte. ARCH-09 remains open until formal
+standards/spec reviews, correction integration and full configured qualification
+finish. The separate cancellation correction was not merged during this operation.
+No unrelated untracked files were staged.
