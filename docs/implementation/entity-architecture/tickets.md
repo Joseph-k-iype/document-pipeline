@@ -5,7 +5,7 @@ Spec: [spec.md](spec.md). Integration: `codex/entity-architecture`.
 
 | Ticket | Requirement | Blocks on | Status | Evidence |
 |---|---|---|---|---|
-| ARCH-01 | A1 shared metadata convergence | — | in progress | isolated ticket worktree |
+| ARCH-01 | A1 shared metadata convergence | — | closed | [ARCH-01](ARCH-01.md); merge `5b6ebcd` |
 | ARCH-02 | A2 bounded resumable execution | ARCH-01, ARCH-04 | blocked | pending |
 | ARCH-03 | A3 rich accepted runtime outcomes | — | in progress | isolated ticket worktree |
 | ARCH-04 | A4 indexed metadata and atomic acceptance | — | in progress | isolated ticket worktree |
