@@ -29,8 +29,8 @@ class _SDKExtractor:
         result = await self.extract_result(document, ontology, context=context, scope=scope)
         return result.as_candidate_set()
 
-    async def extract_result(self, document, ontology=None, *, context, scope=None):
-        """Keep the complete SDK outcome for host artifact acceptance."""
+    def _options(self, context):
+        """One current host policy/context for extraction and incremental reads."""
 
         def authorize(**kwargs):
             if self.admission:
@@ -53,14 +53,37 @@ class _SDKExtractor:
             actor_id=context.actor_id,
             policy_ref=context.source_policy_ref,
         )
-        result = await self.client.aextract(
+        return {"policy": policy, "context": execution}
+
+    async def extract_result(self, document, ontology=None, *, context, scope=None):
+        """Keep the complete SDK outcome for host artifact acceptance."""
+        return await self.client.aextract(
             document,
             ontology=ontology,
             class_uris=scope.class_uris if scope else None,
-            policy=policy,
-            context=execution,
+            **self._options(context),
         )
-        return result
+
+    def plan_incremental(self, previous, document, ontology=None, *, context, scope=None):
+        return self.client.plan_incremental(
+            previous,
+            document,
+            ontology=ontology,
+            class_uris=scope.class_uris if scope else None,
+            **self._options(context),
+        )
+
+    async def extract_incremental_result(
+        self, previous, document, plan, ontology=None, *, context, scope=None
+    ):
+        return await self.client.aextract_incremental(
+            previous,
+            document,
+            plan=plan,
+            ontology=ontology,
+            class_uris=scope.class_uris if scope else None,
+            **self._options(context),
+        )
 
 
 def configured_extractor(

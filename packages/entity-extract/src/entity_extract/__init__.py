@@ -3,6 +3,7 @@
 __version__ = "0.1.0"
 from .client import ExtractionClient, ExtractionPolicy
 from .config import ExtractionConfig
+from .incremental import IncrementalPlan, IncrementalResult
 from .metadata import MetadataBundle
 from .models import ExtractionResult
 from .pipeline import ExtractionPipeline
@@ -13,6 +14,8 @@ __all__ = [
     "ExtractionPolicy",
     "ExtractionConfig",
     "ExtractionResult",
+    "IncrementalPlan",
+    "IncrementalResult",
     "MetadataBundle",
     "HTTPCompletionProvider",
     "ExtractionPipeline",

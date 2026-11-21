@@ -6,7 +6,7 @@ from typing import Literal
 
 from chunk_embed.contracts import Contract
 from chunk_embed.provenance import ProvenanceBundle
-from pydantic import Field, model_validator
+from pydantic import Field, model_serializer, model_validator
 
 from .errors import ConflictError, SecurityPolicyError
 from .identity import digest
@@ -30,6 +30,9 @@ class AcceptedWindow(Contract):
     index: int = Field(ge=0)
     state: Literal["complete"] = "complete"
     output: ModelOutput
+    computation_fingerprint: str | None = None
+    source_windows: tuple[AdmittedSource, ...] | None = None
+    dependencies_scope: Literal["explicit", "whole_document", "unknown"] | None = None
     accepted: tuple[
         tuple[EntityRecord, ...],
         tuple[Mention, ...],
@@ -46,6 +49,14 @@ class AcceptedWindow(Contract):
     out_of_vocabulary: tuple[dict, ...] = ()
     provenance: ProvenanceBundle
     payload_sha256: str | None = None
+
+    @model_serializer(mode="wrap")
+    def legacy_shape(self, handler):
+        result = handler(self)
+        for name in ("computation_fingerprint", "source_windows", "dependencies_scope"):
+            if getattr(self, name) is None:
+                result.pop(name, None)
+        return result
 
     @model_validator(mode="after")
     def checked(self):

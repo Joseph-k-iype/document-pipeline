@@ -155,6 +155,71 @@ class ReprocessingService:
                 "reprocessing-v1",
             ),
         )
+        # Capture a protected SDK dependency plan, using the same ledger authority
+        # that later accepts target windows. Legacy extractors keep their profile.
+        if metadata.get("sdk_result_artifact") and request.allow_external_processing:
+            from chunk_embed.documents import ChunkDocument
+            from entity_extract.checkpoints import LedgerCheckpointStore
+
+            from .extraction import configured_extractor, load_accepted_extraction
+
+            guarded = runtime._provider_for(
+                principal,
+                document_ids=[request.document_id],
+                allow_external=context.allow_external_processing,
+                corpus=context.corpus_id or "default",
+                allowed_models=context.allowed_models,
+            )
+
+            def checkpoint_access(action, record):
+                guarded.check()
+                return True
+
+            extractor = configured_extractor(
+                runtime,
+                guarded,
+                runtime.ontologies,
+                checkpoint_store=LedgerCheckpointStore(
+                    runtime.ledger,
+                    tenant_id=principal.tenant_id,
+                    actor=principal.actor_id,
+                    authorize=checkpoint_access,
+                ),
+            )
+            if hasattr(extractor, "plan_incremental"):
+                _, previous = load_accepted_extraction(
+                    runtime,
+                    {
+                        "artifact": runtime._get("candidates", metadata["candidate_id"], principal)[
+                            "payload"
+                        ]["artifact"],
+                        "sdk_result_artifact": metadata["sdk_result_artifact"],
+                        "metadata_ids": metadata["metadata_ids"],
+                    },
+                    guarded.check,
+                )
+                target = ChunkDocument.from_document(result.document).model_copy(
+                    update={"generation_id": plan["processing_generation"]}
+                )
+                incremental = extractor.plan_incremental(
+                    previous, target, bundle, context=context, scope=scope
+                )
+                incremental_ref = runtime.artifacts.put(
+                    incremental.model_dump_json().encode(),
+                    tenant_id=principal.tenant_id,
+                    kind="incremental-plans",
+                    content_type="application/json",
+                )
+                guarded.check()
+                plan.update(
+                    incremental_plan_artifact=incremental_ref.model_dump(),
+                    previous_sdk_result_artifact=metadata["sdk_result_artifact"],
+                    incremental_summary={
+                        "id": incremental.id,
+                        "reuse_windows": sum(d.action == "reuse" for d in incremental.windows),
+                        "extract_windows": sum(d.action == "extract" for d in incremental.windows),
+                    },
+                )
         artifact = runtime.artifacts.put(
             __import__("json").dumps(plan, sort_keys=True).encode(),
             tenant_id=principal.tenant_id,
@@ -186,6 +251,8 @@ class ReprocessingService:
                     "request",
                     "artifact",
                     "expires_at",
+                    "incremental_plan_artifact",
+                    "previous_sdk_result_artifact",
                 )
             },
             "expires_at": datetime.fromtimestamp(plan["expires_at"], UTC).isoformat(),
@@ -261,6 +328,11 @@ class ReprocessingService:
             result=plan["result"],
             processing_generation=plan["processing_generation"],
             base_document_revision=current["revision"],
+            **{
+                key: plan[key]
+                for key in ("incremental_plan_artifact", "previous_sdk_result_artifact")
+                if key in plan
+            },
         )
         from .chunk_embedding import reprocessing_provenance
 
