@@ -104,3 +104,13 @@ one observed receipt, zero reapplied mutations, `plan_durable=false`, and
 `/tmp/entity-arch-09-merge-example`. ARCH-06 contract exports, full configured
 verification, formal code review and review fixes remain pending. No unrelated
 untracked files were staged.
+## Broad service-enabled preflight
+
+After ARCH-05, with ARCH-09 documentation only subsequently merged:
+`KDOCS_INTEGRATION=1 ENTITY_EXTRACT_INTEGRATION=1 .venv/bin/python /tmp/entity-arch-test.py -q`
+— **1,267 passed, 8 skipped, 3 failed**, 322.37s. All failures are the existing
+Jena compatibility path importing nonexistent `entity_extract.runtime` modules.
+The fake executable egress-denial case and two real pinned Jena cases reproduce
+the defect. They are assigned to the final review-fix implementer; this is not a
+passing release check. The final suite must rerun after this repair and ARCH-06.
+
