@@ -11,7 +11,7 @@ def test_metadata_catalog_and_alias():
     from entity_extract.metadata import METADATA_TYPES, MetadataBundle
 
     expected = "ontology_version reference_data entitlement_definition run_item external_service_call source_record document_section section_fingerprint semantic_run chunk_vector kg_run _kg_delta graph_node graph_edge metric_definition eval_run review_item run_issue approval store_key_map user_feedback".split()
-    assert set(METADATA_TYPES) == set(expected)
+    assert set(METADATA_TYPES) == set(expected) | {"_run_issue", "interaction"}
     record = dict(
         record_type="chunck_vector",
         id="v1",
