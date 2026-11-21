@@ -159,3 +159,18 @@ checked-in counterparts byte-for-byte. ARCH-09 remains open until formal
 standards/spec reviews, correction integration and full configured qualification
 finish. The separate cancellation correction was not merged during this operation.
 No unrelated untracked files were staged.
+
+## Cancellation-safe materialization cleanup corrections
+
+Merged `5b2c9a5` from `codex/arch-review-fixes` with integration merge `b8af96c`.
+[Correction evidence](review-fixes.md) records public regressions observed red for
+repeated cancellation during namespace acquisition and queued writer release.
+One owned cleanup task now protects the eventual release before cancellation
+propagates; no lease-release retry or extra graph mutation is introduced.
+
+Integration verification:
+`ENTITY_EXTRACT_INTEGRATION=1 .venv/bin/python /tmp/entity-arch-test.py packages/entity-extract/tests/test_materialization_recovery.py packages/entity-extract/tests/test_graph_backends.py -q`
+— **30 passed**, no skips, 5.19s. This includes all six real FalkorDB/Neo4j graph
+cases, real PostgreSQL advisory-lock cancellation, and both new public cancellation
+regressions. Formal review, full configured verification and package qualification
+remain pending; ARCH-09 stays open. No unrelated untracked files were staged.
