@@ -1,0 +1,106 @@
+{
+  "external_limits": [
+    "Real PostgreSQL was not configured; SQLite tests do not claim durable production storage.",
+    "LiteParse broad profiles remain unqualified due to previously observed rotated reading-order failures.",
+    "Docling/MinerU/Unstructured/Marker external profiles were not newly qualified by this metadata change."
+  ],
+  "full_repository_snapshot": {
+    "failed": 3,
+    "failure_scope": "entity_extract.ontology.validators imports missing entity_extract.runtime in Jena integration",
+    "note": "Precedes last focused nested-URL and artifact-reference regression cases; not reported as passing.",
+    "passed": 1010,
+    "skipped": 60
+  },
+  "local_nonintegration_suite": {
+    "passed": 985,
+    "skipped": 9
+  },
+  "metadata_schema_version": "1.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "qualification": [
+    {
+      "cases": 4,
+      "engine": "pypdf",
+      "engine_version": "7.1.1",
+      "passed": 4,
+      "receipt": "deployment/parser_sdk/results/pypdf-native-profile.json",
+      "sdk_sha256": "cd05743e4cbc56adb17d72a9246ce6bc2bbc2d0d71486b7d22cbae234dca2007"
+    },
+    {
+      "cases": 4,
+      "engine": "pymupdf",
+      "engine_version": "1.28.2",
+      "passed": 4,
+      "receipt": "deployment/parser_sdk/results/pymupdf-native-profile.json",
+      "sdk_sha256": "cd05743e4cbc56adb17d72a9246ce6bc2bbc2d0d71486b7d22cbae234dca2007"
+    },
+    {
+      "cases": 1,
+      "engine": "anydoc_native",
+      "engine_version": "0.2.5",
+      "passed": 1,
+      "receipt": "deployment/parser_sdk/results/anydoc-office-profile.json",
+      "sdk_sha256": "cd05743e4cbc56adb17d72a9246ce6bc2bbc2d0d71486b7d22cbae234dca2007"
+    }
+  ],
+  "repository_ruff": {
+    "errors": 9,
+    "passed": false,
+    "scope": "separate entity-extract compatibility module import ordering"
+  },
+  "repository_typecheck": {
+    "errors": 71,
+    "files": 16,
+    "passed": false,
+    "scope": "knowledge_docs compatibility aliases for separate entity-extract SDK"
+  },
+  "review": {
+    "confirmed_findings_fixed": 3,
+    "final_related_tests_passed": 29,
+    "remaining_targeted_findings": 0
+  },
+  "schemas": {
+    "chunk_embed": 35,
+    "document_parser": 21,
+    "openlineage_facets": 4,
+    "regeneration_bytes_match": true
+  },
+  "sdk_ruff": {
+    "passed": true
+  },
+  "sdk_source_digest": "cd05743e4cbc56adb17d72a9246ce6bc2bbc2d0d71486b7d22cbae234dca2007",
+  "sdk_suite": {
+    "passed": 208,
+    "skipped": 6
+  },
+  "sdk_typecheck": {
+    "passed": true,
+    "source_files": 52
+  },
+  "verified_at": "2026-11-21T03:36:50.293570+00:00",
+  "wheel_smoke": {
+    "installed_packages": 8,
+    "isolated_python": "3.12.12",
+    "optional_runtime_imports": 0,
+    "passed": true,
+    "script": "deployment/parser_sdk/verify_metadata_wheels.py",
+    "upstream_nodes": 24
+  },
+  "wheels": [
+    {
+      "file": "dist/metadata-12/monitoring_audit-0.1.0-py3-none-any.whl",
+      "python_files_match_source": 13,
+      "sha256": "3d2d76e47ab5d55508f995bf74f06ac7733596677ba69c5ea11053882a798c8f"
+    },
+    {
+      "file": "dist/metadata-12/chunk_embed-0.1.0-py3-none-any.whl",
+      "python_files_match_source": 27,
+      "sha256": "bb4cf04a63e6d935341ab73e562b572f2a56964c30a78d483d039e87624fe2ad"
+    },
+    {
+      "file": "dist/metadata-12/document_parser-0.1.0-py3-none-any.whl",
+      "python_files_match_source": 25,
+      "sha256": "5067d0612c264ffb21d3da456c55e803793ed725244c2abd3fdb601f0e30200d"
+    }
+  ]
+}

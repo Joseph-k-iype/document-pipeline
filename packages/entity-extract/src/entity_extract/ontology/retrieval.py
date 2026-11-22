@@ -67,6 +67,68 @@ class OntologyTermIndex(Protocol):
     ) -> TermCandidates: ...
 
 
+def include_bound_terms(bundle, view, scope, budget):
+    """Keep explicit domain definitions as guidance without widening output scope."""
+    from ..structured.vocabulary import CLASS
+
+    bindings = bundle.term_bindings or {}
+    selected = set(scope.class_uris) if scope.class_uris is not None else None
+    required = {
+        uri
+        for name, uri in bindings.get("classes", {}).items()
+        if selected is None or CLASS + name in selected
+    }
+    required.update(bindings.get("predicates", {}).values())
+    if not required:
+        return view
+    lookup = {term.uri: term for term in bundle.terms}
+    if not required.issubset(lookup):
+        raise InputValidationError("A bound domain term is absent from the pinned ontology")
+    candidates = [lookup[uri] for uri in sorted(required)] + [
+        t for t in view.terms if t.uri not in required
+    ]
+    terms: list[OntologyTerm] = []
+    omitted = {
+        item.uri: item.reason for item in view.omitted_candidates if item.uri not in required
+    }
+    for term in candidates:
+        representation = json.dumps(
+            [t.model_dump(mode="json") for t in terms + [term]],
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        if (
+            len(terms) >= budget.max_terms
+            or len(representation) > budget.max_codepoints
+            or len(representation.encode()) > budget.max_utf8_bytes
+        ):
+            if term.uri in required:
+                raise ResourceLimitError(
+                    "Bound domain definitions exceed the native context budget"
+                )
+            omitted[term.uri] = "binding_context_budget"
+        else:
+            terms.append(term)
+    representation = json.dumps(
+        [t.model_dump(mode="json") for t in terms], ensure_ascii=False, separators=(",", ":")
+    )
+    return OntologyContextView.model_validate(
+        {
+            **view.model_dump(),
+            "terms": [t.model_dump() for t in terms],
+            "retrieved_iris": [t.uri for t in terms],
+            "omitted_candidates": [
+                {"uri": uri, "reason": reason} for uri, reason in sorted(omitted.items())
+            ],
+            "representation": representation,
+            "used_codepoints": len(representation),
+            "used_utf8_bytes": len(representation.encode()),
+            "complete": not omitted and not view.unresolved_candidates,
+            "representation_revision": "ontology-context-bound-terms-v1",
+        }
+    )
+
+
 def term_scope_classes(term: OntologyTerm) -> list[str]:
     """Exact class terms and asserted property endpoints for pre-limit filtering."""
     return [term.uri] if term.kind == "class" else sorted(set(term.domain + term.range))

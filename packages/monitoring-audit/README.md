@@ -6,8 +6,12 @@ YAML are optional. Imports and ordinary construction start no network connection
 HTTP listeners, exporter workers or schema migrations.
 
 ```sh
-python -m pip install './packages/monitoring-audit[otlp-http,prometheus,postgres,yaml]'
+python -m pip install monitoring-audit
+# Select only the adapters you use:
+python -m pip install 'monitoring-audit[otlp-http,prometheus,postgres,yaml]'
 ```
+
+The [API and measurement reference](docs/api.md) lists defaults, exported metrics, event fields and extension hooks. [Collector deployment assets](deployment/README.md) belong to this SDK. For a composed knowledge product, see the orchestrator's [product guide](../knowledge-orchestrator/docs/products.md).
 
 ## Native instrumentation
 
@@ -25,8 +29,8 @@ monitor = Monitor(
 result = ChunkingClient(monitor=monitor).chunk("Public synthetic example.")
 ```
 
-`ParserClient`, `EmbeddingClient`, `ChunkEmbeddingPipeline`, `DocumentPipeline`, the
-legacy `DocumentClient` and `DocumentRuntime` also accept `monitor=`. Nested stages
+`ParserClient`, `EmbeddingClient`, `ChunkEmbeddingPipeline`, `DocumentPipeline`,
+and the extraction, orchestration, source, and evaluation clients accept `monitor=`. Nested stages
 inherit the active monitor without mutating injected clients. Monitoring settings
 never enter content fingerprints, embedding representations or cache identities.
 
@@ -77,8 +81,7 @@ the optional adapter uses existing global providers, which default to no-op.
 
 Configuration resolution is explicit overrides > JSON/TOML/YAML file > `MA_*`
 environment > defaults. `MA_TRACING=false`, `MA_PAGE_SPAN_LIMIT=100` and JSON-valued
-`MA_RULES` are examples. `RuntimeSettings.monitoring` accepts the same model;
-`KDOCS_MONITORING_CONFIG` selects a file for runtime environment loading.
+`MA_RULES` are examples. Ordinary `MonitoringAuditConfig()` and `Monitor()` construction uses explicit values and defaults; it does not implicitly load a configuration file or environment settings. Call `from_env` or `from_file` deliberately.
 
 Official exporters handle applicable `OTEL_*` TLS, authentication, endpoint,
 compression and timeout settings. Per-signal endpoint/protocol settings take
@@ -95,7 +98,7 @@ scrape export has the upstream Python exporter's process-model limitations; use
 a Collector or per-worker endpoints instead of sharing an in-process registry
 across independent worker processes.
 
-See `deployment/monitoring-audit` for Collector configurations covering
+See [deployment](deployment/README.md) for Collector configurations covering
 Prometheus, Grafana Loki/Tempo and Elastic OTLP ingestion. `JSONEventWriter(stream,
 ecs=True)` produces JSON lines for host-managed Logstash shippers. OTLP protobuf
 must not be sent to a Logstash JSON input. Backend routing is deployment config.
@@ -144,12 +147,9 @@ tenant/filters. Successful and denied reads are themselves audited. Ordinary pag
 are not a frozen export snapshot. Keep retention, backup, legal holds and writer/
 reader/retention-administrator privileges in deployment policy.
 
-Legacy chunk provenance remains unchanged. Its PostgreSQL sink and runtime ledger
-project newly observed producer events to `ma_audit_events` in the same transaction
-as existing provenance/state. Replayed checkpoints preserve original attribution;
+The chunk SDK's PostgreSQL provenance sink projects newly observed producer events to `ma_audit_events` in the same transaction as its existing provenance/state. Replayed checkpoints preserve original attribution;
 imported historical events remain references. Wider legacy IDs become deterministic
-opaque references in the neutral projection. Legacy `history()` now requires
-`read_audit` authorization, plus `read_source_metadata` when requested.
+opaque references in the neutral projection. Authorization for a provenance adapter's history API is defined by that owning SDK; the neutral sink's `history` contract is described below.
 
 ## Privacy, context and delivery limits
 
@@ -179,14 +179,6 @@ queue/send losses. Required audit is a separate transactional path.
 
 ## PostgreSQL checkpoint scaling
 
-Immutable records are checked and inserted in bounded, consistently ordered PostgreSQL
-batches. Identical retries do not rewrite existing rows. Batches preserve all-or-nothing
-conflict rejection inside the caller's transaction; no local acceptance cursor can
-misclassify a rolled-back checkpoint as committed. Full public provenance snapshots
-remain available, while chunk and runtime adapters share immutable acceptance logic.
+Immutable records are checked and inserted in bounded, consistently ordered PostgreSQL batches. Identical retries do not rewrite existing rows. Batches preserve all-or-nothing conflict rejection inside the caller's transaction; a rolled-back checkpoint is never established as committed by a process-local cursor. The shared immutable acceptance seam is also available to the chunk SDK's provenance adapter.
 
-From the repository root, set `KDOCS_TEST_POSTGRES_URL` to a disposable PostgreSQL
-database whose test role can create schemas, then run `make test-postgres`. Each test
-creates isolated schemas and removes only those schemas afterward. Without a configured
-PostgreSQL test database, database-dependent tests skip explicitly. `make test-postgres`
-requires the setting so acceptance checks cannot silently skip.
+From the repository root, run `python -m pytest -c pyproject.toml packages/monitoring-audit/tests`. From this package directory, use `python -m pytest -c ../../pyproject.toml tests`. PostgreSQL tests require `KDOCS_TEST_POSTGRES_URL` pointing to a disposable PostgreSQL database whose test role can create schemas. Tests create and clean isolated schemas; absent explicit service configuration they skip. The environment variable retains its existing SDK test-harness name. Inspect skips before claiming database coverage.

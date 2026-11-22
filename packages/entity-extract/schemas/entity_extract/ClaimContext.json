@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entity_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Entity Id"
+    },
+    "role": {
+      "enum": [
+        "system",
+        "model",
+        "dataset",
+        "metric",
+        "threshold",
+        "experiment",
+        "parameter",
+        "value_role",
+        "unit",
+        "example",
+        "theorem",
+        "assumption",
+        "scope",
+        "task",
+        "owner"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "value": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "required": [
+    "role",
+    "value"
+  ],
+  "title": "ClaimContext",
+  "type": "object"
+}

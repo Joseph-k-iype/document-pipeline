@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "SourceRange": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "title": "Block Id",
+          "type": "string"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "block_id",
+        "start",
+        "end"
+      ],
+      "title": "SourceRange",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "content_sha256": {
+      "title": "Content Sha256",
+      "type": "string"
+    },
+    "path": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Path",
+      "type": "array"
+    },
+    "previous": {
+      "$ref": "#/$defs/SourceRange"
+    },
+    "target": {
+      "$ref": "#/$defs/SourceRange"
+    }
+  },
+  "required": [
+    "path",
+    "previous",
+    "target",
+    "content_sha256"
+  ],
+  "title": "SectionMapping",
+  "type": "object"
+}

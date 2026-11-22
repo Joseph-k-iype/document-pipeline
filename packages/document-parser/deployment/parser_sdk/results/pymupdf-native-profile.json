@@ -1,0 +1,113 @@
+{
+  "adapter_revision": "document-parser-cir-1.1-v1",
+  "adapter_sha256": "504d979f2c938ae38479acaa25092a5287cb5f534b1189526b7bdba461316f62",
+  "asset_digests": {},
+  "checks": {
+    "native_egress_denied": true,
+    "sdk_normalization": true,
+    "source_fidelity": true,
+    "tokenizer_guard": true
+  },
+  "config_digest": "37eb87fc6c420b72702b61a36cfbeb1da29d5bad4bb5723870a3cd8f0f1e1ec9",
+  "converter_version": null,
+  "engine_id": "pymupdf",
+  "engine_version": "1.28.2",
+  "fixtures": [
+    {
+      "artifact_sha256": "cb2abbd252b9940f933c11585d4d72bc1becdf5f85b8155ee2c87f1442f98439",
+      "block_count": 4,
+      "duration_seconds": 0.5492872079921653,
+      "evidence_precisions": [
+        "region"
+      ],
+      "fixture_id": "multilingual",
+      "measurements": {
+        "evidence_coverage": true,
+        "numeric_cell_fidelity": true,
+        "reading_order": null,
+        "table_structure": null,
+        "text_fidelity": true
+      },
+      "missing_cells": [],
+      "missing_text": [],
+      "passed": true,
+      "quality": "complete",
+      "source_sha256": "0af7c71ed2ecc876dcf5d22c960c160c6dae55f0c2fd690772e94ce53db499a9",
+      "table_count": 0
+    },
+    {
+      "artifact_sha256": "3e19d6bce6478f9a471b449f31ee4459c30ab6d4f5e96293ee84293e94f3ce55",
+      "block_count": 3,
+      "duration_seconds": 0.42290904201217927,
+      "evidence_precisions": [
+        "region"
+      ],
+      "fixture_id": "native",
+      "measurements": {
+        "evidence_coverage": true,
+        "numeric_cell_fidelity": true,
+        "reading_order": null,
+        "table_structure": null,
+        "text_fidelity": true
+      },
+      "missing_cells": [],
+      "missing_text": [],
+      "passed": true,
+      "quality": "complete",
+      "source_sha256": "d96768b443d8701f9e554ab06ef5495a00641ad19cf37eb1d523547f18a6ddb3",
+      "table_count": 0
+    },
+    {
+      "artifact_sha256": "54db445a23e6f8768080f71143a36a74d088f3128bb6b4d9258cf6c60bbc5d0d",
+      "block_count": 3,
+      "duration_seconds": 0.47850712499348447,
+      "evidence_precisions": [
+        "region"
+      ],
+      "fixture_id": "rotated",
+      "measurements": {
+        "evidence_coverage": true,
+        "numeric_cell_fidelity": true,
+        "reading_order": true,
+        "table_structure": null,
+        "text_fidelity": true
+      },
+      "missing_cells": [],
+      "missing_text": [],
+      "passed": true,
+      "quality": "complete",
+      "source_sha256": "b0327c2d40216b7a5ecfb7b55dfca84a7695473582eeaea8dbcfb9be183c80ad",
+      "table_count": 0
+    },
+    {
+      "artifact_sha256": "b35c80eb19ac7c11761dde40b935aecb099c5f6265ed23f74c9e0c831fb218e3",
+      "block_count": 2,
+      "duration_seconds": 0.44204370900115464,
+      "evidence_precisions": [
+        "region"
+      ],
+      "fixture_id": "table",
+      "measurements": {
+        "evidence_coverage": true,
+        "numeric_cell_fidelity": true,
+        "reading_order": null,
+        "table_structure": true,
+        "text_fidelity": true
+      },
+      "missing_cells": [],
+      "missing_text": [],
+      "passed": true,
+      "quality": "complete",
+      "source_sha256": "17b30642f4762261ea15710b6cc2494347da3193326370fd85e3585c43bf6464",
+      "table_count": 1
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture evidence only; no production SLO or representative-corpus claim.",
+    "Parent import guard and per-adapter worker guard do not instrument arbitrary native tokenization."
+  ],
+  "machine": "arm64",
+  "platform": "Darwin",
+  "qualification": "local_fixture_passed",
+  "sdk_sha256": "cd05743e4cbc56adb17d72a9246ce6bc2bbc2d0d71486b7d22cbae234dca2007"
+}

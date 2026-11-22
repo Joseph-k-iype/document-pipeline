@@ -1,0 +1,4 @@
+Document handling policy
+
+Every published assertion must retain source evidence.
+Candidate assertions require review before publication.

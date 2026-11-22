@@ -1,0 +1,53 @@
+# SDK adapter services only. Existing project/volume names preserve local data.
+name: knowledge-docs
+services:
+  minio:
+    build:
+      context: .
+      dockerfile: minio.Dockerfile
+    image: knowledge-docs-minio:2025-10-15
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-kdocs-local}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-local-minio-development-only}
+    ports:
+    - 127.0.0.1:19000:9000
+    - 127.0.0.1:19001:9001
+    volumes:
+    - minio-data:/data
+  postgres:
+    image: postgres:17-alpine@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+    environment:
+      POSTGRES_DB: knowledge_docs
+      POSTGRES_USER: kdocs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
+    ports:
+    - 127.0.0.1:15432:5432
+    volumes:
+    - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U kdocs -d knowledge_docs
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  falkordb:
+    image: falkordb/falkordb@sha256:bef8acb1d8ed9ff8d2ea251767e75c6c05cfa759f7c6bc7e1c122f27d0ea4d7f
+    environment:
+      REDIS_ARGS: --appendonly yes --appendfsync always
+    ports:
+    - 127.0.0.1:16379:6379
+    volumes:
+    - graph-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  minio-data: null
+  postgres-data: null
+  graph-data: null

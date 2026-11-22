@@ -1,0 +1,52 @@
+@prefix kp: <urn:knowledge-sdk:product:v1:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kp:EntityShape a sh:NodeShape ; sh:targetClass kp:Entity ;
+ sh:property [ sh:path kp:canonicalId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path kp:canonicalKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+kp:ClaimShape a sh:NodeShape ; sh:targetClass kp:Claim ;
+ sh:property [ sh:path kp:canonicalId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path rdf:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kp:Entity ] ;
+ sh:property [ sh:path rdf:predicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRIOrLiteral ] ;
+ sh:property [ sh:path kp:canonicalPredicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path kp:document ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kp:Document ] ;
+ sh:property [ sh:path kp:polarity ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("positive" "negative" "unknown") ] ;
+ sh:property [ sh:path kp:modality ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("asserted" "possible" "planned" "conditional" "unknown") ] ;
+ sh:property [ sh:path kp:evidence ; sh:minCount 1 ; sh:class kp:Evidence ] ;
+ sh:property [ sh:path kp:context ; sh:class kp:Context ] ;
+ sh:property [ sh:path kp:fieldSupport ; sh:class kp:FieldSupport ] .
+
+kp:EvidenceShape a sh:NodeShape ; sh:targetClass kp:Evidence ;
+ sh:property [ sh:path kp:blockId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path kp:start ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:lessThan kp:end ] ;
+ sh:property [ sh:path kp:end ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minExclusive 0 ] ;
+ sh:property [ sh:path kp:quote ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path kp:document ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kp:Document ] .
+
+kp:DocumentShape a sh:NodeShape ; sh:targetClass kp:Document ;
+ sh:property [ sh:path kp:canonicalId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path kp:sourceSHA256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+kp:ContextShape a sh:NodeShape ; sh:targetClass kp:Context ;
+ sh:property [ sh:path kp:role ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+kp:FieldSupportShape a sh:NodeShape ; sh:targetClass kp:FieldSupport ;
+ sh:property [ sh:path kp:field ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path kp:evidence ; sh:minCount 1 ; sh:class kp:Evidence ] .
+
+kp:ClaimShape sh:node kp:ResourceObjectShape .
+kp:ResourceObjectShape a sh:NodeShape ;
+ sh:or ( [ sh:not [ sh:property [ sh:path kp:canonicalPredicate ; sh:in (<urn:knowledge-docs:open:property:authored-by> <urn:knowledge-docs:open:property:affiliated-with> <urn:knowledge-docs:open:property:works-at> <urn:knowledge-docs:open:property:uses> <urn:knowledge-docs:open:property:implements> <urn:knowledge-docs:open:property:used-for> <urn:knowledge-docs:open:property:processed-with> <urn:knowledge-docs:open:property:is-complete-for> <urn:knowledge-docs:open:property:has-capability> <urn:knowledge-docs:open:property:maps-to> <urn:knowledge-docs:open:property:extension-of> <urn:knowledge-docs:open:property:equivalent-to> <urn:knowledge-docs:open:property:part-of>) ] ] ]
+         [ sh:property [ sh:path rdf:object ; sh:nodeKind sh:IRI ; sh:class kp:Entity ] ] ) .
+
+kp:ClaimShape sh:node kp:LiteralObjectShape .
+kp:LiteralObjectShape a sh:NodeShape ;
+ sh:or ( [ sh:not [ sh:property [ sh:path kp:canonicalPredicate ; sh:in (<urn:knowledge-docs:open:property:has-value> <urn:knowledge-docs:open:property:has-accuracy> <urn:knowledge-docs:open:property:has-similarity> <urn:knowledge-docs:open:property:has-measurement> <urn:knowledge-docs:open:property:has-size> <urn:knowledge-docs:open:property:has-complexity> <urn:knowledge-docs:open:property:has-bound> <urn:knowledge-docs:open:property:concludes> <urn:knowledge-docs:open:property:has-limitation> <urn:knowledge-docs:open:property:accepts-language>) ] ] ]
+         [ sh:property [ sh:path rdf:object ; sh:nodeKind sh:Literal ] ] ) .

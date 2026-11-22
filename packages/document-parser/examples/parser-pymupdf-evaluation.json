@@ -1,0 +1,11 @@
+{
+  "engine": "pymupdf",
+  "require_qualified": false,
+  "required_precision": "region",
+  "require_tables": true,
+  "profiles": [
+    {
+      "engine": "pymupdf"
+    }
+  ]
+}

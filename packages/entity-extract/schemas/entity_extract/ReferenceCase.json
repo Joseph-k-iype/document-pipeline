@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "alternatives": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "conditions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "context": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Context",
+      "type": "object"
+    },
+    "expected": {
+      "default": "supported",
+      "enum": [
+        "supported",
+        "source_conflict"
+      ],
+      "title": "Expected",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "inverse_predicates": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Inverse Predicates",
+      "type": "array"
+    },
+    "literal": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Literal"
+    },
+    "literal_terms": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Literal Terms",
+      "type": "array"
+    },
+    "modality": {
+      "anyOf": [
+        {
+          "enum": [
+            "asserted",
+            "conditional",
+            "possible",
+            "planned"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Modality"
+    },
+    "object": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Object",
+      "type": "array"
+    },
+    "object_match": {
+      "default": "exact",
+      "enum": [
+        "exact",
+        "contains"
+      ],
+      "title": "Object Match",
+      "type": "string"
+    },
+    "pages": {
+      "default": [],
+      "items": {
+        "type": "integer"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "parameter": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Parameter",
+      "type": "array"
+    },
+    "polarity": {
+      "default": "positive",
+      "enum": [
+        "positive",
+        "negative"
+      ],
+      "title": "Polarity",
+      "type": "string"
+    },
+    "predicates": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Predicates",
+      "type": "array"
+    },
+    "subject": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Subject",
+      "type": "array"
+    },
+    "subject_match": {
+      "default": "exact",
+      "enum": [
+        "exact",
+        "contains"
+      ],
+      "title": "Subject Match",
+      "type": "string"
+    },
+    "subject_types": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Subject Types",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "predicates"
+  ],
+  "title": "ReferenceCase",
+  "type": "object"
+}

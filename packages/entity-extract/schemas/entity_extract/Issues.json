@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "Issue": {
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "unit_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Unit Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit_ids",
+        "description"
+      ],
+      "title": "Issue",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "maxItems": 30,
+      "title": "Issues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "issues"
+  ],
+  "title": "Issues",
+  "type": "object"
+}

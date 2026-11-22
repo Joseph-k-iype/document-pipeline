@@ -1,0 +1,16 @@
+{
+  "core_import_isolation": true,
+  "parse_chunk_embed_completeness": [
+    "partial",
+    "partial",
+    "partial",
+    "partial"
+  ],
+  "atomic_conflict_rejection": true,
+  "provider": "in-process fixture, no network request",
+  "durability": "returned_only",
+  "wheels": {
+    "dist/chunk-embed/chunk_embed-0.1.0-py3-none-any.whl": "493818d0e2f7caf6173323cd2a0024bd1b437fcdf200073ae1e0f2b7b19155d4",
+    "dist/document-parser/document_parser-0.1.0-py3-none-any.whl": "e75d0a2c556bd533ec79a3b4430c0ff4f7145ce1edf8c7a54bcc0c0f04cbdf06"
+  }
+}

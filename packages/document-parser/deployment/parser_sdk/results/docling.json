@@ -1,0 +1,160 @@
+{
+  "engine": "docling",
+  "sdk_package": "docling-slim",
+  "sdk_version": "2.151.1",
+  "profile_version": "2.151.1+native-no-tokenizer-0e35ba6ef3bd",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "manifest_sha256": "408b761d0dfa2846b5ba19c4f74b03bc4dfacd02b790ade0ca2228963c762298",
+  "models": [
+    {
+      "repo_id": "docling-project/docling-layout-heron-onnx",
+      "revision": "40bde044036bb181c130ddf6c51792187268748f",
+      "directory": "models/layout",
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 878,
+          "sha256": "c6e67b6cdf64fa245779d0409bb994aa96e8c1790e15ec07a65843628e232180"
+        },
+        {
+          "path": "model.onnx",
+          "bytes": 171220471,
+          "sha256": "59c81a3a2923042d85034ffc487f8f47e4854117e879aef89b2b9f728fb4922a"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "bytes": 445,
+          "sha256": "54d086cf0d7d371f7fac36e5d3a0dae31e211298affc816106cc376506799d58"
+        }
+      ]
+    },
+    {
+      "repo_id": "docling-project/docling-models",
+      "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+      "directory": "models/tables",
+      "files": [
+        {
+          "path": "model_artifacts/tableformer/fast/tableformer_fast.safetensors",
+          "bytes": 145453276,
+          "sha256": "3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718"
+        },
+        {
+          "path": "model_artifacts/tableformer/fast/tm_config.json",
+          "bytes": 7060,
+          "sha256": "dca6762508dddfae6d57d6cb4ef822c6000119dff0f3b6489db7413118c2622a"
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "engine_id": "docling",
+    "version": "2.151.1+native-no-tokenizer-0e35ba6ef3bd",
+    "formats": [
+      "application/pdf"
+    ],
+    "native_text": true,
+    "ocr": true,
+    "tables": true,
+    "bounding_boxes": true,
+    "available": true,
+    "resource_class": "layout",
+    "supported_requirements": [
+      "require_regions",
+      "require_tables"
+    ],
+    "readiness": "configured",
+    "deployment_id": "parser_deployment_b6d741b97f09542898195e30f5b8d163",
+    "model_revision": "40bde044036bb181c130ddf6c51792187268748f|fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+    "qualification": "pending",
+    "qualification_manifest_sha256": null
+  },
+  "fixtures": [
+    {
+      "id": "multilingual",
+      "source_sha256": "0af7c71ed2ecc876dcf5d22c960c160c6dae55f0c2fd690772e94ce53db499a9",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "region"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "2.151.1+native-no-tokenizer-0e35ba6ef3bd",
+      "seconds": 7.1704
+    },
+    {
+      "id": "native",
+      "source_sha256": "d96768b443d8701f9e554ab06ef5495a00641ad19cf37eb1d523547f18a6ddb3",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "region"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "2.151.1+native-no-tokenizer-0e35ba6ef3bd",
+      "seconds": 0.7361
+    },
+    {
+      "id": "rotated",
+      "source_sha256": "b0327c2d40216b7a5ecfb7b55dfca84a7695473582eeaea8dbcfb9be183c80ad",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "region"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "2.151.1+native-no-tokenizer-0e35ba6ef3bd",
+      "seconds": 0.8605
+    },
+    {
+      "id": "scanned",
+      "source_sha256": "e80e8336be4214c371e1fb97473a55981e49314b0c10ddcc715a1dc8214204eb",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "region"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "2.151.1+native-no-tokenizer-0e35ba6ef3bd",
+      "seconds": 1.2832
+    },
+    {
+      "id": "table",
+      "source_sha256": "17b30642f4762261ea15710b6cc2494347da3193326370fd85e3585c43bf6464",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 1,
+      "evidence_precisions": [
+        "region"
+      ],
+      "chunks": 4,
+      "quality": "complete",
+      "parser_version": "2.151.1+native-no-tokenizer-0e35ba6ef3bd",
+      "seconds": 0.9128
+    }
+  ],
+  "activated": false,
+  "audit": {
+    "tokenizer_attempts": [],
+    "network_attempts": []
+  },
+  "qualification": "passed_local_fixture_profile",
+  "broader_qualification": "pending_representative_corpus_and_recovery"
+}

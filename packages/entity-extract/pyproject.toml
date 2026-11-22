@@ -10,8 +10,10 @@ requires-python = ">=3.11"
 dependencies = ["chunk-embed>=0.1.0,<0.2", "document-parser>=0.1.0,<0.2", "monitoring-audit>=0.1.0,<0.2", "pydantic>=2.10,<3"]
 
 [project.optional-dependencies]
+eval = ["knowledge-eval>=0.1.0,<0.2"]
 http = ["httpx>=0.28,<1"]
-ontology = ["maplib==0.23.1", "pyoxigraph>=0.5,<0.6"]
+shacl = ["pyshacl>=0.40.2,<0.41"]
+ontology = ["maplib==0.23.1", "pyoxigraph>=0.5,<0.6", "entity-extract[shacl]"]
 falkordb = ["falkordb>=1.8,<2"]
 neo4j = ["neo4j>=5.28,<7"]
 postgres = ["SQLAlchemy>=2.0,<3", "psycopg[binary]>=3.2,<4"]

@@ -1,0 +1,1478 @@
+[
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:48.731090+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "1b27d694-286d-4b1f-a78f-88c1b08f83cb",
+      "operation_id": "289b6a5a-6ab1-4c47-ab5e-97ddf7d6025c",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "sources",
+      "operation": "knowledge_sources.sync"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:48.735418+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "1b27d694-286d-4b1f-a78f-88c1b08f83cb",
+      "operation_id": "289b6a5a-6ab1-4c47-ab5e-97ddf7d6025c",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "sources",
+      "operation": "knowledge_sources.sync",
+      "outcome": "success",
+      "duration_seconds": 0.007733749982435256,
+      "count": 2,
+      "size_bytes": 20,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:48.740137+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "b45e8669-6172-44f3-8576-fb5a721a1b79",
+      "operation_id": "cb7d1a30-d4cd-4b4b-9cd8-0b5a02f55019",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:48.743539+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "parser",
+      "operation": "parse.execute"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "parse.started",
+    "occurred_at": "2026-11-22T15:03:48.743933+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "a0663395-3510-4e36-a325-27c980611350",
+      "config_digest": "b387483349a7ec5b1fc3dec9811465c6a69510763e85b740d0a6af2f744b631b"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:48.744749+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "parser",
+      "operation": "parse.route"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "parse.attempt.started",
+    "occurred_at": "2026-11-22T15:03:48.747024+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "c0bf8525-7788-48df-984b-bacb751eb245",
+      "redacted_fields": 2
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "parser.worker.intent",
+    "occurred_at": "2026-11-22T15:03:48.748404+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "e494693e-7418-4a2e-811f-3c3be69db67f",
+      "redacted_fields": 2
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "parse.attempt.completed",
+    "occurred_at": "2026-11-22T15:03:49.068250+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "8c1ca2c9-f88e-4268-8402-9cef747b9790",
+      "redacted_fields": 2
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.068363+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "parser",
+      "operation": "parse.route",
+      "outcome": "success",
+      "duration_seconds": 0.3235759590170346
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "parse.accepted",
+    "occurred_at": "2026-11-22T15:03:49.070083+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "592c35de-02c9-49bb-a5e3-e5501a1ed5c1",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.072341+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "371b8ae3-58d2-5e96-a30d-c359d8a068cc",
+      "operation_id": "parse:baseline",
+      "attempt_id": "9af6803a-adbb-4ee4-bdef-da73c851a925",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "parser",
+      "operation": "parse.execute",
+      "outcome": "success",
+      "duration_seconds": 0.32876850001048297,
+      "count": 0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.086991+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "b45e8669-6172-44f3-8576-fb5a721a1b79",
+      "operation_id": "cb7d1a30-d4cd-4b4b-9cd8-0b5a02f55019",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.34678520800662227,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.093703+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "24691dad-c951-4a6d-9b26-e19d4425e4af",
+      "operation_id": "6256722d-a132-4166-ac87-adda64bf4916",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.105373+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "6ab033b7-6a96-5830-b22d-c3102d265b44",
+      "operation_id": "chunk:baseline",
+      "attempt_id": "1c9a21e5-bde0-4cfa-991e-6ae6c47a3ca6",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "chunking",
+      "operation": "chunk.execute"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "chunk.started",
+    "occurred_at": "2026-11-22T15:03:49.105606+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "6ab033b7-6a96-5830-b22d-c3102d265b44",
+      "operation_id": "chunk:baseline",
+      "attempt_id": "1c9a21e5-bde0-4cfa-991e-6ae6c47a3ca6",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "c594be94-717a-4c99-9529-86c3b02383d8",
+      "config_digest": "b275bdf746a8527ef418671c7ff8bb8c7ba9bcbec6e539da1c72897cd86ac9ec"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.109190+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "6ab033b7-6a96-5830-b22d-c3102d265b44",
+      "operation_id": "a5d35b27-7b44-4375-b9f7-9a36d21164ae",
+      "attempt_id": "1c9a21e5-bde0-4cfa-991e-6ae6c47a3ca6",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "item_kind": "chunk",
+      "item_id": "chunk_7514aae00289c451dbcbc8a533db7fdb",
+      "ordinal": 0,
+      "component": "chunking",
+      "operation": "chunk.observe"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.109244+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "6ab033b7-6a96-5830-b22d-c3102d265b44",
+      "operation_id": "a5d35b27-7b44-4375-b9f7-9a36d21164ae",
+      "attempt_id": "1c9a21e5-bde0-4cfa-991e-6ae6c47a3ca6",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "item_kind": "chunk",
+      "item_id": "chunk_7514aae00289c451dbcbc8a533db7fdb",
+      "ordinal": 0,
+      "component": "chunking",
+      "operation": "chunk.observe",
+      "outcome": "success",
+      "duration_seconds": 4.570800228975713e-05
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "chunk.accepted",
+    "occurred_at": "2026-11-22T15:03:49.109932+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "6ab033b7-6a96-5830-b22d-c3102d265b44",
+      "operation_id": "chunk:baseline",
+      "attempt_id": "1c9a21e5-bde0-4cfa-991e-6ae6c47a3ca6",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "ae56e172-c49a-4ec0-bc8b-4b010904902f",
+      "redacted_fields": 3
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.110210+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "6ab033b7-6a96-5830-b22d-c3102d265b44",
+      "operation_id": "chunk:baseline",
+      "attempt_id": "1c9a21e5-bde0-4cfa-991e-6ae6c47a3ca6",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "chunking",
+      "operation": "chunk.execute",
+      "outcome": "success",
+      "duration_seconds": 0.0048177090066019446,
+      "count": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.138312+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "24691dad-c951-4a6d-9b26-e19d4425e4af",
+      "operation_id": "6256722d-a132-4166-ac87-adda64bf4916",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.044557582994457334,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 1,
+      "chunk_emitted": 1,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.145834+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "b948fd78-eda8-4fa7-9596-4b8eb425b8d5",
+      "operation_id": "f18f2e2b-e010-4c2a-b1bb-e625fe570309",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.163395+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.execute"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "upstream_provenance_linked",
+    "occurred_at": "2026-11-22T15:03:49.165325+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "0fe63d62-bf99-4f3b-a357-d783d83a27d9",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.165545+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.165787+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize",
+      "outcome": "success",
+      "duration_seconds": 0.00023045801208354533
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "embedding_operation_started",
+    "occurred_at": "2026-11-22T15:03:49.165994+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "8d23353a-e175-4450-968b-574eafa6875c",
+      "purpose": "document",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.166215+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.166389+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize",
+      "outcome": "success",
+      "duration_seconds": 0.00016891598352231085
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "external_service_intent",
+    "occurred_at": "2026-11-22T15:03:49.166810+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "456e8955-369d-460f-9640-9c6b519611bc",
+      "purpose": "document",
+      "attempt": 1,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.166930+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "01ac2a1e-7fdb-4df1-b100-725c574462d2",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "attempt": 1,
+      "batch_size": 1,
+      "purpose": "document",
+      "provider": "gateway",
+      "component": "embedding",
+      "operation": "embedding.attempt"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.205844+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "01ac2a1e-7fdb-4df1-b100-725c574462d2",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "attempt": 1,
+      "batch_size": 1,
+      "purpose": "document",
+      "provider": "gateway",
+      "component": "embedding",
+      "operation": "embedding.attempt",
+      "outcome": "success",
+      "duration_seconds": 0.038849459000630304
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "external_service_result",
+    "occurred_at": "2026-11-22T15:03:49.206757+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "ad0946ef-8794-40a4-8079-3dbc77483350",
+      "redacted_fields": 2
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.206969+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.207192+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize",
+      "outcome": "success",
+      "duration_seconds": 0.00020995899103581905
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.207485+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.207667+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.authorize",
+      "outcome": "success",
+      "duration_seconds": 0.0001666249881964177
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "embedding_operation_accepted",
+    "occurred_at": "2026-11-22T15:03:49.208389+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "ea1b16c4-5f8a-4f75-8904-6abd2a286ba2",
+      "purpose": "document",
+      "dimensions": 8,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "embedding_profile",
+    "occurred_at": "2026-11-22T15:03:49.208567+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "event_id": "2c684aa6-492b-462d-a0ed-1a7ceb063920",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.209149+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": "e68ce0785633982b761a2923ce474028c4eca96138bf01f33218eba420d0bba7",
+      "run_id": "967c1516-c3b1-5a1d-9dec-6f0c0d2ac5d1",
+      "operation_id": "embed:baseline",
+      "attempt_id": "09c8fbbc-024b-4b87-b95d-c62f5f865b6b",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "provider": "gateway",
+      "model": "fixture-embedding-v1",
+      "component": "embedding",
+      "operation": "embedding.execute",
+      "usage_known": false,
+      "dimensions": 8,
+      "outcome": "success",
+      "duration_seconds": 0.0456665410019923,
+      "cache_hit": 0,
+      "cache_miss": 1,
+      "count": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.241088+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "b948fd78-eda8-4fa7-9596-4b8eb425b8d5",
+      "operation_id": "f18f2e2b-e010-4c2a-b1bb-e625fe570309",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.0951246659969911,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.253635+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "2cfdc19d-88a8-4370-9869-0591871fb02f",
+      "operation_id": "66fb27f8-1eed-4905-9a38-b1284996deb6",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.787532+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "2cfdc19d-88a8-4370-9869-0591871fb02f",
+      "operation_id": "66fb27f8-1eed-4905-9a38-b1284996deb6",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.5337628750130534,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.824105+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "e089275f-c593-4150-a6d7-769a49b34676",
+      "operation_id": "a9864d2c-58bd-4441-9efa-3fba6bc14cc2",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:49.933635+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "e089275f-c593-4150-a6d7-769a49b34676",
+      "operation_id": "a9864d2c-58bd-4441-9efa-3fba6bc14cc2",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.10941841601743363,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:49.970175+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "afb62745-8fc1-4efd-855b-747b5b16b577",
+      "operation_id": "59b7188f-1929-4c0c-b77e-ba50fa72e7e0",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:50.174299+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "afb62745-8fc1-4efd-855b-747b5b16b577",
+      "operation_id": "59b7188f-1929-4c0c-b77e-ba50fa72e7e0",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.2039753330172971,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:50.210295+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "b15180bb-6370-4424-aaa9-8171af8613fa",
+      "operation_id": "46702571-6862-4c07-ba69-b69868545dcb",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:50.288257+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "b15180bb-6370-4424-aaa9-8171af8613fa",
+      "operation_id": "46702571-6862-4c07-ba69-b69868545dcb",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.07781524999882095,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.started",
+    "occurred_at": "2026-11-22T15:03:50.340272+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "8772aa19-0a3c-4e80-b3c4-4e9a5ee9365d",
+      "operation_id": "7b3ec51a-fc9e-4e17-8af1-f7e4a58ee5f4",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "operation.completed",
+    "occurred_at": "2026-11-22T15:03:50.467263+00:00",
+    "context": {
+      "tenant_id": null,
+      "actor_id": null,
+      "ingestion_id": null,
+      "run_id": "8772aa19-0a3c-4e80-b3c4-4e9a5ee9365d",
+      "operation_id": "7b3ec51a-fc9e-4e17-8af1-f7e4a58ee5f4",
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "attributes": {
+      "component": "orchestrator",
+      "operation": "orchestrator.advance",
+      "outcome": "success",
+      "duration_seconds": 0.1267914159980137,
+      "page_observed": 0,
+      "page_emitted": 0,
+      "page_suppressed": 0,
+      "chunk_observed": 0,
+      "chunk_emitted": 0,
+      "chunk_suppressed": 0,
+      "redacted_fields": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "evaluation.started",
+    "occurred_at": "2026-11-22T15:03:50.550134+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "e509a224-4f68-48c8-b427-42d5e3d0bfcc",
+      "operation_id": "a7efebca-bb29-40ce-bb0a-78f4ab4c8614",
+      "attempt_id": "249562d2-f12e-4015-a06e-ee47cc6985be",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "attributes": {
+      "count": 1,
+      "outcome": "unknown"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "evaluation.completed",
+    "occurred_at": "2026-11-22T15:03:50.566145+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "e509a224-4f68-48c8-b427-42d5e3d0bfcc",
+      "operation_id": "a7efebca-bb29-40ce-bb0a-78f4ab4c8614",
+      "attempt_id": "249562d2-f12e-4015-a06e-ee47cc6985be",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "attributes": {
+      "count": 9,
+      "outcome": "success"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "evaluation.started",
+    "occurred_at": "2026-11-22T15:03:50.772619+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "fb779fe6-e7c9-421c-9961-025e3ef1edbf",
+      "operation_id": "8dc31102-334f-453d-a1a1-e3e09c7ca0e9",
+      "attempt_id": "328fa389-6a27-4012-9bef-f4931aebafcf",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "attributes": {
+      "count": 1,
+      "outcome": "unknown"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_name": "evaluation.completed",
+    "occurred_at": "2026-11-22T15:03:50.780858+00:00",
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "fb779fe6-e7c9-421c-9961-025e3ef1edbf",
+      "operation_id": "8dc31102-334f-453d-a1a1-e3e09c7ca0e9",
+      "attempt_id": "328fa389-6a27-4012-9bef-f4931aebafcf",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "attributes": {
+      "count": 9,
+      "outcome": "success"
+    }
+  }
+]

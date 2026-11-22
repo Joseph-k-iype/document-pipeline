@@ -1,0 +1,56 @@
+{
+  "completion": {
+    "provider": "openrouter",
+    "model": "openai/gpt-4.1-mini",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "max_output_tokens": 24000
+  },
+  "embedding": {
+    "provider": "openrouter",
+    "model": "openai/text-embedding-3-small",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "response_model_aliases": {
+      "openai/text-embedding-3-small": [
+        "text-embedding-3-small"
+      ]
+    },
+    "dimensions": 1536,
+    "max_attempts": 2,
+    "deadline_seconds": 180
+  },
+  "extraction": {
+    "strategy": "llm_joint",
+    "window_chars": 6000,
+    "window_bytes": 24000,
+    "max_attempts": 2,
+    "max_repairs": 1,
+    "max_candidates": 200,
+    "concurrency": 2,
+    "request_timeout_seconds": 180,
+    "deadline_seconds": 1200,
+    "max_calls": 256,
+    "max_document_chars": 256000,
+    "max_document_bytes": 1024000,
+    "max_windows": 128
+  },
+  "quote_grounding": true,
+  "invalid_candidates": "omit",
+  "parser": {
+    "engine": "pymupdf",
+    "strategy": "layout",
+    "profiles": [
+      {
+        "engine": "pymupdf"
+      }
+    ],
+    "require_qualified": false,
+    "allow_partial": true,
+    "preserve_math_scripts": true,
+    "ocr_images": true
+  },
+  "automatic_review": {},
+  "grounding": {
+    "max_entities": 24,
+    "max_assertions": 12
+  }
+}

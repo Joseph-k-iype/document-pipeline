@@ -1,0 +1,150 @@
+[
+  {
+    "schema_version": "1.0",
+    "event_id": "2b96a7c5-ae97-480c-ac8c-bf951f58c26f",
+    "event_name": "evaluation.started",
+    "action": "evaluate",
+    "target_ref": null,
+    "target_type": null,
+    "outcome": "unknown",
+    "reason_code": null,
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "e509a224-4f68-48c8-b427-42d5e3d0bfcc",
+      "operation_id": "a7efebca-bb29-40ce-bb0a-78f4ab4c8614",
+      "attempt_id": "249562d2-f12e-4015-a06e-ee47cc6985be",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "occurred_at": "2026-11-22T15:03:50.548265+00:00",
+    "observed_at": "2026-11-22T15:03:50.548279+00:00",
+    "attributes": {
+      "count": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "3c9b89a8-9807-4267-bfd7-a3c6386af584",
+    "event_name": "evaluation.completed",
+    "action": "evaluate",
+    "target_ref": null,
+    "target_type": null,
+    "outcome": "success",
+    "reason_code": null,
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "e509a224-4f68-48c8-b427-42d5e3d0bfcc",
+      "operation_id": "a7efebca-bb29-40ce-bb0a-78f4ab4c8614",
+      "attempt_id": "249562d2-f12e-4015-a06e-ee47cc6985be",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "occurred_at": "2026-11-22T15:03:50.565275+00:00",
+    "observed_at": "2026-11-22T15:03:50.565297+00:00",
+    "attributes": {
+      "count": 9
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "7d20f621-eb6f-4963-b56e-9667d6a0d7bd",
+    "event_name": "evaluation.started",
+    "action": "evaluate",
+    "target_ref": null,
+    "target_type": null,
+    "outcome": "unknown",
+    "reason_code": null,
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "fb779fe6-e7c9-421c-9961-025e3ef1edbf",
+      "operation_id": "8dc31102-334f-453d-a1a1-e3e09c7ca0e9",
+      "attempt_id": "328fa389-6a27-4012-9bef-f4931aebafcf",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "occurred_at": "2026-11-22T15:03:50.771641+00:00",
+    "observed_at": "2026-11-22T15:03:50.771648+00:00",
+    "attributes": {
+      "count": 1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "45baa5a8-c8e9-41c2-9464-082783117cb5",
+    "event_name": "evaluation.completed",
+    "action": "evaluate",
+    "target_ref": null,
+    "target_type": null,
+    "outcome": "success",
+    "reason_code": null,
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": "fb779fe6-e7c9-421c-9961-025e3ef1edbf",
+      "operation_id": "8dc31102-334f-453d-a1a1-e3e09c7ca0e9",
+      "attempt_id": "328fa389-6a27-4012-9bef-f4931aebafcf",
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "knowledge-eval"
+    },
+    "occurred_at": "2026-11-22T15:03:50.780380+00:00",
+    "observed_at": "2026-11-22T15:03:50.780383+00:00",
+    "attributes": {
+      "count": 9
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "event_id": "b87a6f3c-c09c-497c-9526-afa76c7aa517",
+    "event_name": "knowledge_product.document_exported",
+    "action": "export",
+    "target_ref": null,
+    "target_type": null,
+    "outcome": "success",
+    "reason_code": null,
+    "context": {
+      "tenant_id": "example",
+      "actor_id": "example-author",
+      "ingestion_id": null,
+      "run_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "batch_id": null,
+      "item_id": null,
+      "trace_id": null,
+      "span_id": null,
+      "policy_revision": null,
+      "config_revision": null,
+      "emitter": "monitoring-audit"
+    },
+    "occurred_at": "2026-11-22T15:03:50.832729+00:00",
+    "observed_at": "2026-11-22T15:03:50.832739+00:00",
+    "attributes": {}
+  }
+]

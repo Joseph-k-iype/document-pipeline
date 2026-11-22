@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "ConflictJudgment": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "compatible",
+            "incompatible",
+            "unresolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "reason"
+      ],
+      "title": "ConflictJudgment",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "judgments": {
+      "items": {
+        "$ref": "#/$defs/ConflictJudgment"
+      },
+      "title": "Judgments",
+      "type": "array"
+    }
+  },
+  "required": [
+    "judgments"
+  ],
+  "title": "ConflictJudgments",
+  "type": "object"
+}

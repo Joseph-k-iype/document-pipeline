@@ -66,7 +66,7 @@ def plan_store(request):
             engine=create_engine(postgres_test_url("write-plans")), tenant_id="local"
         )
     else:
-        from knowledge_docs.runtime.ledger import Ledger
+        from host_ledger import HostLedger as Ledger
 
         value = LedgerWritePlanStore(
             Ledger(postgres_test_url("write-plans")),
@@ -444,8 +444,7 @@ def test_waiter_cancellation_does_not_orphan_namespace_lock():
 def test_stale_host_claim_cannot_accept_plan_or_dispatch_graph_mutation():
     from entity_extract.errors import ConflictError
     from entity_extract.materialization import LedgerWritePlanStore
-
-    from knowledge_docs.runtime.ledger import Ledger
+    from host_ledger import HostLedger as Ledger
 
     ledger = Ledger(postgres_test_url("plan-claim-fence"), clock=lambda: 100.0)
     ledger.enqueue("work", "local", "documents", {})

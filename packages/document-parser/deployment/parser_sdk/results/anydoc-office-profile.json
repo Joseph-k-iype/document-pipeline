@@ -1,0 +1,47 @@
+{
+  "adapter_revision": "document-parser-cir-1.1-v1",
+  "adapter_sha256": "d18ebd7e6c388eacf951c0b6988d031e624aa0a5bc5b3894d785e3798d9a41d7",
+  "asset_digests": {},
+  "checks": {
+    "native_egress_denied": true,
+    "sdk_normalization": true,
+    "source_fidelity": true,
+    "tokenizer_guard": true
+  },
+  "config_digest": "889d8ab9c45726b743a27ae45bdb2fa098fae7e6fb1886e868637b88e17426c9",
+  "converter_version": null,
+  "engine_id": "anydoc_native",
+  "engine_version": "0.2.5",
+  "fixtures": [
+    {
+      "artifact_sha256": "f5b8297cd66b4c31c6e3d2228dc29b3e21149cc6932a8abb8f0c9fc072e6da1b",
+      "block_count": 3,
+      "duration_seconds": 0.2278685829951428,
+      "evidence_precisions": [
+        "document"
+      ],
+      "fixture_id": "office-merged-table",
+      "measurements": {
+        "evidence_coverage": true,
+        "numeric_cell_fidelity": true,
+        "reading_order": true,
+        "table_structure": true,
+        "text_fidelity": true
+      },
+      "missing_cells": [],
+      "missing_text": [],
+      "passed": true,
+      "quality": "complete",
+      "source_sha256": "eb9e2bf82d9ddad0e2f5a2de324586e820107b3d92d75e5cc1e331d5eca1b4b6",
+      "table_count": 1
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture evidence only; no production SLO or representative-corpus claim.",
+    "Parent import guard and per-adapter worker guard do not instrument arbitrary native tokenization."
+  ],
+  "machine": "arm64",
+  "platform": "Darwin",
+  "qualification": "local_fixture_passed",
+  "sdk_sha256": "cd05743e4cbc56adb17d72a9246ce6bc2bbc2d0d71486b7d22cbae234dca2007"
+}

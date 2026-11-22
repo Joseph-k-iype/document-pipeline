@@ -2,7 +2,7 @@
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 
 class Contract(BaseModel):
@@ -26,10 +26,23 @@ class ParseOptions(Contract):
     max_pages: int = Field(default=2000, gt=0)
     max_page_stream_bytes: int = Field(default=32 * 1024 * 1024, gt=0)
     require_regions: bool = False
+    preserve_math_scripts: bool = False
+    recover_native_glyphs: bool = False
+    ocr_images: bool = False
+    ocr_tessdata_path: str | None = None
+    ocr_language: str = "eng"
+    ocr_dpi: int = Field(default=200, ge=72, le=600)
     require_tables: bool = False
     allow_partial: bool = True
     max_fallback_attempts: int = Field(default=1, ge=0, le=3)
     sample_pages_max: int = Field(default=8, ge=1, le=100)
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_parse_config(self, handler):
+        value = handler(self)
+        if not self.recover_native_glyphs:
+            value.pop("recover_native_glyphs", None)
+        return value
 
 
 class ExtractionOptions(Contract):

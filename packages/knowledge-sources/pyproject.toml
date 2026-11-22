@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knowledge-sources"
+version = "0.1.0"
+description = "Recoverable, evidence-preserving filesystem and S3 source synchronization"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3", "monitoring-audit>=0.1.0,<0.2", "chunk-embed>=0.1.0,<0.2"]
+
+[project.optional-dependencies]
+s3 = ["boto3>=1.35,<2"]
+postgres = ["SQLAlchemy>=2.0,<3", "psycopg[binary]>=3.2,<4"]
+dev = ["pytest>=8,<10", "ruff>=0.11", "mypy>=1.15", "build>=1,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowledge_sources"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "migrations", "tests", "examples", "docs", "deployment", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src", "../monitoring-audit/src", "../chunk-embed/src"]
+addopts = "--import-mode=importlib"

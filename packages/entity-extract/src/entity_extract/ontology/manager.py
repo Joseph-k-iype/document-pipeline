@@ -496,18 +496,13 @@ class OntologyManager:
         )
 
     def validate(self, data: str, shapes: str, syntax: str = "turtle"):
-        from .validation import validate_subset
+        from .engine import validate_core
 
-        start = time.monotonic()
-        if len(data.encode("utf-8")) + len(shapes.encode("utf-8")) > self.max_input_bytes:
-            raise ResourceLimitError("Validation combined byte budget exceeded", stage="ontology")
-        data_quads = self._parse(data, syntax, start)
-        shape_quads = self._parse(shapes, syntax, start)
-        if len(data_quads) + len(shape_quads) > self.max_triples:
-            raise ResourceLimitError("Validation combined triple budget exceeded", stage="ontology")
-        self._load_model("\n".join(str(q) + " ." for q in shape_quads), start)
-        report = validate_subset(data_quads, shape_quads, self._deadline, start)
-        if report.conforms:
-            self._load_model("\n".join(str(q) + " ." for q in data_quads), start)
-        self._deadline(start)
-        return report
+        return validate_core(
+            data,
+            shapes,
+            syntax=syntax,
+            timeout_seconds=self.max_seconds,
+            max_bytes=self.max_input_bytes,
+            max_triples=self.max_triples,
+        )

@@ -1,5 +1,6 @@
 """Optional Maplib-backed RDF bundles and explicitly bounded SHACL validation."""
 
+from .engine import validate_core
 from .manager import OntologyManager
 from .models import (
     ExtractionProfile,
@@ -11,6 +12,8 @@ from .models import (
     ValidationReport,
     ValidationViolation,
 )
+from .product_rdf import project_product_rdf
+from .product_schema import ProductSchema, ResolvedProductSchema, resolve_product_schema
 
 __all__ = [
     "OntologyManager",
@@ -22,4 +25,9 @@ __all__ = [
     "OntologyDiagnostic",
     "OntologyDiff",
     "ValidationViolation",
+    "ProductSchema",
+    "ResolvedProductSchema",
+    "resolve_product_schema",
+    "project_product_rdf",
+    "validate_core",
 ]

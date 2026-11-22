@@ -1,0 +1,4 @@
+{
+  "engine": "pypdf",
+  "require_qualified": false
+}

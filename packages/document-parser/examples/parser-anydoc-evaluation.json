@@ -1,0 +1,9 @@
+{
+  "engine": "anydoc_native",
+  "require_qualified": false,
+  "profiles": [
+    {
+      "engine": "anydoc_native"
+    }
+  ]
+}

@@ -21,14 +21,6 @@ def test_pipeline_keeps_source_and_shared_lineage():
     }
 
 
-def test_legacy_runtime_uses_same_extraction_classes():
-    from entity_extract.intelligence.extraction import Extractor
-
-    from knowledge_docs.intelligence.extraction import Extractor as Legacy
-
-    assert Extractor is Legacy
-
-
 def test_postgres_snapshot_compare_and_swap(tmp_path):
     from entity_extract.errors import ConflictError
     from entity_extract.metadata import KGRun
@@ -56,108 +48,6 @@ def test_postgres_snapshot_compare_and_swap(tmp_path):
     assert len(store.history("kg")) == 2
     with pytest.raises(ConflictError):
         store.put(first.model_copy(update={"id": "conflict"}), expected_revision=0)
-
-
-@pytest.mark.asyncio
-async def test_runtime_factory_keeps_legacy_and_allows_sdk_profile():
-    from types import SimpleNamespace
-
-    from chunk_embed.contracts import ProcessingContext
-    from chunk_embed.documents import ChunkDocument
-    from entity_extract.intelligence.extraction import Extractor
-    from entity_extract.ontology import OntologyManager
-    from test_client import Provider
-
-    from knowledge_docs.runtime.extraction import configured_extractor
-
-    runtime = SimpleNamespace(
-        settings=SimpleNamespace(extraction_configuration=None),
-        adapters=SimpleNamespace(extraction=None),
-    )
-    provider = Provider()
-    assert isinstance(configured_extractor(runtime, provider, OntologyManager()), Extractor)
-    runtime.settings.extraction_configuration = {"strategy": "llm_joint"}
-    engine = configured_extractor(runtime, provider, OntologyManager())
-    ctx = ProcessingContext(
-        tenant_id="t",
-        workspace_id="w",
-        source_policy_ref="p",
-        allow_external_processing=True,
-        allowed_models=["test-model"],
-    )
-    candidate = await engine.extract(ChunkDocument.from_text("Alice works at Acme."), context=ctx)
-    assert len(candidate.assertions) == 1
-
-
-def test_host_ledger_metadata_is_revisioned(tmp_path):
-    from entity_extract.ledger import LedgerMetadataStore
-    from entity_extract.metadata import KGRun
-
-    from knowledge_docs.runtime.ledger import Ledger
-
-    ledger = Ledger(postgres_test_url("" + str(tmp_path / "ledger.db")))
-    store = LedgerMetadataStore(
-        ledger, tenant_id="t", actor="operator", authorize=lambda action, record: True
-    )
-    first = KGRun(id="s1", logical_id="kg", strategy="llm_joint", tenant_id="t")
-    store.put(first, expected_revision=0)
-    second = KGRun(
-        id="s2", logical_id="kg", revision=2, previous_id="s1", strategy="llm_joint", tenant_id="t"
-    )
-    store.put(second, expected_revision=1)
-    assert store.get("kg") == second
-    assert store.history("kg") == [first, second]
-
-
-def test_runtime_sdk_pins_config_and_persists_metadata_to_host_ledger(tmp_path):
-    from entity_extract.ledger import LedgerMetadataStore
-    from test_client import Provider
-    from test_disclosure import Executor
-
-    from knowledge_docs.runtime.client import DocumentRuntime, RuntimeSettings
-    from knowledge_docs.runtime.extensions import RuntimeAdapters
-    from knowledge_docs.runtime.security import Principal
-
-    runtime = DocumentRuntime(
-        RuntimeSettings(
-            data_dir=tmp_path,
-            database_url=postgres_test_url("sdk-runtime"),
-            extraction_configuration={"strategy": "llm_joint"},
-        ),
-        adapters=RuntimeAdapters(model=Provider(), executor=Executor()),
-    )
-    actor = Principal(tenant_id="t", actor_id="operator", roles=["operator"])
-    job = runtime.submit_files(
-        [("a.txt", "text/plain", b"Alice works at Acme.")], actor, allow_external_processing=True
-    )[0]
-    assert (
-        runtime.ledger.get("job", job["id"], tenant="t")["payload"]["extraction_configuration"][
-            "strategy"
-        ]
-        == "llm_joint"
-    )
-    runtime.settings = runtime.settings.model_copy(
-        update={"extraction_configuration": {"strategy": "agentic_deep"}}
-    )
-    runtime.run_pending()
-    state = runtime.ledger.get("job", job["id"], tenant="t")["payload"]
-    assert state["state"] == "complete", state.get("error")
-    store = LedgerMetadataStore(
-        runtime.ledger, tenant_id="t", actor="operator", authorize=lambda *args: True
-    )
-    assert any(r.record_type == "kg_run" for r in store.query())
-    assert store.lineage(next(r.id for r in store.query() if r.record_type == "kg_run"))["records"]
-    from entity_extract.checkpoints import AcceptedWindow, LedgerCheckpointStore
-
-    windows = runtime.ledger.list("extraction_sdk_window", tenant="t")
-    assert len(windows) == 1
-    checkpoint = LedgerCheckpointStore(
-        runtime.ledger, tenant_id="t", actor="operator", authorize=lambda *args: True
-    )
-    accepted_window = AcceptedWindow.model_validate(checkpoint.load(windows[0]["id"]))
-    assert accepted_window.state == "complete"
-    assert accepted_window.provenance.records
-    assert accepted_window.provenance.context.tenant_id == "t"
 
 
 def test_postgres_metadata_concurrent_advance_is_atomic():

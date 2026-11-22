@@ -31,7 +31,8 @@ class ExtractionConfig(Contract):
     max_candidates: int = Field(default=200, ge=1, le=2000)
     model: str | None = None
     response_model_aliases: tuple[str, ...] = ()
-    prompt_revision: str = "source-claims-v1"
+    prompt_revision: str = "source-claims-v2"
+    structured_context_chars: int = Field(default=12000, ge=1000, le=32000)
 
     @classmethod
     def from_file(cls, path):

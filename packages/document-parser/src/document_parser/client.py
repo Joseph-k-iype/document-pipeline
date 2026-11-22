@@ -31,6 +31,7 @@ from chunk_embed.provenance import (
     StagedObject,
     section_fingerprint,
 )
+from monitoring_audit.attempts import AttemptHookError
 from monitoring_audit.integration import observe_items
 from monitoring_audit.monitor import instrument
 
@@ -622,7 +623,7 @@ class ParserClient:
                         update={"provenance": session.bundle}
                     )
                 raise
-            if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+            if isinstance(exc, (KeyboardInterrupt, SystemExit, AttemptHookError)):
                 raise
             error = ParserError(
                 "Local parsing failed",
@@ -781,7 +782,12 @@ class ParserClient:
                         targets=(affected,),
                     )
                 )
-            except (DeadlineExceededError, ProcessingCancelledError, AuditPersistenceError):
+            except (
+                DeadlineExceededError,
+                ProcessingCancelledError,
+                AuditPersistenceError,
+                AttemptHookError,
+            ):
                 raise
             except Exception as exc:
                 last = exc

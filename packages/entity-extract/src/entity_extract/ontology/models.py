@@ -1,6 +1,6 @@
 """Serializable ontology contracts; no ontology backend imported at module import time."""
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, field_validator, model_serializer, model_validator
 
 from ..contracts import Contract
 
@@ -21,15 +21,21 @@ class _FrozenDict(dict):
     clear = pop = popitem = setdefault = update = _deny
 
 
+def freeze_value(value):
+    if isinstance(value, dict):
+        return _FrozenDict({key: freeze_value(item) for key, item in value.items()})
+    if isinstance(value, list):
+        return _FrozenList(freeze_value(item) for item in value)
+    return value
+
+
 class OntologyContract(Contract):
     @model_validator(mode="after")
     def _freeze_collections(self):
         for name in type(self).model_fields:
             value = getattr(self, name)
-            if isinstance(value, list):
-                object.__setattr__(self, name, _FrozenList(value))
-            elif isinstance(value, dict):
-                object.__setattr__(self, name, _FrozenDict(value))
+            if isinstance(value, (list, dict)):
+                object.__setattr__(self, name, freeze_value(value))
         return self
 
 
@@ -81,6 +87,16 @@ class OntologyBundle(OntologyContract):
     dependencies: list[DependencyArtifact] = Field(default_factory=list)
     nquads: str
     blank_node_scope: str
+    schema_identity: str | None = None
+    term_bindings: dict | None = None
+
+    @model_serializer(mode="wrap")
+    def legacy_bundle_dump(self, handler):
+        value = handler(self)
+        for name in ("schema_identity", "term_bindings"):
+            if value.get(name) is None:
+                value.pop(name, None)
+        return value
 
 
 class PropertyCandidate(OntologyContract):
@@ -115,6 +131,27 @@ class ValidationReport(OntologyContract):
     violations: list[ValidationViolation] = Field(default_factory=list)
     profile: str = "sdk-shacl-subset-v1"
     unsupported: list[str] = Field(default_factory=list)
+    engine: str | None = None
+    engine_version: str | None = None
+    report_graph: str | None = None
+    data_sha256: str | None = None
+    shapes_sha256: str | None = None
+    policy: dict | None = None
+
+    @model_serializer(mode="wrap")
+    def legacy_serialization(self, handler):
+        value = handler(self)
+        for name in (
+            "engine",
+            "engine_version",
+            "report_graph",
+            "data_sha256",
+            "shapes_sha256",
+            "policy",
+        ):
+            if value.get(name) is None:
+                value.pop(name, None)
+        return value
 
 
 class OntologyDiff(OntologyContract):

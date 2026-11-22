@@ -105,7 +105,6 @@ def _sections(document, allow_block_identity):
                 section.document_id != document.document_id
                 or section.source_version_id != document.source.source_version_id
                 or section.structural_origin != "source"
-                or not section.path_refs
             ):
                 continue
             scoped_blocks.update(section.block_ids)
@@ -126,7 +125,14 @@ def _sections(document, allow_block_identity):
                     continue
                 # Section paths identify structure; repeated identical content alone
                 # never identifies which occurrence moved.
-                result.setdefault(tuple(section.path_refs), []).append(pieces)
+                # Parser parent references may be generation-specific. Verified
+                # source paths identify structure across generations; duplicate
+                # paths still remain ambiguous and cannot reuse below.
+                paths = {tuple(blocks[p[0]].section_path) for p in pieces}
+                path = next(iter(paths)) if len(paths) == 1 else ()
+                path = path or tuple(section.path_refs)
+                if path:
+                    result.setdefault(path, []).append(pieces)
     for block in document.blocks:
         if block.block_id in scoped_blocks:
             continue

@@ -1,0 +1,28 @@
+{
+  "fixtures": [
+    {
+      "id": "office-merged-table",
+      "path": "anydoc-office.docx",
+      "sha256": "eb9e2bf82d9ddad0e2f5a2de324586e820107b3d92d75e5cc1e331d5eca1b4b6",
+      "expected_text": [
+        "Atlas Office Policy",
+        "Keep records for seven years."
+      ],
+      "expected_cells": [
+        "1,234.50",
+        "009.00"
+      ],
+      "expected_order": [
+        "Atlas Office Policy",
+        "Keep records",
+        "Metric"
+      ],
+      "expected_table_shapes": [
+        [
+          3,
+          2
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "fixtures": [
+    {
+      "id": "multilingual",
+      "path": "multilingual.pdf",
+      "sha256": "0af7c71ed2ecc876dcf5d22c960c160c6dae55f0c2fd690772e94ce53db499a9",
+      "expected_text": [
+        "Fran\u00e7ais",
+        "Espa\u00f1ol",
+        "Deutsch"
+      ],
+      "expected_cells": []
+    },
+    {
+      "id": "native",
+      "path": "native.pdf",
+      "sha256": "d96768b443d8701f9e554ab06ef5495a00641ad19cf37eb1d523547f18a6ddb3",
+      "expected_text": [
+        "Atlas Policy Notice",
+        "seven years",
+        "24 hours"
+      ],
+      "expected_cells": []
+    },
+    {
+      "id": "rotated",
+      "path": "rotated.pdf",
+      "sha256": "b0327c2d40216b7a5ecfb7b55dfca84a7695473582eeaea8dbcfb9be183c80ad",
+      "expected_text": [
+        "Atlas Policy Notice",
+        "seven years"
+      ],
+      "expected_cells": [],
+      "expected_order": [
+        "Atlas Policy Notice",
+        "Providers retain records for seven years.",
+        "Report an incident within 24 hours."
+      ]
+    },
+    {
+      "id": "table",
+      "path": "table.pdf",
+      "sha256": "17b30642f4762261ea15710b6cc2494347da3193326370fd85e3585c43bf6464",
+      "expected_text": [
+        "Quarterly amounts",
+        "1,250.00",
+        "2,500.00"
+      ],
+      "expected_cells": []
+    }
+  ]
+}

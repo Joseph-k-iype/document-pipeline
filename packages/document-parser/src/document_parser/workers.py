@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 from monitoring_audit import extracted_carrier, inject_carrier
+from monitoring_audit.attempts import AttemptHookError, has_attempt_observer
 from pydantic import BaseModel
 
 from . import errors
@@ -108,6 +109,22 @@ def _run(directory):
     (path / "result.json").write_text(json.dumps(result, ensure_ascii=False, allow_nan=False))
 
 
+def ensure_observer_support(plugin):
+    """Reject unrelayable governed I/O before process launch or transmission.
+
+    Context variables are copied to parser threads, but not into the isolated
+    subprocess. Native offline engines need no provider observer. HTTP bridges
+    require an acknowledged parent/worker capture relay before they can run
+    with host provider governance; silently dropping that observer is unsafe.
+    """
+    if has_attempt_observer() and getattr(plugin, "supports_attempt_observer", True) is False:
+        failure = AttemptHookError(
+            "Governed parser bridges require a supported isolated-worker capture relay"
+        )
+        failure.reason_code = "capture_failed"
+        raise failure
+
+
 def invoke(
     plugin,
     payload,
@@ -122,6 +139,7 @@ def invoke(
     input_artifact_id=None,
     attempt_id=None,
 ):
+    ensure_observer_support(plugin)
     if audit_session is not None:
         from .execution import invoke_audited
 

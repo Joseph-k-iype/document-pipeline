@@ -11,9 +11,8 @@ def test_completed_windows_survive_new_client_and_storage_adapter(backend, postg
         MemoryCheckpointStore,
         PostgresCheckpointStore,
     )
+    from host_ledger import HostLedger as Ledger
     from sqlalchemy import create_engine
-
-    from knowledge_docs.runtime.ledger import Ledger
 
     engine = create_engine(postgres_url)
     ledger = Ledger(postgres_url) if backend == "ledger" else None
@@ -55,9 +54,8 @@ def test_checkpoint_acceptance_returns_first_winner_rejects_identity_drift_and_r
         PostgresCheckpointStore,
     )
     from entity_extract.errors import ConflictError, SecurityPolicyError
+    from host_ledger import HostLedger as Ledger
     from sqlalchemy import create_engine
-
-    from knowledge_docs.runtime.ledger import Ledger
 
     allowed = True
 
@@ -100,8 +98,7 @@ def test_checkpoint_acceptance_returns_first_winner_rejects_identity_drift_and_r
 def test_checkpoint_host_claim_is_rechecked_on_read_and_accept(postgres_url):
     from entity_extract.checkpoints import LedgerCheckpointStore
     from entity_extract.errors import ConflictError
-
-    from knowledge_docs.runtime.ledger import Ledger
+    from host_ledger import HostLedger as Ledger
 
     clock = [100.0]
     ledger = Ledger(postgres_url, clock=lambda: clock[0])

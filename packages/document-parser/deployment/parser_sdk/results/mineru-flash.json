@@ -1,0 +1,197 @@
+{
+  "engine": "mineru",
+  "sdk_package": "mineru",
+  "sdk_version": "4.2.3",
+  "profile_version": "4.2.3+native-no-tokenizer-02dbf429f4a8-flash-html1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "manifest_sha256": "408b761d0dfa2846b5ba19c4f74b03bc4dfacd02b790ade0ca2228963c762298",
+  "models": [
+    {
+      "repo_id": "opendatalab/MinerU-4_models_onnx",
+      "revision": "358310b4f64b95f9fefc372ad899356e4111f376",
+      "directory": "models/mineru/MinerU-4_models_onnx",
+      "files": [
+        {
+          "path": ".mineru_files.json",
+          "bytes": 715,
+          "sha256": "9497f11325df601528ab9f0e3ea6ec9debe9a27cae38c3c263b5ab3856dfaa71"
+        },
+        {
+          "path": "Table/slanet-plus.onnx",
+          "bytes": 7758305,
+          "sha256": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b"
+        },
+        {
+          "path": "Table/unet.onnx",
+          "bytes": 8335007,
+          "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+        },
+        {
+          "path": "Table/PP-LCNet_x1_0_table_cls.onnx",
+          "bytes": 6776877,
+          "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+        },
+        {
+          "path": "Layout/PP-DocLayoutV2/inference.onnx",
+          "bytes": 213963712,
+          "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac"
+        },
+        {
+          "path": "Layout/PP-DocLayoutV2/inference.yml",
+          "bytes": 1482,
+          "sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"
+        },
+        {
+          "path": "OCR/paddleocr/seal_PP-OCRv4_det_inference.yml",
+          "bytes": 711,
+          "sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"
+        },
+        {
+          "path": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_inference.yml",
+          "bytes": 1068,
+          "sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"
+        },
+        {
+          "path": "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx",
+          "bytes": 4769171,
+          "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+        },
+        {
+          "path": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx",
+          "bytes": 1780590,
+          "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+        },
+        {
+          "path": "OCR/paddleocr/ch_PP-OCRv6_small_rec_inference.yml",
+          "bytes": 150752,
+          "sha256": "c0541b06832948d7d3052e9ac6b572c6063d79ecd800493f4ec14d1b901c16d7"
+        },
+        {
+          "path": "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx",
+          "bytes": 21159378,
+          "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+        },
+        {
+          "path": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M_inference.yml",
+          "bytes": 2244564,
+          "sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"
+        },
+        {
+          "path": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx",
+          "bytes": 591263297,
+          "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193"
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "engine_id": "mineru",
+    "version": "4.2.3+native-no-tokenizer-02dbf429f4a8-flash-html1",
+    "formats": [
+      "application/pdf"
+    ],
+    "native_text": true,
+    "ocr": true,
+    "tables": true,
+    "bounding_boxes": false,
+    "available": true,
+    "resource_class": "layout",
+    "supported_requirements": [
+      "require_tables"
+    ],
+    "readiness": "configured",
+    "deployment_id": "parser_deployment_3f151ca1d7bd944f6c95ac455655fb8f",
+    "model_revision": "358310b4f64b95f9fefc372ad899356e4111f376",
+    "qualification": "pending",
+    "qualification_manifest_sha256": null
+  },
+  "fixtures": [
+    {
+      "id": "multilingual",
+      "source_sha256": "0af7c71ed2ecc876dcf5d22c960c160c6dae55f0c2fd690772e94ce53db499a9",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "page"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "4.2.3+native-no-tokenizer-02dbf429f4a8-flash-html1",
+      "seconds": 1.1279
+    },
+    {
+      "id": "native",
+      "source_sha256": "d96768b443d8701f9e554ab06ef5495a00641ad19cf37eb1d523547f18a6ddb3",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "page"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "4.2.3+native-no-tokenizer-02dbf429f4a8-flash-html1",
+      "seconds": 0.0224
+    },
+    {
+      "id": "rotated",
+      "source_sha256": "b0327c2d40216b7a5ecfb7b55dfca84a7695473582eeaea8dbcfb9be183c80ad",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "page"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "4.2.3+native-no-tokenizer-02dbf429f4a8-flash-html1",
+      "seconds": 0.0202
+    },
+    {
+      "id": "scanned",
+      "source_sha256": "e80e8336be4214c371e1fb97473a55981e49314b0c10ddcc715a1dc8214204eb",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 0,
+      "evidence_precisions": [
+        "page"
+      ],
+      "chunks": 1,
+      "quality": "complete",
+      "parser_version": "4.2.3+native-no-tokenizer-02dbf429f4a8-flash-html1",
+      "seconds": 3.4905
+    },
+    {
+      "id": "table",
+      "source_sha256": "17b30642f4762261ea15710b6cc2494347da3193326370fd85e3585c43bf6464",
+      "state": "passed",
+      "missing_text": [],
+      "missing_cells": [],
+      "pages": 1,
+      "tables": 1,
+      "evidence_precisions": [
+        "page"
+      ],
+      "chunks": 4,
+      "quality": "complete",
+      "parser_version": "4.2.3+native-no-tokenizer-02dbf429f4a8-flash-html1",
+      "seconds": 0.0562
+    }
+  ],
+  "activated": false,
+  "audit": {
+    "tokenizer_attempts": [],
+    "network_attempts": []
+  },
+  "qualification": "passed_local_fixture_profile",
+  "broader_qualification": "pending_representative_corpus_and_recovery"
+}

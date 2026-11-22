@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "denominator": {
+          "minimum": 0,
+          "title": "Denominator",
+          "type": "integer"
+        },
+        "failures": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Failures",
+          "type": "integer"
+        },
+        "metric_id": {
+          "title": "Metric Id",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric_id",
+        "value",
+        "denominator"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assessed_cases": {
+      "minimum": 0,
+      "title": "Assessed Cases",
+      "type": "integer"
+    },
+    "cases": {
+      "minimum": 0,
+      "title": "Cases",
+      "type": "integer"
+    },
+    "category": {
+      "enum": [
+        "extraction",
+        "retrieval_evidence",
+        "answer_quality"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "failed_cases": {
+      "minimum": 0,
+      "title": "Failed Cases",
+      "type": "integer"
+    },
+    "labeled_cases": {
+      "minimum": 0,
+      "title": "Labeled Cases",
+      "type": "integer"
+    },
+    "metrics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "slice": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Slice"
+    },
+    "state": {
+      "enum": [
+        "assessed",
+        "partial",
+        "unassessed"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "variant_id": {
+      "title": "Variant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "variant_id",
+    "category",
+    "state",
+    "cases",
+    "labeled_cases",
+    "assessed_cases",
+    "failed_cases"
+  ],
+  "title": "Scorecard",
+  "type": "object"
+}

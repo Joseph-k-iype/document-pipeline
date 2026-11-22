@@ -1,0 +1,3 @@
+# Gate product success on full SHACL Core conformance
+
+The user selected pySHACL to replace the custom SHACL subset and make ontology and shape validation part of every new local and live knowledge-product journey. Domain ontologies and shapes extend the shared SDK contract rather than replacing it. Nonconformance or validation failure retains diagnostics but prevents the success manifest and source acknowledgements; schema conformance remains separate from semantic accuracy. Historical bundles retain their original verification behavior. This keeps a single success boundary at export, at the cost of requiring full validation dependencies for the product integration and rejecting otherwise processed products that fail their declared schema.

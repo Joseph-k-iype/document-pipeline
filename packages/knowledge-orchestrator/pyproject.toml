@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knowledge-orchestrator"
+version = "0.1.0"
+description = "Adaptive, evidence-preserving knowledge workflows with explicit capture and recovery"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3", "document-parser>=0.1.0,<0.2", "chunk-embed>=0.1.0,<0.2", "entity-extract>=0.1.0,<0.2", "monitoring-audit>=0.1.0,<0.2"]
+
+[project.optional-dependencies]
+product = ["knowledge-sources>=0.1.0,<0.2", "knowledge-eval>=0.1.0,<0.2", "document-parser[layout]>=0.1.0,<0.2", "chunk-embed[http]>=0.1.0,<0.2", "entity-extract[http,ontology]>=0.1.0,<0.2", "python-dotenv>=1.1,<2"]
+sources = ["knowledge-sources>=0.1.0,<0.2"]
+yaml = ["PyYAML>=6,<7"]
+postgres = ["SQLAlchemy>=2.0,<3", "psycopg[binary]>=3.2,<4"]
+temporal = ["temporalio>=1.9,<2"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11", "mypy>=1.15", "build>=1,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowledge_orchestrator"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "migrations", "examples", "tests", "docs", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../document-parser/src", "../chunk-embed/src", "../entity-extract/src", "../monitoring-audit/src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--import-mode=importlib"
+markers = ["integration: requires explicitly configured external services"]

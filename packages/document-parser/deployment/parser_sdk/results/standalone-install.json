@@ -1,0 +1,12 @@
+{
+  "python": "3.12.12",
+  "core_wheel": "passed",
+  "application_imports": false,
+  "optional_engine_imports_on_core_path": false,
+  "chunk_pipeline": "passed",
+  "pdf_extra": "passed",
+  "wheel_sha256": {
+    "document_parser-0.1.0-py3-none-any.whl": "9a8a3dd01f2cd5e119a3fbf116d25368d24ce367fbd52ab7a868d3b396b9f2af",
+    "chunk_embed-0.1.0-py3-none-any.whl": "76bcf8938b0dc2ce5d48607cb6d499a595835b8064a980c9bda92d34abffbbc5"
+  }
+}

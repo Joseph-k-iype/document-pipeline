@@ -6,7 +6,9 @@ from pathlib import Path
 import pytest
 
 # Keep the shared fixture importable when an independent package selects its own pytest root.
-sys.path.insert(0, str(Path(__file__).parent / "tests"))
+sys.path.insert(
+    0, str(Path(__file__).parent / "packages" / "monitoring-audit" / "tests" / "support")
+)
 from postgres_test_support import isolated_postgres_tests, postgres_test_url  # noqa: E402
 
 

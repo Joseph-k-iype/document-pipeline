@@ -1,0 +1,53 @@
+{
+  "$id": "urn:document-parser:openlineage:metadata-summary-1.2:sha256:192793eb6ffab14ddedd7c5a4a06d7d46ce6c147f32ac785d45dd205dec00a0a",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "_producer": {
+      "format": "uri",
+      "type": "string"
+    },
+    "_schemaURL": {
+      "format": "uri",
+      "type": "string"
+    },
+    "recordCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "_run_issue": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "interaction": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "store_key_map": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "user_feedback": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "user_feedback",
+        "interaction",
+        "_run_issue",
+        "store_key_map"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": "1.2"
+    }
+  },
+  "required": [
+    "_producer",
+    "_schemaURL",
+    "schemaVersion",
+    "recordCounts"
+  ],
+  "type": "object"
+}

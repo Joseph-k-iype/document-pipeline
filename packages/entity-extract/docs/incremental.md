@@ -81,19 +81,15 @@ mapped support agree with replacement candidates. Lost/edited evidence produces
 `remove` proposals. Every proposal remains `proposed`. Extraction does not delete,
 promote, approve, or otherwise mutate graph records.
 
-## Host runtime
+## Host integration
 
-For SDK-configured extraction, `DocumentRuntime.preview_reprocessing` reloads the
-accepted candidate/rich artifact pair under current authorization and captures a
-protected incremental plan artifact. The public preview reports reuse/extract
-counts. Submission retains existing consent, document revision, expiry, claims,
-and dispatch checks. Execution loads the captured prior rich result and plan,
-rechecks current inputs/policy, and stores the incremental outcome artifact beside
-the accepted candidate/rich artifact pair. Cache conflicts reload the winning
-association, including incremental artifact links.
+The host owns prior-artifact selection, current source identity, permission checks,
+review decisions and any graph release workflow. Retain the prior result and
+checkpoint store in protected storage, construct the target `ChunkDocument` with
+truthful source structure, and retain the returned plan beside the proposed
+outcome. A plan is reviewable operational data, not execution authority.
 
-Host reprocessing still operates on its captured immutable parse. Edited-source
-reprocessing is the SDK API; this feature does not introduce a new host document
-edit endpoint. Ontology/scope/config changes generally invalidate affected work.
-Existing approved curation is preserved and change proposals do not replace host
-review, release, or graph authorities.
+When configuration or ontology changes invalidate work, ordinary extraction
+recomputes affected windows. Existing review and approval decisions remain host
+records; proposed supersession/removal must pass the host's independent workflow.
+No SDK call here edits a document store, starts a worker or publishes a graph.

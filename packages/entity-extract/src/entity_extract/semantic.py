@@ -76,6 +76,42 @@ class QualifiedQuantity(Contract):
     supporting_refs: list[str] = Field(default_factory=list, max_length=200)
 
 
+class ClaimContext(Contract):
+    role: Literal[
+        "system",
+        "model",
+        "dataset",
+        "metric",
+        "threshold",
+        "experiment",
+        "parameter",
+        "value_role",
+        "unit",
+        "example",
+        "theorem",
+        "assumption",
+        "scope",
+        "task",
+        "owner",
+    ]
+    value: str = Field(min_length=1, max_length=2000)
+    entity_id: str | None = None
+
+
+class FieldSupport(Contract):
+    field: str = Field(
+        pattern=r"^/(?:subject|object|literal|predicate|polarity|modality|conditions/\d+|context/\d+)$"
+    )
+    evidence_indices: tuple[int, ...] = Field(min_length=1, max_length=20)
+
+    @field_validator("evidence_indices")
+    @classmethod
+    def valid_indices(cls, value):
+        if min(value) < 0 or len(set(value)) != len(value):
+            raise ValueError("Field evidence indices must be nonnegative and unique")
+        return value
+
+
 class AssertionQualifiers(Contract):
     polarity: Literal["positive", "negative", "unknown"] = "unknown"
     modality: Literal["asserted", "possible", "planned", "conditional", "unknown"] = "unknown"
@@ -83,6 +119,18 @@ class AssertionQualifiers(Contract):
     conditions: list[str] = Field(default_factory=list, max_length=200)
     quantities: list[QualifiedQuantity] = Field(default_factory=list, max_length=200)
     supporting_refs: list[str] = Field(default_factory=list, max_length=200)
+    context: tuple[ClaimContext, ...] | None = Field(default=None, max_length=40)
+    field_support: tuple[FieldSupport, ...] | None = Field(default=None, max_length=100)
+    scope_id: str | None = None
+    semantic_status: Literal["supported", "needs_review", "rejected"] | None = None
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_shape(self, handler):
+        result = handler(self)
+        for field in ("context", "field_support", "scope_id", "semantic_status"):
+            if getattr(self, field) is None:
+                result.pop(field, None)
+        return result
 
 
 class SupportGroup(Contract):
@@ -138,6 +186,9 @@ def permits_positive_shortcut(assertion: AssertionRecord) -> bool:
         and qualifiers.modality == "asserted"
         and qualifiers.attribution is None
         and not qualifiers.conditions
+        and not qualifiers.context
+        and qualifiers.scope_id is None
+        and qualifiers.semantic_status not in {"needs_review", "rejected"}
     )
 
 

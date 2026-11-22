@@ -1,0 +1,71 @@
+@prefix kp: <urn:knowledge-sdk:product:v1:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+kp:Ontology a owl:Ontology ; owl:versionInfo "knowledge-product-schema-v1" .
+kp:Entity a owl:Class ; rdfs:label "Source-grounded entity" .
+kp:Claim a owl:Class ; rdfs:label "Qualified source claim" .
+kp:Evidence a owl:Class ; rdfs:label "Exact source evidence" .
+kp:Context a owl:Class ; rdfs:label "Claim context" .
+kp:FieldSupport a owl:Class ; rdfs:label "Claim field evidence" .
+kp:Document a owl:Class ; rdfs:label "Captured source document" .
+<urn:knowledge-docs:open:class:person> a owl:Class ; rdfs:label "person" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:person-group> a owl:Class ; rdfs:label "person-group" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:organization> a owl:Class ; rdfs:label "organization" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:publication> a owl:Class ; rdfs:label "publication" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:system> a owl:Class ; rdfs:label "system" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:model> a owl:Class ; rdfs:label "model" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:method> a owl:Class ; rdfs:label "method" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:algorithm> a owl:Class ; rdfs:label "algorithm" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:concept> a owl:Class ; rdfs:label "concept" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:parameter> a owl:Class ; rdfs:label "parameter" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:dataset> a owl:Class ; rdfs:label "dataset" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:metric> a owl:Class ; rdfs:label "metric" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:task> a owl:Class ; rdfs:label "task" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:theorem> a owl:Class ; rdfs:label "theorem" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:lemma> a owl:Class ; rdfs:label "lemma" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:proposition> a owl:Class ; rdfs:label "proposition" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:corollary> a owl:Class ; rdfs:label "corollary" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:definition> a owl:Class ; rdfs:label "definition" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:assumption> a owl:Class ; rdfs:label "assumption" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:automaton> a owl:Class ; rdfs:label "automaton" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:test-suite> a owl:Class ; rdfs:label "test-suite" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:category> a owl:Class ; rdfs:label "category" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:functor> a owl:Class ; rdfs:label "functor" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:map> a owl:Class ; rdfs:label "map" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:morphism> a owl:Class ; rdfs:label "morphism" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:algebra-object> a owl:Class ; rdfs:label "algebra-object" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:monad> a owl:Class ; rdfs:label "monad" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:set> a owl:Class ; rdfs:label "set" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:symbol> a owl:Class ; rdfs:label "symbol" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:state-cover> a owl:Class ; rdfs:label "state-cover" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:state-characteriser> a owl:Class ; rdfs:label "state-characteriser" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:fault-domain> a owl:Class ; rdfs:label "fault-domain" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:software> a owl:Class ; rdfs:label "software" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:framework> a owl:Class ; rdfs:label "framework" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:class:experiment> a owl:Class ; rdfs:label "experiment" ; rdfs:subClassOf kp:Entity .
+<urn:knowledge-docs:open:property:authored-by> a owl:ObjectProperty ; rdfs:label "authored-by" .
+<urn:knowledge-docs:open:property:affiliated-with> a owl:ObjectProperty ; rdfs:label "affiliated-with" .
+<urn:knowledge-docs:open:property:works-at> a owl:ObjectProperty ; rdfs:label "works-at" .
+<urn:knowledge-docs:open:property:uses> a owl:ObjectProperty ; rdfs:label "uses" .
+<urn:knowledge-docs:open:property:implements> a owl:ObjectProperty ; rdfs:label "implements" .
+<urn:knowledge-docs:open:property:used-for> a owl:ObjectProperty ; rdfs:label "used-for" .
+<urn:knowledge-docs:open:property:processed-with> a owl:ObjectProperty ; rdfs:label "processed-with" .
+<urn:knowledge-docs:open:property:defined-as> a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "defined-as" .
+<urn:knowledge-docs:open:property:has-parameter> a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "has-parameter" .
+<urn:knowledge-docs:open:property:has-value> a owl:DatatypeProperty ; rdfs:label "has-value" .
+<urn:knowledge-docs:open:property:has-accuracy> a owl:DatatypeProperty ; rdfs:label "has-accuracy" .
+<urn:knowledge-docs:open:property:has-similarity> a owl:DatatypeProperty ; rdfs:label "has-similarity" .
+<urn:knowledge-docs:open:property:has-measurement> a owl:DatatypeProperty ; rdfs:label "has-measurement" .
+<urn:knowledge-docs:open:property:has-size> a owl:DatatypeProperty ; rdfs:label "has-size" .
+<urn:knowledge-docs:open:property:has-complexity> a owl:DatatypeProperty ; rdfs:label "has-complexity" .
+<urn:knowledge-docs:open:property:has-bound> a owl:DatatypeProperty ; rdfs:label "has-bound" .
+<urn:knowledge-docs:open:property:concludes> a owl:DatatypeProperty ; rdfs:label "concludes" .
+<urn:knowledge-docs:open:property:assumes> a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "assumes" .
+<urn:knowledge-docs:open:property:is-complete-for> a owl:ObjectProperty ; rdfs:label "is-complete-for" .
+<urn:knowledge-docs:open:property:has-limitation> a owl:DatatypeProperty ; rdfs:label "has-limitation" .
+<urn:knowledge-docs:open:property:has-capability> a owl:ObjectProperty ; rdfs:label "has-capability" .
+<urn:knowledge-docs:open:property:maps-to> a owl:ObjectProperty ; rdfs:label "maps-to" .
+<urn:knowledge-docs:open:property:extension-of> a owl:ObjectProperty ; rdfs:label "extension-of" .
+<urn:knowledge-docs:open:property:equivalent-to> a owl:ObjectProperty ; rdfs:label "equivalent-to" .
+<urn:knowledge-docs:open:property:part-of> a owl:ObjectProperty ; rdfs:label "part-of" .
+<urn:knowledge-docs:open:property:accepts-language> a owl:DatatypeProperty ; rdfs:label "accepts-language" .

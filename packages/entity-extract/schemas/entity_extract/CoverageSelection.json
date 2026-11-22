@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "NewEntity": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "person",
+            "person-group",
+            "organization",
+            "publication",
+            "model",
+            "method",
+            "algorithm",
+            "concept",
+            "parameter",
+            "theorem",
+            "definition",
+            "automaton",
+            "category",
+            "functor",
+            "algebra-object",
+            "source-topic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "unit_id": {
+          "title": "Unit Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "kind",
+        "unit_id"
+      ],
+      "title": "NewEntity",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/NewEntity"
+      },
+      "maxItems": 40,
+      "title": "Entities",
+      "type": "array"
+    },
+    "unit_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unit Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "unit_ids",
+    "entities"
+  ],
+  "title": "CoverageSelection",
+  "type": "object"
+}

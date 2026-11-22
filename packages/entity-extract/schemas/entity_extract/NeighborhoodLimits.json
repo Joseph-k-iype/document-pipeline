@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "max_assertions": {
+      "default": 100,
+      "maximum": 2000,
+      "minimum": 0,
+      "title": "Max Assertions",
+      "type": "integer"
+    },
+    "max_entities": {
+      "default": 50,
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Max Entities",
+      "type": "integer"
+    },
+    "max_evidence_bytes": {
+      "default": 40000,
+      "maximum": 512000,
+      "minimum": 1,
+      "title": "Max Evidence Bytes",
+      "type": "integer"
+    },
+    "max_evidence_chars": {
+      "default": 10000,
+      "maximum": 128000,
+      "minimum": 1,
+      "title": "Max Evidence Chars",
+      "type": "integer"
+    },
+    "max_hops": {
+      "default": 1,
+      "maximum": 8,
+      "minimum": 0,
+      "title": "Max Hops",
+      "type": "integer"
+    }
+  },
+  "title": "NeighborhoodLimits",
+  "type": "object"
+}

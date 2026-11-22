@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "batch_size": {
+      "default": 8,
+      "maximum": 16,
+      "minimum": 1,
+      "title": "Batch Size",
+      "type": "integer"
+    },
+    "claim_policy": {
+      "default": "source_reports",
+      "enum": [
+        "source_reports",
+        "reviewed_relations"
+      ],
+      "title": "Claim Policy",
+      "type": "string"
+    },
+    "concurrency": {
+      "default": 3,
+      "maximum": 8,
+      "minimum": 1,
+      "title": "Concurrency",
+      "type": "integer"
+    },
+    "deadline_seconds": {
+      "default": 2400,
+      "exclusiveMinimum": 0,
+      "title": "Deadline Seconds",
+      "type": "number"
+    },
+    "max_attempts": {
+      "default": 2,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "max_calls": {
+      "default": 512,
+      "minimum": 1,
+      "title": "Max Calls",
+      "type": "integer"
+    },
+    "max_request_chars": {
+      "default": 600000,
+      "minimum": 1000,
+      "title": "Max Request Chars",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "default": 180,
+      "exclusiveMinimum": 0,
+      "title": "Timeout Seconds",
+      "type": "number"
+    }
+  },
+  "title": "ReviewConfig",
+  "type": "object"
+}

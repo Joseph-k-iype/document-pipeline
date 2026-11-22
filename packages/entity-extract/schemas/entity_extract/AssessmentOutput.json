@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "Assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "assertion_id": {
+          "title": "Assertion Id",
+          "type": "string"
+        },
+        "verdict": {
+          "default": "unassessed",
+          "enum": [
+            "supported",
+            "contradicted",
+            "insufficient",
+            "unassessed"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "assertion_id"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assessments": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Assessment"
+      },
+      "title": "Assessments",
+      "type": "array"
+    }
+  },
+  "title": "AssessmentOutput",
+  "type": "object"
+}

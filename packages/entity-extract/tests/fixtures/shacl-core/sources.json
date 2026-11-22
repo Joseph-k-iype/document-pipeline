@@ -1,0 +1,151 @@
+{
+  "repository": "https://github.com/w3c/data-shapes",
+  "revision": "2f64c74e220d7118a6fd8c12b8059225411cd75d",
+  "files": [
+    {
+      "file": "node-and-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/and-001.ttl",
+      "sha256": "b22b5ed309c3c71194b63b20d27763f2c2a3fe6f3dcd9d0ecc0303f2f114d129"
+    },
+    {
+      "file": "node-not-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/not-001.ttl",
+      "sha256": "3efb9c3b8f57b7bb473c638b7a0ab3827d6deef1f53ff6115e5dabb2bda26eb4"
+    },
+    {
+      "file": "node-xone-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/xone-001.ttl",
+      "sha256": "e875a51c91642bc9c006381e894157a65ae9ad09ae19610e86463f34aa18cc10"
+    },
+    {
+      "file": "node-closed-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/closed-001.ttl",
+      "sha256": "319e1cd5501d586b6c3fbbf746db9936d5c32ebc5aabf348798b3e62428055af"
+    },
+    {
+      "file": "node-minInclusive-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/minInclusive-001.ttl",
+      "sha256": "9801c96ad6e93f9ccc1b6d92d4b746d73d438e32c0579c8168fd7bbf824ecf7d"
+    },
+    {
+      "file": "node-maxExclusive-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/maxExclusive-001.ttl",
+      "sha256": "0b420c1347f932aca493f1bd8b6f8da585f5113771088a3260934a47261e6c74"
+    },
+    {
+      "file": "node-node-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/node-001.ttl",
+      "sha256": "9f166cf02f9ce5e183871fd55afa478ef567fd35436810105987e8749f2ea6b7"
+    },
+    {
+      "file": "node-languageIn-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/node/languageIn-001.ttl",
+      "sha256": "82dad02684ca20845e118528827650479d58e52685755602f81e9bfe5b847a54"
+    },
+    {
+      "file": "property-minCount-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/minCount-001.ttl",
+      "sha256": "39ddbe04c69100523bb2181d38a04e8ee78e16ed8adc8e22955a4e7fa84d8f11"
+    },
+    {
+      "file": "property-or-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/or-001.ttl",
+      "sha256": "e4265f6517738414496414e49466bf5fa01b8c8c53c724fec648a56dca84c4f0"
+    },
+    {
+      "file": "property-equals-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/equals-001.ttl",
+      "sha256": "b27ed862db942f64d8f7ec037f879fc31bee465eba5a2444c71423874854d138"
+    },
+    {
+      "file": "property-disjoint-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/disjoint-001.ttl",
+      "sha256": "8a8d6f8be12cd8e3ecb8cc8ffb68bb6a8e78b89127626783c7bf125d0c4ddb87"
+    },
+    {
+      "file": "property-lessThan-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/lessThan-001.ttl",
+      "sha256": "671d18300babd4972899876a313419caf77acbdf3037805ca2a8a9858c28aff6"
+    },
+    {
+      "file": "property-lessThanOrEquals-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/lessThanOrEquals-001.ttl",
+      "sha256": "9e8b8529ff2870a8478c8cdba4e2accd6cbe8bd5b4efcca1768114ff72d0443c"
+    },
+    {
+      "file": "property-uniqueLang-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/uniqueLang-001.ttl",
+      "sha256": "003d3ea97faf3de1e5ee5147db2041ed8b228d6fa0dc2287ea8ed8875a8d69a1"
+    },
+    {
+      "file": "property-qualifiedValueShape-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/qualifiedValueShape-001.ttl",
+      "sha256": "ab2a83bc5c6cd26a849b5e1a8bc400af2e7c6180e06917732152fde4386d8cc6"
+    },
+    {
+      "file": "property-qualifiedMinCountDisjoint-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/qualifiedMinCountDisjoint-001.ttl",
+      "sha256": "947f7ddc3eca53e0c49967dd49d62070a8136b33728289e91846600c2e774dbf"
+    },
+    {
+      "file": "property-datatype-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/datatype-001.ttl",
+      "sha256": "e8824e81d0e6bd7a45e48ec8e096aa625b96fb97f2648e42f4105da5511910f6"
+    },
+    {
+      "file": "property-nodeKind-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/nodeKind-001.ttl",
+      "sha256": "d6626f4e6f30c97fd2d72c86cb5836671d4b082b97ce84db057ccc4edb19fefe"
+    },
+    {
+      "file": "property-hasValue-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/hasValue-001.ttl",
+      "sha256": "4123f6e9a8258d79406493f01b3d30c45c91fd03274bc87dc555a53652f470aa"
+    },
+    {
+      "file": "property-in-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/in-001.ttl",
+      "sha256": "38a5db152d2f80acda1dbb4ee3788c201066739dc7c49e76b255a738ef67a8ed"
+    },
+    {
+      "file": "property-pattern-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/property/pattern-001.ttl",
+      "sha256": "3ecaebd227b7eb249ac0f71cffece5df77fa97fbb78c019987c1275518568a2c"
+    },
+    {
+      "file": "path-path-alternative-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/path/path-alternative-001.ttl",
+      "sha256": "ad241cbf524fc1f2b775359965bd597dd2b15334e3e501c4d72334b10ec3bfc5"
+    },
+    {
+      "file": "path-path-complex-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/path/path-complex-001.ttl",
+      "sha256": "01ae3db9d24837d2b74afbf874135eb17be9138abac6493fd05e1db8f04ba21a"
+    },
+    {
+      "file": "path-path-inverse-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/path/path-inverse-001.ttl",
+      "sha256": "a5ca2cfb8511dddae4f3bc6f573175d9d918d32076038f92db0fb966d8c4da2c"
+    },
+    {
+      "file": "path-path-oneOrMore-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/path/path-oneOrMore-001.ttl",
+      "sha256": "ce73c290467d21016332c944a99631c37e60da5c347b5374fb92c91b13c8940f"
+    },
+    {
+      "file": "path-path-sequence-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/path/path-sequence-001.ttl",
+      "sha256": "f8f6b3cd3f28b5ed9494b29daa3e256b9f9d2cb05f3163dc2882e57612e3ba75"
+    },
+    {
+      "file": "path-path-zeroOrMore-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/path/path-zeroOrMore-001.ttl",
+      "sha256": "dd18a68be41fbf48b1bd3ffb0582c9e6390589646f4412c82f2e1b57438fba85"
+    },
+    {
+      "file": "path-path-zeroOrOne-001.ttl",
+      "source": "https://raw.githubusercontent.com/w3c/data-shapes/2f64c74e220d7118a6fd8c12b8059225411cd75d/data-shapes-test-suite/tests/core/path/path-zeroOrOne-001.ttl",
+      "sha256": "9fd16fd3dcc094da100c5e3a91524f2f2a9bde382a7cfcc7b5c4cfa775e3f488"
+    }
+  ]
+}

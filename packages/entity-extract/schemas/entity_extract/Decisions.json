@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "Decision": {
+      "properties": {
+        "action": {
+          "enum": [
+            "retain",
+            "exclude"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "replacement_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "person",
+                "person-group",
+                "organization",
+                "publication",
+                "model",
+                "method",
+                "algorithm",
+                "concept",
+                "parameter",
+                "theorem",
+                "definition",
+                "automaton",
+                "category",
+                "functor",
+                "algebra-object",
+                "source-topic"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replacement Kind"
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "reason",
+        "replacement_kind"
+      ],
+      "title": "Decision",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/Decision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "decisions"
+  ],
+  "title": "Decisions",
+  "type": "object"
+}

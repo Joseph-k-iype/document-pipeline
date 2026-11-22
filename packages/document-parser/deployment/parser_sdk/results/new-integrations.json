@@ -1,0 +1,3275 @@
+{
+  "date": "2026-11-20",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "sandbox": "sandbox-exec (version 1) (allow default) (deny network*)",
+  "native_network_control": {
+    "operation": "libc.connect(1.1.1.1:443)",
+    "return": -1,
+    "errno": 1,
+    "denied_by_os": true
+  },
+  "tokenizer_import_guard": {
+    "blocked_modules": [
+      "nltk",
+      "sentencepiece",
+      "spacy",
+      "tiktoken",
+      "tokenizers",
+      "tokenmonster",
+      "transformers"
+    ],
+    "attempts": [],
+    "limitation": "Python imports only; native Rust code is not instrumented for tokenization."
+  },
+  "packages": {
+    "firecrawl-anydoc": "0.2.5",
+    "xlsxwriter": "3.3.3",
+    "reportlab": "5.1.0",
+    "lxml": "6.1.3",
+    "unstructured": "0.27.37",
+    "openpyxl": "3.1.5",
+    "python-pptx": "1.0.2",
+    "et_xmlfile": "2.0.0",
+    "pillow": "13.0.0",
+    "liteparse": "2.19.0",
+    "python-docx": "1.2.0",
+    "typing_extensions": "4.16.0",
+    "charset-normalizer": "3.5.2",
+    "marker-pdf": "2.2.0"
+  },
+  "records": [
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "multilingual.pdf",
+      "state": "returned",
+      "output": "## Multilingual Policy\n\nFrançais: conserver les données pendant sept ans.\n\nEspañol: conservar los documentos durante siete años.\n\n## Deutsch: Unterlagen sieben Jahre aufbewahren.\n",
+      "seconds": 0.0137,
+      "source_sha256": "0af7c71ed2ecc876dcf5d22c960c160c6dae55f0c2fd690772e94ce53db499a9",
+      "expected_text_check": {
+        "missing": []
+      }
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "multilingual.pdf",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 612.0,
+            "height": 792.0,
+            "text": "Multilingual Policy\n\nFrançais: conserver les données pendant sept ans.\n\nEspañol: conservar los documentos durante siete años.\n\nDeutsch: Unterlagen sieben Jahre aufbewahren.",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Multilingual Policy",
+                "x": 45.0,
+                "y": 43.89599609375,
+                "width": 142.97401428222656,
+                "height": 16.884033203125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Français: conserver les données pendant sept ans.",
+                "x": 45.0,
+                "y": 85.89599609375,
+                "width": 408.0058898925781,
+                "height": 16.884033203125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Español: conservar los documentos durante siete años.",
+                "x": 45.0,
+                "y": 127.89599609375,
+                "width": 442.9978942871094,
+                "height": 16.884033203125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Deutsch: Unterlagen sieben Jahre aufbewahren.",
+                "x": 45.0,
+                "y": 169.89599609375,
+                "width": 386.02789306640625,
+                "height": 16.884033203125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": {
+              "page_number": 1,
+              "text_length": 170,
+              "text_coverage": 0.04807070270180702,
+              "has_substantial_images": false,
+              "image_block_count": 0,
+              "image_coverage": 0.0,
+              "largest_image_coverage": 0.0,
+              "full_page_image": false,
+              "uncovered_vector_area": null,
+              "is_garbled": false,
+              "page_area": 484704.0,
+              "needs_ocr": true,
+              "reasons": [
+                "sparse-text"
+              ],
+              "layout": {
+                "column_count": 1,
+                "ruled_table_count": 0,
+                "ruled_table_coverage": 0.0,
+                "text_table_run_count": 0,
+                "figure_count": 0,
+                "figure_coverage": 0.0,
+                "is_complex": false,
+                "reasons": []
+              }
+            },
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Multilingual Policy Français: conserver les données pendant sept ans. Español: conservar los documentos durante siete años. Deutsch: Unterlagen sieben Jahre aufbewahren.",
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 45.0,
+                  "y": 43.89599609375,
+                  "width": 443.0,
+                  "height": 143.0
+                }
+              }
+            ],
+            "content_bounds": null
+          }
+        ],
+        "text": "Multilingual Policy\n\nFrançais: conserver les données pendant sept ans.\n\nEspañol: conservar los documentos durante siete años.\n\nDeutsch: Unterlagen sieben Jahre aufbewahren.",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "anonymous",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.8315,
+      "source_sha256": "0af7c71ed2ecc876dcf5d22c960c160c6dae55f0c2fd690772e94ce53db499a9",
+      "expected_text_check": {
+        "missing": []
+      }
+    },
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "native.pdf",
+      "state": "returned",
+      "output": "## Atlas Policy Notice\n\n## Providers retain records for seven years.\n\n## Report an incident within 24 hours.\n",
+      "seconds": 0.0014,
+      "source_sha256": "d96768b443d8701f9e554ab06ef5495a00641ad19cf37eb1d523547f18a6ddb3",
+      "expected_text_check": {
+        "missing": []
+      }
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "native.pdf",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 612.0,
+            "height": 792.0,
+            "text": "Atlas Policy Notice\n\nProviders retain records for seven years.\n\nReport an incident within 24 hours.",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Atlas Policy Notice",
+                "x": 45.0,
+                "y": 43.89599609375,
+                "width": 148.9320068359375,
+                "height": 16.884033203125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Providers retain records for seven years.",
+                "x": 45.0,
+                "y": 85.89599609375,
+                "width": 323.9459533691406,
+                "height": 16.884033203125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Report an incident within 24 hours.",
+                "x": 45.0,
+                "y": 127.89599609375,
+                "width": 276.9659423828125,
+                "height": 16.884033203125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": {
+              "page_number": 1,
+              "text_length": 95,
+              "text_coverage": 0.026119835674762726,
+              "has_substantial_images": false,
+              "image_block_count": 0,
+              "image_coverage": 0.0,
+              "largest_image_coverage": 0.0,
+              "full_page_image": false,
+              "uncovered_vector_area": null,
+              "is_garbled": false,
+              "page_area": 484704.0,
+              "needs_ocr": true,
+              "reasons": [
+                "sparse-text"
+              ],
+              "layout": {
+                "column_count": 1,
+                "ruled_table_count": 0,
+                "ruled_table_coverage": 0.0,
+                "text_table_run_count": 0,
+                "figure_count": 0,
+                "figure_coverage": 0.0,
+                "is_complex": false,
+                "reasons": []
+              }
+            },
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Atlas Policy Notice Providers retain records for seven years. Report an incident within 24 hours.",
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 45.0,
+                  "y": 43.89599609375,
+                  "width": 324.0,
+                  "height": 101.0
+                }
+              }
+            ],
+            "content_bounds": null
+          }
+        ],
+        "text": "Atlas Policy Notice\n\nProviders retain records for seven years.\n\nReport an incident within 24 hours.",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "anonymous",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.0029,
+      "source_sha256": "d96768b443d8701f9e554ab06ef5495a00641ad19cf37eb1d523547f18a6ddb3",
+      "expected_text_check": {
+        "missing": []
+      }
+    },
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "rotated.pdf",
+      "state": "returned",
+      "output": "## Atlas Policy Notice\n\n## Providers retain records for seven years.\n\n## Report an incident within 24 hours.\n",
+      "seconds": 0.0009,
+      "source_sha256": "b0327c2d40216b7a5ecfb7b55dfca84a7695473582eeaea8dbcfb9be183c80ad",
+      "expected_text_check": {
+        "missing": []
+      }
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "rotated.pdf",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 792.0,
+            "height": 612.0,
+            "text": "Report an incident within 24 hours.\n\nProviders retain records for seven years.\n\nAtlas Policy Notice",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Report an incident within 24 hours.",
+                "x": 647.219970703125,
+                "y": 45.0,
+                "width": 16.884033203125,
+                "height": 276.9659423828125,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 90.00000762939453,
+                "words": []
+              },
+              {
+                "text": "Providers retain records for seven years.",
+                "x": 689.219970703125,
+                "y": 45.0,
+                "width": 16.884033203125,
+                "height": 323.9459533691406,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 90.00000762939453,
+                "words": []
+              },
+              {
+                "text": "Atlas Policy Notice",
+                "x": 731.219970703125,
+                "y": 45.0,
+                "width": 16.884033203125,
+                "height": 148.9320068359375,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 90.00000762939453,
+                "words": []
+              }
+            ],
+            "complexity": {
+              "page_number": 1,
+              "text_length": 83,
+              "text_coverage": 0.024115920066833496,
+              "has_substantial_images": false,
+              "image_block_count": 0,
+              "image_coverage": 0.0,
+              "largest_image_coverage": 0.0,
+              "full_page_image": false,
+              "uncovered_vector_area": null,
+              "is_garbled": false,
+              "page_area": 484704.0,
+              "needs_ocr": true,
+              "reasons": [
+                "sparse-text"
+              ],
+              "layout": {
+                "column_count": 1,
+                "ruled_table_count": 0,
+                "ruled_table_coverage": 0.0,
+                "text_table_run_count": 0,
+                "figure_count": 0,
+                "figure_coverage": 0.0,
+                "is_complex": false,
+                "reasons": []
+              }
+            },
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Report an incident within 24 hours. Providers retain records for seven years. Atlas Policy Notice",
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 647.219970703125,
+                  "y": 45.0,
+                  "width": 100.884033203125,
+                  "height": 323.9459533691406
+                }
+              }
+            ],
+            "content_bounds": null
+          }
+        ],
+        "text": "Report an incident within 24 hours.\n\nProviders retain records for seven years.\n\nAtlas Policy Notice",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": null,
+        "producer": "pypdf",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.0034,
+      "source_sha256": "b0327c2d40216b7a5ecfb7b55dfca84a7695473582eeaea8dbcfb9be183c80ad",
+      "expected_text_check": {
+        "missing": []
+      }
+    },
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "scanned.pdf",
+      "state": "error",
+      "error_type": "NeedsOcrError",
+      "message": "page 1 of 1 needs OCR",
+      "details": {
+        "type": "NeedsOcrError",
+        "args": [
+          "page 1 of 1 needs OCR"
+        ],
+        "page_count": 1,
+        "pages": [
+          1
+        ]
+      },
+      "seconds": 0.0009,
+      "source_sha256": "e80e8336be4214c371e1fb97473a55981e49314b0c10ddcc715a1dc8214204eb"
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "scanned.pdf",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 612.0,
+            "height": 792.0,
+            "text": "",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [],
+            "complexity": {
+              "page_number": 1,
+              "text_length": 0,
+              "text_coverage": -0.0,
+              "has_substantial_images": false,
+              "image_block_count": 0,
+              "image_coverage": 0.0,
+              "largest_image_coverage": 0.0,
+              "full_page_image": true,
+              "uncovered_vector_area": null,
+              "is_garbled": false,
+              "page_area": 484704.0,
+              "needs_ocr": true,
+              "reasons": [
+                "scanned"
+              ],
+              "layout": {
+                "column_count": 1,
+                "ruled_table_count": 0,
+                "ruled_table_coverage": 0.0,
+                "text_table_run_count": 0,
+                "figure_count": 0,
+                "figure_coverage": 0.0,
+                "is_complex": false,
+                "reasons": []
+              }
+            },
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": [],
+            "content_bounds": null
+          }
+        ],
+        "text": "",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "anonymous",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.0013,
+      "source_sha256": "e80e8336be4214c371e1fb97473a55981e49314b0c10ddcc715a1dc8214204eb",
+      "expected_text_check": {
+        "missing": [
+          "Atlas Policy Notice",
+          "seven years",
+          "24 hours"
+        ]
+      }
+    },
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "table.pdf",
+      "state": "returned",
+      "output": "## Quarterly amounts\n\n|Company|Amount (USD)|\n|---|---|\n|Atlas|1,250.00|\n|Birch|2,500.00|\n",
+      "seconds": 0.0015,
+      "source_sha256": "17b30642f4762261ea15710b6cc2494347da3193326370fd85e3585c43bf6464",
+      "expected_text_check": {
+        "missing": []
+      },
+      "expected_cell_strings_present_in_output_text": {
+        "missing": [],
+        "limitation": "This string-presence check alone does not establish table-cell structure."
+      }
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "table.pdf",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 612.0,
+            "height": 792.0,
+            "text": "Quarterly amounts\n\n\n\n\n\n\n\nCompany     Amount (USD)\n\nAtlas       1,250.00\n\nBirch       2,500.00",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Quarterly amounts",
+                "x": 45.0,
+                "y": 43.87799072265625,
+                "width": 147.97799682617188,
+                "height": 16.90203857421875,
+                "font_name": "ArialMT",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Company",
+                "x": 51.0,
+                "y": 171.08001708984375,
+                "width": 64.18499755859375,
+                "height": 14.07000732421875,
+                "font_name": "ArialMT",
+                "font_size": 15.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Amount (USD)",
+                "x": 271.0,
+                "y": 171.08001708984375,
+                "width": 97.45498657226562,
+                "height": 14.07000732421875,
+                "font_name": "ArialMT",
+                "font_size": 15.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Atlas",
+                "x": 51.0,
+                "y": 211.08001708984375,
+                "width": 33.31500244140625,
+                "height": 14.07000732421875,
+                "font_name": "ArialMT",
+                "font_size": 15.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "1,250.00",
+                "x": 271.0,
+                "y": 211.08001708984375,
+                "width": 58.350006103515625,
+                "height": 14.07000732421875,
+                "font_name": "ArialMT",
+                "font_size": 15.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Birch",
+                "x": 51.0,
+                "y": 251.08001708984375,
+                "width": 34.154998779296875,
+                "height": 14.07000732421875,
+                "font_name": "ArialMT",
+                "font_size": 15.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "2,500.00",
+                "x": 271.0,
+                "y": 251.08001708984375,
+                "width": 58.350006103515625,
+                "height": 14.07000732421875,
+                "font_name": "ArialMT",
+                "font_size": 15.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": {
+              "page_number": 1,
+              "text_length": 62,
+              "text_coverage": 0.015198304317891598,
+              "has_substantial_images": false,
+              "image_block_count": 0,
+              "image_coverage": 0.0,
+              "largest_image_coverage": 0.0,
+              "full_page_image": false,
+              "uncovered_vector_area": null,
+              "is_garbled": false,
+              "page_area": 484704.0,
+              "needs_ocr": true,
+              "reasons": [
+                "sparse-text"
+              ],
+              "layout": {
+                "column_count": 1,
+                "ruled_table_count": 1,
+                "ruled_table_coverage": 0.0614766962826252,
+                "text_table_run_count": 0,
+                "figure_count": 1,
+                "figure_coverage": 0.10893246531486511,
+                "is_complex": true,
+                "reasons": [
+                  "table-likely"
+                ]
+              }
+            },
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": [
+              {
+                "kind": "heading",
+                "text": "Quarterly amounts",
+                "level": 1,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 45.0,
+                  "y": 43.87799072265625,
+                  "width": 148.0,
+                  "height": 17.0
+                }
+              },
+              {
+                "kind": "rule",
+                "text": null,
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 45.0,
+                  "y": 142.0,
+                  "width": 440.0,
+                  "height": 1.0
+                }
+              },
+              {
+                "kind": "table",
+                "text": null,
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": [
+                  [
+                    {
+                      "text": "Company",
+                      "bbox": {
+                        "x": 45.0,
+                        "y": 142.0,
+                        "width": 220.0,
+                        "height": 40.0
+                      }
+                    },
+                    {
+                      "text": "Amount (USD)",
+                      "bbox": {
+                        "x": 265.0,
+                        "y": 142.0,
+                        "width": 220.0,
+                        "height": 40.0
+                      }
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Atlas",
+                      "bbox": {
+                        "x": 45.0,
+                        "y": 182.0,
+                        "width": 220.0,
+                        "height": 40.0
+                      }
+                    },
+                    {
+                      "text": "1,250.00",
+                      "bbox": {
+                        "x": 265.0,
+                        "y": 182.0,
+                        "width": 220.0,
+                        "height": 40.0
+                      }
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Birch",
+                      "bbox": {
+                        "x": 45.0,
+                        "y": 222.0,
+                        "width": 220.0,
+                        "height": 40.0
+                      }
+                    },
+                    {
+                      "text": "2,500.00",
+                      "bbox": {
+                        "x": 265.0,
+                        "y": 222.0,
+                        "width": 220.0,
+                        "height": 40.0
+                      }
+                    }
+                  ]
+                ],
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 45.0,
+                  "y": 142.0,
+                  "width": 440.0,
+                  "height": 120.0
+                }
+              }
+            ],
+            "content_bounds": null
+          }
+        ],
+        "text": "Quarterly amounts\n\n\n\n\n\n\n\nCompany     Amount (USD)\n\nAtlas       1,250.00\n\nBirch       2,500.00",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "anonymous",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.0027,
+      "source_sha256": "17b30642f4762261ea15710b6cc2494347da3193326370fd85e3585c43bf6464",
+      "expected_text_check": {
+        "missing": []
+      },
+      "expected_cell_strings_present_in_output_text": {
+        "missing": [],
+        "limitation": "This string-presence check alone does not establish table-cell structure."
+      }
+    },
+    {
+      "engine": "anydoc_document",
+      "fixture": "native.pdf",
+      "state": "error",
+      "error_type": "UnsupportedError",
+      "message": "unsupported input: PDF converts directly to Markdown; use to_markdown or to_markdown_bytes",
+      "details": {
+        "type": "UnsupportedError",
+        "args": [
+          "unsupported input: PDF converts directly to Markdown; use to_markdown or to_markdown_bytes"
+        ]
+      },
+      "seconds": 0.0007,
+      "source_sha256": "d96768b443d8701f9e554ab06ef5495a00641ad19cf37eb1d523547f18a6ddb3"
+    },
+    {
+      "engine": "anydoc_document",
+      "fixture": "office.docx",
+      "state": "returned",
+      "output": {
+        "type": "Document",
+        "assets": [],
+        "blocks": [
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": null,
+            "content": [
+              {
+                "type": "Inline",
+                "alt": null,
+                "anchor": null,
+                "checked": null,
+                "content": null,
+                "kind": "text",
+                "note_id": null,
+                "source": null,
+                "style": {
+                  "type": "Style",
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "strike": false
+                },
+                "target": null,
+                "text": "Atlas Office Policy"
+              }
+            ],
+            "kind": "heading",
+            "lang": null,
+            "level": 1,
+            "list": null,
+            "table": null,
+            "text": null
+          },
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": null,
+            "content": [
+              {
+                "type": "Inline",
+                "alt": null,
+                "anchor": null,
+                "checked": null,
+                "content": null,
+                "kind": "text",
+                "note_id": null,
+                "source": null,
+                "style": {
+                  "type": "Style",
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "strike": false
+                },
+                "target": null,
+                "text": "Keep records for seven years. Unicode café Ω 😀."
+              }
+            ],
+            "kind": "paragraph",
+            "lang": null,
+            "level": null,
+            "list": null,
+            "table": null,
+            "text": null
+          },
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": null,
+            "content": null,
+            "kind": "table",
+            "lang": null,
+            "level": null,
+            "list": null,
+            "table": {
+              "type": "Table",
+              "grid": [
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Metric"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        },
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Amount"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 2,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": null,
+                    "kind": "covered",
+                    "origin_col": 0,
+                    "origin_row": 0
+                  }
+                ],
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Revenue"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "1,234.50"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  }
+                ],
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Cost"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "009.00"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  }
+                ]
+              ],
+              "header_rows": 0,
+              "kind": "data"
+            },
+            "text": null
+          }
+        ],
+        "notes": []
+      },
+      "seconds": 0.0102
+    },
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "office.docx",
+      "state": "returned",
+      "output": "# Atlas Office Policy\n\nKeep records for seven years. Unicode café Ω 😀.\n\n|  |  |\n| --- | --- |\n| Metric<br>Amount |  |\n| Revenue | 1,234.50 |\n| Cost | 009.00 |\n",
+      "seconds": 0.0065
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "office.docx",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 612.0,
+            "height": 792.0,
+            "text": "Atlas Office Policy\nKeep records for seven years. Unicode café Ω  .\nMetric\nAmount\nRevenue                                       1,234.50\nCost                                          009.00",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Atlas Office Policy",
+                "x": 90.0999984741211,
+                "y": 96.0,
+                "width": 103.92200469970703,
+                "height": 14.0,
+                "font_name": "Carlito-Bold",
+                "font_size": 14.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Keep records for seven years. Unicode café Ω",
+                "x": 90.0999984741211,
+                "y": 115.83697509765625,
+                "width": 211.2039794921875,
+                "height": 12.8480224609375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": ".",
+                "x": 315.0279846191406,
+                "y": 115.83697509765625,
+                "width": 2.2550048828125,
+                "height": 12.70501708984375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Metric",
+                "x": 95.43399810791016,
+                "y": 140.63702392578125,
+                "width": 30.557998657226562,
+                "height": 12.70501708984375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Amount",
+                "x": 95.5,
+                "y": 165.43701171875,
+                "width": 37.75199890136719,
+                "height": 12.70501708984375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Revenue",
+                "x": 95.5,
+                "y": 190.18701171875,
+                "width": 40.644989013671875,
+                "height": 12.70501708984375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "1,234.50",
+                "x": 311.5,
+                "y": 190.18701171875,
+                "width": 41.029998779296875,
+                "height": 12.70501708984375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Cost",
+                "x": 95.5,
+                "y": 214.93701171875,
+                "width": 20.449005126953125,
+                "height": 12.70501708984375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "009.00",
+                "x": 311.5,
+                "y": 214.93701171875,
+                "width": 32.680999755859375,
+                "height": 12.70501708984375,
+                "font_name": "Caladea-Regular",
+                "font_size": 11.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": null,
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": null,
+            "content_bounds": null
+          }
+        ],
+        "text": "Atlas Office Policy\nKeep records for seven years. Unicode café Ω  .\nMetric\nAmount\nRevenue                                       1,234.50\nCost                                          009.00",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "Writer",
+        "producer": "LibreOfficeDev 26.8.0.0.alpha0 (AARCH64)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 5.2414
+    },
+    {
+      "engine": "anydoc_document",
+      "fixture": "office.pptx",
+      "state": "returned",
+      "output": {
+        "type": "Document",
+        "assets": [],
+        "blocks": [
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": null,
+            "content": [
+              {
+                "type": "Inline",
+                "alt": null,
+                "anchor": null,
+                "checked": null,
+                "content": null,
+                "kind": "text",
+                "note_id": null,
+                "source": null,
+                "style": {
+                  "type": "Style",
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "strike": false
+                },
+                "target": null,
+                "text": "Atlas Slide One"
+              }
+            ],
+            "kind": "paragraph",
+            "lang": null,
+            "level": null,
+            "list": null,
+            "table": null,
+            "text": null
+          },
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": null,
+            "content": [
+              {
+                "type": "Inline",
+                "alt": null,
+                "anchor": null,
+                "checked": null,
+                "content": null,
+                "kind": "text",
+                "note_id": null,
+                "source": null,
+                "style": {
+                  "type": "Style",
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "strike": false
+                },
+                "target": null,
+                "text": "Keep records for seven years."
+              }
+            ],
+            "kind": "paragraph",
+            "lang": null,
+            "level": null,
+            "list": null,
+            "table": null,
+            "text": null
+          },
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": [
+              {
+                "type": "Block",
+                "anchor": null,
+                "blocks": null,
+                "content": [
+                  {
+                    "type": "Inline",
+                    "alt": null,
+                    "anchor": null,
+                    "checked": null,
+                    "content": null,
+                    "kind": "text",
+                    "note_id": null,
+                    "source": null,
+                    "style": {
+                      "type": "Style",
+                      "bold": false,
+                      "code": false,
+                      "italic": false,
+                      "strike": false
+                    },
+                    "target": null,
+                    "text": "PRIVATE PRESENTER NOTE"
+                  }
+                ],
+                "kind": "paragraph",
+                "lang": null,
+                "level": null,
+                "list": null,
+                "table": null,
+                "text": null
+              }
+            ],
+            "content": null,
+            "kind": "block_quote",
+            "lang": null,
+            "level": null,
+            "list": null,
+            "table": null,
+            "text": null
+          },
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": null,
+            "content": [
+              {
+                "type": "Inline",
+                "alt": null,
+                "anchor": null,
+                "checked": null,
+                "content": null,
+                "kind": "text",
+                "note_id": null,
+                "source": null,
+                "style": {
+                  "type": "Style",
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "strike": false
+                },
+                "target": null,
+                "text": "Atlas Slide Two"
+              }
+            ],
+            "kind": "paragraph",
+            "lang": null,
+            "level": null,
+            "list": null,
+            "table": null,
+            "text": null
+          }
+        ],
+        "notes": []
+      },
+      "seconds": 0.0028
+    },
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "office.pptx",
+      "state": "returned",
+      "output": "Atlas Slide One\n\nKeep records for seven years.\n\n> PRIVATE PRESENTER NOTE\n\nAtlas Slide Two\n",
+      "seconds": 0.0007
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "office.pptx",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 720.0,
+            "height": 540.0,
+            "text": "Atlas Slide One\nKeep records for seven years.",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Atlas Slide One",
+                "x": 79.05799865722656,
+                "y": 80.0150146484375,
+                "width": 109.04400634765625,
+                "height": 18.0,
+                "font_name": "Carlito",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Keep records for seven years.",
+                "x": 79.05799865722656,
+                "y": 101.614990234375,
+                "width": 213.15599060058594,
+                "height": 18.0,
+                "font_name": "Carlito",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": null,
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": null,
+            "content_bounds": null
+          },
+          {
+            "page_num": 2,
+            "width": 720.0,
+            "height": 540.0,
+            "text": "Atlas Slide Two",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Atlas Slide Two",
+                "x": 79.05799865722656,
+                "y": 80.0150146484375,
+                "width": 108.93598937988281,
+                "height": 18.0,
+                "font_name": "Carlito",
+                "font_size": 18.0,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": null,
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": null,
+            "content_bounds": null
+          }
+        ],
+        "text": "Atlas Slide One\nKeep records for seven years.\n\nAtlas Slide Two",
+        "total_pages": 2,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "Impress",
+        "producer": "LibreOfficeDev 26.8.0.0.alpha0 (AARCH64)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 1.4718
+    },
+    {
+      "engine": "anydoc_document",
+      "fixture": "office.xlsx",
+      "state": "returned",
+      "output": {
+        "type": "Document",
+        "assets": [],
+        "blocks": [
+          {
+            "type": "Block",
+            "anchor": null,
+            "blocks": null,
+            "content": null,
+            "kind": "table",
+            "lang": null,
+            "level": null,
+            "list": null,
+            "table": {
+              "type": "Table",
+              "grid": [
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Metric"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Amount"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  }
+                ],
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Revenue"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "1,234.50"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  }
+                ],
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Leading"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "009.00"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  }
+                ],
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Formula"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  }
+                ],
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "12.50%"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 1,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  }
+                ],
+                [
+                  {
+                    "type": "CellSlot",
+                    "cell": {
+                      "type": "Cell",
+                      "blocks": [
+                        {
+                          "type": "Block",
+                          "anchor": null,
+                          "blocks": null,
+                          "content": [
+                            {
+                              "type": "Inline",
+                              "alt": null,
+                              "anchor": null,
+                              "checked": null,
+                              "content": null,
+                              "kind": "text",
+                              "note_id": null,
+                              "source": null,
+                              "style": {
+                                "type": "Style",
+                                "bold": "<depth limit>",
+                                "code": "<depth limit>",
+                                "italic": "<depth limit>",
+                                "strike": "<depth limit>"
+                              },
+                              "target": null,
+                              "text": "Merged value"
+                            }
+                          ],
+                          "kind": "paragraph",
+                          "lang": null,
+                          "level": null,
+                          "list": null,
+                          "table": null,
+                          "text": null
+                        }
+                      ],
+                      "col_span": 2,
+                      "row_span": 1
+                    },
+                    "kind": "origin",
+                    "origin_col": null,
+                    "origin_row": null
+                  },
+                  {
+                    "type": "CellSlot",
+                    "cell": null,
+                    "kind": "covered",
+                    "origin_col": 0,
+                    "origin_row": 5
+                  }
+                ]
+              ],
+              "header_rows": 1,
+              "kind": "data"
+            },
+            "text": null
+          }
+        ],
+        "notes": []
+      },
+      "seconds": 0.0019
+    },
+    {
+      "engine": "anydoc_markdown",
+      "fixture": "office.xlsx",
+      "state": "returned",
+      "output": "| Metric | Amount |\n| --- | --- |\n| Revenue | 1,234.50 |\n| Leading | 009.00 |\n| Formula |  |\n|  | 12.50% |\n| Merged value |  |\n",
+      "seconds": 0.0003
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "office.xlsx",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 595.303955078125,
+            "height": 841.8897705078125,
+            "text": "Metric   Amount\nRevenue 1,234.50\nLeading  009.00\nFormula        3\n          12.50%\nMerged value",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Metric",
+                "x": 54.992000579833984,
+                "y": 74.94952392578125,
+                "width": 29.518634796142578,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Amount",
+                "x": 103.1240005493164,
+                "y": 74.94952392578125,
+                "width": 36.15044403076172,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Revenue 1,234.50",
+                "x": 54.992000579833984,
+                "y": 89.94451904296875,
+                "width": 87.03192138671875,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Leading",
+                "x": 54.992000579833984,
+                "y": 104.93951416015625,
+                "width": 34.58871078491211,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "009.00",
+                "x": 103.1240005493164,
+                "y": 104.93951416015625,
+                "width": 30.59644317626953,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Formula",
+                "x": 54.992000579833984,
+                "y": 119.935546875,
+                "width": 37.00827407836914,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "3",
+                "x": 143.66000366210938,
+                "y": 119.935546875,
+                "width": 5.5649871826171875,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "12.50%",
+                "x": 116.30599975585938,
+                "y": 134.9305419921875,
+                "width": 32.88401794433594,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Merged value",
+                "x": 54.992000579833984,
+                "y": 149.925537109375,
+                "width": 61.56680679321289,
+                "height": 10.99798583984375,
+                "font_name": "Carlito",
+                "font_size": 10.998000144958496,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": null,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": null,
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": null,
+            "content_bounds": null
+          }
+        ],
+        "text": "Metric   Amount\nRevenue 1,234.50\nLeading  009.00\nFormula        3\n          12.50%\nMerged value",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "Calc",
+        "producer": "LibreOfficeDev 26.8.0.0.alpha0 (AARCH64)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 1.4015
+    },
+    {
+      "engine": "anydoc_document",
+      "fixture": "image.png",
+      "state": "error",
+      "error_type": "UnsupportedError",
+      "message": "unsupported input: unrecognized file content: name the format explicitly",
+      "details": {
+        "type": "UnsupportedError",
+        "args": [
+          "unsupported input: unrecognized file content: name the format explicitly"
+        ]
+      },
+      "seconds": 0.0003
+    },
+    {
+      "engine": "liteparse_native",
+      "fixture": "image.png",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 336.0,
+            "height": 96.0,
+            "text": "",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [],
+            "complexity": null,
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": null,
+            "content_bounds": null
+          }
+        ],
+        "text": "",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": null,
+        "producer": null,
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.0039
+    },
+    {
+      "engine": "liteparse_ocr",
+      "fixture": "scanned.pdf",
+      "state": "error",
+      "error_type": "ParseError",
+      "message": "OCR failed: OCR failed for all 1 page(s): error sending request for url (https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata)",
+      "details": {
+        "type": "ParseError",
+        "args": [
+          "OCR failed: OCR failed for all 1 page(s): error sending request for url (https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata)"
+        ]
+      },
+      "seconds": 0.0474,
+      "source_sha256": "e80e8336be4214c371e1fb97473a55981e49314b0c10ddcc715a1dc8214204eb"
+    },
+    {
+      "engine": "liteparse_local_ocr",
+      "fixture": "scanned.pdf",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 612.0,
+            "height": 792.0,
+            "text": "Atlas Policy Notice\n\nProviders retain records for seven years.\n\nReport an incident within 24 hours.",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Atlas Policy Notice",
+                "x": 45.119998931884766,
+                "y": 44.15999984741211,
+                "width": 148.32000732421875,
+                "height": 16.31999969482422,
+                "font_name": "OCR",
+                "font_size": 12.960000038146973,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.9610000252723694,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Providers retain records for",
+                "x": 46.55999755859375,
+                "y": 85.91999816894531,
+                "width": 215.51998901367188,
+                "height": 13.44000244140625,
+                "font_name": "OCR",
+                "font_size": 13.4399995803833,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.9670000076293945,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "seven years.",
+                "x": 267.8399963378906,
+                "y": 89.27999877929688,
+                "width": 99.3599853515625,
+                "height": 13.44000244140625,
+                "font_name": "OCR",
+                "font_size": 10.079999923706055,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.9559999704360962,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "Report",
+                "x": 46.55999755859375,
+                "y": 128.16000366210938,
+                "width": 52.31999969482422,
+                "height": 16.799999237060547,
+                "font_name": "OCR",
+                "font_size": 16.799999237060547,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.9649999737739563,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "an",
+                "x": 104.63999938964844,
+                "y": 131.52000427246094,
+                "width": 18.239999771118164,
+                "height": 9.59999942779541,
+                "font_name": "OCR",
+                "font_size": 9.59999942779541,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.9589999914169312,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "incident within 24 hours.",
+                "x": 130.0800018310547,
+                "y": 128.16000366210938,
+                "width": 190.5599822998047,
+                "height": 12.960006713867188,
+                "font_name": "OCR",
+                "font_size": 12.960000038146973,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.9589999914169312,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": null,
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Atlas Policy Notice",
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 45.119998931884766,
+                  "y": 44.15999984741211,
+                  "width": 148.36000061035156,
+                  "height": 13.0
+                }
+              },
+              {
+                "kind": "paragraph",
+                "text": "Providers retain records for seven years.",
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 46.55999755859375,
+                  "y": 85.91999816894531,
+                  "width": 321.0799865722656,
+                  "height": 13.360000610351562
+                }
+              },
+              {
+                "kind": "paragraph",
+                "text": "Report an incident within 24 hours.",
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 46.55999755859375,
+                  "y": 128.16000366210938,
+                  "width": 274.55999755859375,
+                  "height": 17.0
+                }
+              }
+            ],
+            "content_bounds": null
+          }
+        ],
+        "text": "Atlas Policy Notice\n\nProviders retain records for seven years.\n\nReport an incident within 24 hours.",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": "anonymous",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.384,
+      "source_sha256": "e80e8336be4214c371e1fb97473a55981e49314b0c10ddcc715a1dc8214204eb",
+      "expected_text_check": {
+        "missing": []
+      }
+    },
+    {
+      "engine": "liteparse_local_ocr",
+      "fixture": "image.png",
+      "state": "returned",
+      "output": {
+        "pages": [
+          {
+            "page_num": 1,
+            "width": 336.0,
+            "height": 96.0,
+            "text": "Aas Image  years",
+            "markdown": "",
+            "page_label": null,
+            "text_items": [
+              {
+                "text": "Aas Image",
+                "x": 14.399999618530273,
+                "y": 29.760000228881836,
+                "width": 24.48000144958496,
+                "height": 4.80000114440918,
+                "font_name": "OCR",
+                "font_size": 3.8399999141693115,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.5410000085830688,
+                "rotation": 0.0,
+                "words": []
+              },
+              {
+                "text": "years",
+                "x": 68.63999938964844,
+                "y": 30.719999313354492,
+                "width": 11.519999504089355,
+                "height": 3.8399999141693115,
+                "font_name": "OCR",
+                "font_size": 3.8399999141693115,
+                "font_height": null,
+                "font_ascent": null,
+                "font_descent": null,
+                "font_weight": null,
+                "text_width": null,
+                "font_is_buggy": false,
+                "mcid": null,
+                "fill_color": null,
+                "stroke_color": null,
+                "char_codes": [],
+                "trailing_space_generated": false,
+                "confidence": 0.8899999856948853,
+                "rotation": 0.0,
+                "words": []
+              }
+            ],
+            "complexity": null,
+            "vector_graphics": null,
+            "annotations": null,
+            "form_fields": null,
+            "structure_tree": null,
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Aas Image years",
+                "level": null,
+                "bold": false,
+                "italic": false,
+                "ordered": null,
+                "marker": null,
+                "lines": null,
+                "lang": null,
+                "header": null,
+                "rows": null,
+                "id": null,
+                "format": null,
+                "bbox": {
+                  "x": 14.399999618530273,
+                  "y": 29.760000228881836,
+                  "width": 66.23999786376953,
+                  "height": 4.960000991821289
+                }
+              }
+            ],
+            "content_bounds": null
+          }
+        ],
+        "text": "Aas Image  years",
+        "total_pages": 1,
+        "images": [],
+        "screenshots": [],
+        "image_error_count": 0,
+        "page_errors": [],
+        "form_type": null,
+        "creator": null,
+        "producer": null,
+        "doc_meta": null,
+        "xfa_packets": null
+      },
+      "seconds": 0.101
+    },
+    {
+      "engine": "python_docx",
+      "fixture": "office.docx",
+      "state": "returned",
+      "output": {
+        "ordered_blocks": [
+          {
+            "type": "Paragraph",
+            "text": "Atlas Office Policy"
+          },
+          {
+            "type": "Paragraph",
+            "text": "Keep records for seven years. Unicode café Ω 😀."
+          },
+          {
+            "type": "Table",
+            "text": null
+          }
+        ],
+        "table_rows": [
+          [
+            "Metric\nAmount",
+            "Metric\nAmount"
+          ],
+          [
+            "Revenue",
+            "1,234.50"
+          ],
+          [
+            "Cost",
+            "009.00"
+          ]
+        ],
+        "merged_origin_grid_span": 2
+      }
+    },
+    {
+      "engine": "python_pptx",
+      "fixture": "office.pptx",
+      "state": "returned",
+      "output": {
+        "slides": [
+          {
+            "ordinal": 1,
+            "shape_texts": [
+              "Atlas Slide One\nKeep records for seven years."
+            ],
+            "notes": "PRIVATE PRESENTER NOTE"
+          },
+          {
+            "ordinal": 2,
+            "shape_texts": [
+              "Atlas Slide Two"
+            ],
+            "notes": null
+          }
+        ]
+      }
+    },
+    {
+      "engine": "openpyxl",
+      "fixture": "office.xlsx",
+      "state": "returned",
+      "output": {
+        "sheets": [
+          {
+            "name": "Ledger",
+            "state": "visible",
+            "rows": [
+              [
+                "Metric",
+                "Amount"
+              ],
+              [
+                "Revenue",
+                "1,234.50"
+              ],
+              [
+                "Leading",
+                "009.00"
+              ],
+              [
+                "Formula",
+                "=1+2"
+              ],
+              [
+                null,
+                0.125
+              ],
+              [
+                "Merged value",
+                null
+              ]
+            ],
+            "merged_ranges": [
+              "A6:B6"
+            ]
+          },
+          {
+            "name": "Hidden",
+            "state": "hidden",
+            "rows": [
+              [
+                "PRIVATE HIDDEN SHEET"
+              ]
+            ],
+            "merged_ranges": []
+          }
+        ],
+        "formula": "=1+2",
+        "cached_value": null,
+        "numeric_raw": 0.125,
+        "number_format": "0.00%"
+      }
+    }
+  ],
+  "tesseract_model": {
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eng.traineddata",
+    "bytes": 15400601,
+    "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+  },
+  "source_audit_attempts": [
+    {
+      "engine": "unstructured",
+      "version": "0.27.37",
+      "state": "blocked_missing_dependencies",
+      "error_type": "ModuleNotFoundError",
+      "message": "No module named 'requests'"
+    },
+    {
+      "engine": "marker-pdf",
+      "version": "2.2.0",
+      "state": "blocked_missing_dependencies",
+      "error_type": "ModuleNotFoundError",
+      "message": "No module named 'pydantic'"
+    }
+  ],
+  "synthetic_office_and_image_fixtures": [
+    {
+      "name": "image.png",
+      "sha256": "462839c8fcfeb2f3f8b8c8825acae12d8f128e99e698bc85841fe8d4bf6f179b",
+      "bytes": 2412
+    },
+    {
+      "name": "office.docx",
+      "sha256": "5603afde8bf4341d978ff22c8be79f2ac95ccb23afab1df4dbffa9f5f8ff0e79",
+      "bytes": 36863
+    },
+    {
+      "name": "office.pptx",
+      "sha256": "3962b18a4239880c49d48beda4dc4222a2a557896d6a417c5bbb2b9d467b85a9",
+      "bytes": 33820
+    },
+    {
+      "name": "office.xlsx",
+      "sha256": "a5165e8a01f8f5e2eb3205cf4d753107a7f2c60418e841ffac5971ecfec267b5",
+      "bytes": 5476
+    }
+  ],
+  "qualification_harness_sha256": "63530e425c9fd486b1f85867242ee8e146215eff52c25759e25bc6e770039231",
+  "office_converter": {
+    "command_path": "/Users/josephkiype/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/soffice",
+    "reported_version": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+    "role": "LiteParse non-PDF conversion; resulting geometry refers to converted PDF"
+  },
+  "qualification_limits": [
+    "Synthetic fixtures only; no representative corpus or concurrency/crash-recovery qualification.",
+    "Seatbelt deny network* enforces native and child-process egress denial for these runs; there is no complete network-attempt trace.",
+    "Python import traps are not universal proof against tokenization in native code.",
+    "Unstructured and Marker were installed without dependencies for source audit; runtime imports failed and no heavy models were downloaded."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "evidence_indices": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Evidence Indices",
+      "type": "array"
+    },
+    "field": {
+      "pattern": "^/(?:subject|object|literal|predicate|polarity|modality|conditions/\\d+|context/\\d+)$",
+      "title": "Field",
+      "type": "string"
+    }
+  },
+  "required": [
+    "field",
+    "evidence_indices"
+  ],
+  "title": "FieldSupport",
+  "type": "object"
+}

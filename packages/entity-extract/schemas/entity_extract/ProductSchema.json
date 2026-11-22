@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Local Turtle extensions. Bindings use canonical kind/predicate names.",
+  "properties": {
+    "class_bindings": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 35,
+      "title": "Class Bindings",
+      "type": "object"
+    },
+    "class_uris": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 35,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Class Uris"
+    },
+    "dependencies": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 64,
+      "title": "Dependencies",
+      "type": "object"
+    },
+    "ontology": {
+      "default": "",
+      "maxLength": 2000000,
+      "title": "Ontology",
+      "type": "string"
+    },
+    "predicate_bindings": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 26,
+      "title": "Predicate Bindings",
+      "type": "object"
+    },
+    "shapes": {
+      "default": "",
+      "maxLength": 2000000,
+      "title": "Shapes",
+      "type": "string"
+    }
+  },
+  "title": "ProductSchema",
+  "type": "object"
+}

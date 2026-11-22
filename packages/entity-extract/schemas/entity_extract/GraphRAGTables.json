@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "GraphRAGEntityRow": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "human_readable_id": {
+          "minimum": 0,
+          "title": "Human Readable Id",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text_unit_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Text Unit Ids",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "human_readable_id",
+        "title",
+        "type",
+        "description",
+        "text_unit_ids"
+      ],
+      "title": "GraphRAGEntityRow",
+      "type": "object"
+    },
+    "GraphRAGRelationshipRow": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "human_readable_id": {
+          "minimum": 0,
+          "title": "Human Readable Id",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "text_unit_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Text Unit Ids",
+          "type": "array"
+        },
+        "weight": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 1.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "human_readable_id",
+        "source",
+        "target",
+        "description",
+        "text_unit_ids"
+      ],
+      "title": "GraphRAGRelationshipRow",
+      "type": "object"
+    },
+    "GraphRAGTextUnitRow": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "entity_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Ids",
+          "type": "array"
+        },
+        "human_readable_id": {
+          "minimum": 0,
+          "title": "Human Readable Id",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "relationship_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Relationship Ids",
+          "type": "array"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "human_readable_id",
+        "text",
+        "document_id",
+        "entity_ids",
+        "relationship_ids"
+      ],
+      "title": "GraphRAGTextUnitRow",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/GraphRAGEntityRow"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "relationships": {
+      "items": {
+        "$ref": "#/$defs/GraphRAGRelationshipRow"
+      },
+      "title": "Relationships",
+      "type": "array"
+    },
+    "text_units": {
+      "items": {
+        "$ref": "#/$defs/GraphRAGTextUnitRow"
+      },
+      "title": "Text Units",
+      "type": "array"
+    }
+  },
+  "required": [
+    "entities",
+    "relationships",
+    "text_units"
+  ],
+  "title": "GraphRAGTables",
+  "type": "object"
+}

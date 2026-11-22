@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "canonical_id": {
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "canonical_kind": {
+      "enum": [
+        "entity",
+        "assertion"
+      ],
+      "title": "Canonical Kind",
+      "type": "string"
+    },
+    "role": {
+      "anyOf": [
+        {
+          "enum": [
+            "subject",
+            "object"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Role"
+    },
+    "table": {
+      "enum": [
+        "entities",
+        "relationships"
+      ],
+      "title": "Table",
+      "type": "string"
+    },
+    "table_id": {
+      "title": "Table Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "table",
+    "table_id",
+    "canonical_kind",
+    "canonical_id"
+  ],
+  "title": "CanonicalMapping",
+  "type": "object"
+}

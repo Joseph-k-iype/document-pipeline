@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "block_id": {
+      "title": "Block Id",
+      "type": "string"
+    },
+    "document_generation_id": {
+      "title": "Document Generation Id",
+      "type": "string"
+    },
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "end": {
+      "title": "End",
+      "type": "integer"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "source_version_id": {
+      "title": "Source Version Id",
+      "type": "string"
+    },
+    "start": {
+      "title": "Start",
+      "type": "integer"
+    },
+    "text_unit_id": {
+      "title": "Text Unit Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text_unit_id",
+    "document_id",
+    "document_generation_id",
+    "source_version_id",
+    "block_id",
+    "start",
+    "end",
+    "evidence_refs"
+  ],
+  "title": "EvidenceMapping",
+  "type": "object"
+}

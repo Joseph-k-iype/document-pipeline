@@ -14,7 +14,7 @@ from entity_extract.projections import GraphRAGExport, ProjectionClient
 projection_client = ProjectionClient(authorize=host_current_permission_check)
 projection = projection_client.project(result, context=current_context)
 
-# Consumer 1: the actual existing host candidate/evidence DTO.
+# Consumer 1: the candidate/evidence compatibility DTO.
 candidate = projection_client.to_candidate_set(projection, context=current_context)
 
 # Consumer 2: a typed GraphRAG BYOG table interchange.
@@ -72,8 +72,8 @@ index**. A host may convert these rows to Parquet using its own dataframe adapte
 Local/DRIFT retrieval additionally needs the framework's configured embeddings and
 workflows; community summaries and answers remain downstream.
 [GraphRAG local search](https://microsoft.github.io/graphrag/query/local_search/)
-Documentation verified 2026-11-21; no general framework/version compatibility is
-claimed.
+The SDK versions its structural interchange contract; no general framework/version
+compatibility is claimed.
 
 ## Permissions and bounded neighborhoods
 

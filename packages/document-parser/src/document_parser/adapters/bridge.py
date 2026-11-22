@@ -115,6 +115,10 @@ def reconcile_empty_pdf_pages(document, payload, options):
 
 
 class ParserBridge:
+    # Exposed for host preflight. The subprocess currently has no acknowledged
+    # relay for provider admission, shared deadlines and protected raw bodies.
+    supports_attempt_observer = False
+
     def __init__(
         self,
         engine_id,
@@ -162,6 +166,9 @@ class ParserBridge:
         )
 
     def parse(self, payload, source, options):
+        from ..workers import ensure_observer_support
+
+        ensure_observer_support(self)
         import httpx
 
         try:

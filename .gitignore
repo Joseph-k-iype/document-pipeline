@@ -1,6 +1,7 @@
 .venv/
 .DS_Store
 .tools/
+.superpowers/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -11,11 +12,8 @@ htmlcov/
 dist/
 build/
 *.egg-info/
-node_modules/
-workbench/dist/
-test-results/
-playwright-report/
-.knowledge_docs/
-.superpowers/
 .env*
 !.env.example
+.products/
+documents/
+test data/

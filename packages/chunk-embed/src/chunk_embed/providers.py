@@ -3,6 +3,8 @@
 import importlib
 from typing import Protocol
 
+from monitoring_audit.attempts import capture_http_response, capture_payload
+
 from .errors import CapabilityUnavailableError, ProviderError
 
 
@@ -92,6 +94,19 @@ class HTTPProvider:
             ) from None
         if not isinstance(value, dict):
             raise ProviderError("Embedding service returned invalid response", stage="provider")
+        if self.config.provider == "openrouter" and isinstance(value.get("usage"), dict):
+            # OpenRouter includes billing flags and structured details alongside
+            # numeric measurements. The protected HTTP capture retains them;
+            # the typed SDK usage mapping contains measurements only.
+            metadata = {
+                "is_byok",
+                "cost_details",
+                "prompt_tokens_details",
+                "completion_tokens_details",
+            }
+            value["usage"] = {
+                key: item for key, item in value["usage"].items() if key not in metadata
+            }
         value["_sdk_http"] = {
             "request_bytes": len(response.request.content),
             "response_bytes": len(response.content),
@@ -124,13 +139,15 @@ class HTTPProvider:
             async with self._httpx.AsyncClient(
                 transport=self.async_transport, follow_redirects=False
             ) as client:
-                response = await client.request(
+                request = client.build_request(
                     "GET" if discovery else "POST",
                     self._url(discovery),
                     headers=self._headers(),
                     timeout=timeout,
                     **({} if discovery else {"json": self._body(texts, purpose)}),
                 )
+                await capture_payload("request.http", request.content)
+                response = await capture_http_response(await client.send(request, stream=True))
             return self._parse(response)
         except self._httpx.TransportError:
             error = ProviderError(

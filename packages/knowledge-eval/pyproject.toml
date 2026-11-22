@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knowledge-eval"
+version = "0.1.0"
+description = "Extensible evidence-grounded knowledge evaluation with inspectable provenance"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3", "monitoring-audit>=0.1.0,<0.2"]
+
+[project.optional-dependencies]
+http = ["httpx>=0.28,<1"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "build>=1,<2", "httpx>=0.28,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowledge_eval"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "knowledge_eval/schemas"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests", "../monitoring-audit/src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--import-mode=importlib"

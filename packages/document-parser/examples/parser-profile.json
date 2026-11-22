@@ -1,0 +1,11 @@
+{
+  "strategy": "auto",
+  "allow_partial": false,
+  "required_precision": "document",
+  "deadline_seconds": 300,
+  "max_source_bytes": 209715200,
+  "max_pages": 2000,
+  "concurrency": 2,
+  "profiles": [],
+  "engine_priority": ["native_text", "native_html", "native_office", "pypdf", "liteparse_native", "pymupdf", "anydoc_native", "liteparse_tesseract", "docling", "mineru", "unstructured", "marker"]
+}

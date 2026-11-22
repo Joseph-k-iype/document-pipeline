@@ -21,8 +21,7 @@ def store(request):
         value.initialize()
         return value
     from entity_extract.ledger import LedgerMetadataStore
-
-    from knowledge_docs.runtime.ledger import Ledger
+    from host_ledger import HostLedger as Ledger
 
     return LedgerMetadataStore(
         Ledger(postgres_test_url("metadata-conformance")),

@@ -808,6 +808,9 @@ def validate_grounding(result):
             raise ValidationFailure("Graph assertion has missing support or endpoint")
         for v in spans:
             span(v)
+        from .structured.validation import validate_structured_claim
+
+        validate_structured_claim(a, spans, entities, result.document)
         joined = " ".join(v.quote for v in spans)
         if a.literal is not None and a.literal not in joined:
             raise ValidationFailure("Literal is absent from original evidence")
@@ -874,3 +877,7 @@ def validate_grounding(result):
     )
     if result.id != expected_result:
         raise ValidationFailure("Extraction identity differs from candidate contents")
+    if result.resolved_config.get("strategy") == "structured":
+        from .structured.views import check_report
+
+        check_report(result)

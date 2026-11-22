@@ -1,0 +1,48 @@
+{
+  "workflow": {
+    "id": "document-knowledge",
+    "steps": [
+      {
+        "id": "parse",
+        "plugin": "parse",
+        "inputs": {
+          "source": "$source"
+        },
+        "outputs": {
+          "result": "parsed"
+        }
+      },
+      {
+        "id": "chunk",
+        "plugin": "chunk",
+        "inputs": {
+          "parsed": "parse.result"
+        },
+        "outputs": {
+          "result": "chunked"
+        }
+      },
+      {
+        "id": "evaluate",
+        "plugin": "evaluate",
+        "inputs": {
+          "chunked": "chunk.result"
+        },
+        "outputs": {
+          "evaluation": "evaluation"
+        }
+      }
+    ]
+  },
+  "product": {
+    "id": "offline"
+  },
+  "capture": {
+    "mode": "full"
+  },
+  "budget": {
+    "max_recipes": 3,
+    "concurrency": 2,
+    "max_remediation_waves": 1
+  }
+}

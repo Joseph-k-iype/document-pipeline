@@ -40,12 +40,12 @@ payloads are never rewritten. Filtered `query` uses bounded limit/offset pages;
 `lineage(subject_id, max_depth=..., max_nodes=...)` reports truncation and unresolved
 references rather than claiming a complete corpus traversal.
 
-For an already initialized runtime ledger, use `LedgerMetadataStore` from
+For an already initialized host ledger, use `LedgerMetadataStore` from
 `entity_extract.ledger` and `LedgerCheckpointStore` from
 `entity_extract.checkpoints`. Both take the existing ledger, `tenant_id`, `actor`,
 current `authorize` callback and optional captured `claim`. They use the ledger's
 acceptance/CAS and fencing authority; they do not create a second approval store.
-The runtime SDK path wires these adapters itself. Retain current permission and
+The host supplies these adapters explicitly. Retain current permission and
 claim checks on protected reads as well as acceptance. Do not share a mutable
 thread-local request session as a storage callback.
 

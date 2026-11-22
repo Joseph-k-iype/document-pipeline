@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "human_readable_id": {
+      "minimum": 0,
+      "title": "Human Readable Id",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "text_unit_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Text Unit Ids",
+      "type": "array"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "type": {
+      "title": "Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "human_readable_id",
+    "title",
+    "type",
+    "description",
+    "text_unit_ids"
+  ],
+  "title": "GraphRAGEntityRow",
+  "type": "object"
+}

@@ -1,0 +1,225 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "RejectedCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_history": {
+          "default": [],
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "type": "object"
+          },
+          "title": "Candidate History",
+          "type": "array"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "original": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Original",
+          "type": "object"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "reason"
+      ],
+      "title": "RejectedCandidate",
+      "type": "object"
+    },
+    "SemanticDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_history": {
+          "default": [],
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "type": "object"
+          },
+          "title": "Candidate History",
+          "type": "array"
+        },
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "native_table",
+            "model_assessed",
+            "source_rule"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "repair_rounds": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Repair Rounds",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "needs_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "status",
+        "method",
+        "reason"
+      ],
+      "title": "SemanticDecision",
+      "type": "object"
+    },
+    "TableCellAccounting": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Id"
+        },
+        "column": {
+          "minimum": 0,
+          "title": "Column",
+          "type": "integer"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "row": {
+          "minimum": 1,
+          "title": "Row",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "needs_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "table_id": {
+          "title": "Table Id",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "table_id",
+        "row",
+        "column",
+        "value",
+        "status"
+      ],
+      "title": "TableCellAccounting",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "coverage": {
+      "default": [],
+      "items": {
+        "additionalProperties": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "type": "object"
+      },
+      "title": "Coverage",
+      "type": "array"
+    },
+    "decisions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SemanticDecision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "rejected": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RejectedCandidate"
+      },
+      "title": "Rejected",
+      "type": "array"
+    },
+    "revision": {
+      "const": "structured-v1",
+      "default": "structured-v1",
+      "title": "Revision",
+      "type": "string"
+    },
+    "source_issues": {
+      "default": [],
+      "items": {
+        "additionalProperties": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "type": "object"
+      },
+      "title": "Source Issues",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "needs_review",
+        "passed_with_source_conflicts"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "table_cells": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TableCellAccounting"
+      },
+      "title": "Table Cells",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "SemanticReport",
+  "type": "object"
+}

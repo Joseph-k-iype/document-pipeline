@@ -9,6 +9,7 @@ from pydantic import Field, model_serializer, model_validator
 
 from .metadata import MetadataBundle
 from .semantic import AssertionQualifiers, AssertionRecord, AssertionValidity, EntityRecord
+from .structured.contracts import SemanticReport
 
 
 class EvidenceSpan(Contract):
@@ -115,12 +116,15 @@ class ExtractionResult(Contract):
     metadata: MetadataBundle
     resolved_config: dict
     model: str
+    semantic_report: SemanticReport | None = None
 
     @model_serializer(mode="wrap")
     def legacy_shape(self, handler):
         result = handler(self)
         if self.computation_fingerprint is None:
             result.pop("computation_fingerprint", None)
+        if self.semantic_report is None:
+            result.pop("semantic_report", None)
         return result
 
     def as_candidate_set(self):

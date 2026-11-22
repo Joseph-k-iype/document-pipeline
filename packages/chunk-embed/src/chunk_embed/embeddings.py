@@ -24,6 +24,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Literal
 from urllib.parse import urlsplit
 
+from monitoring_audit.attempts import bound_timeout, capture_payload, provider_attempt
 from monitoring_audit.monitor import context_callable, current_operation, get_monitor, instrument
 
 from .cache import CacheEntry, cache_key
@@ -746,16 +747,36 @@ class EmbeddingClient:
                         "provider": self.config.provider,
                     },
                 ):
-                    async with asyncio.timeout(self._remaining(deadline)):
-                        result = (
-                            await self.provider.adiscover(timeout=self._remaining(deadline))
-                            if discovery
-                            else await self.provider.aembed(
-                                [i.text for i in inputs],
-                                purpose=purpose,
-                                timeout=self._remaining(deadline),
-                            )
+                    async with provider_attempt(
+                        {
+                            "provider": self.config.provider,
+                            "model": self._model,
+                            "remote": True,
+                            "stage": "model_discovery" if discovery else "embedding",
+                            "attempt": attempt,
+                            "run_id": session.context.run_id,
+                            "operation_id": session.context.operation_id,
+                            "sdk_call_id": call.id,
+                        }
+                    ):
+                        await capture_payload(
+                            "request.normalized",
+                            {
+                                "texts": [i.text for i in inputs],
+                                "purpose": purpose,
+                                "discovery": discovery,
+                            },
                         )
+                        timeout = bound_timeout(self._remaining(deadline))
+                        async with asyncio.timeout(timeout):
+                            result = (
+                                await self.provider.adiscover(timeout=timeout)
+                                if discovery
+                                else await self.provider.aembed(
+                                    [i.text for i in inputs], purpose=purpose, timeout=timeout
+                                )
+                            )
+                        await capture_payload("response.normalized", result)
             except ProviderError as exc:
                 issue = self._receipt(
                     session, call, exc.details.get("remote_outcome", "failed"), error=exc

@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from typing import Protocol
 from urllib.parse import urlsplit
 
+from monitoring_audit.attempts import capture_http_response, capture_payload
+
 from .errors import AdapterError, ValidationFailure
 
 
@@ -136,13 +138,18 @@ class HTTPCompletionProvider:
             transport=self.transport, follow_redirects=False, timeout=None
         ) as client:
             try:
-                response = await client.post(
+                request = client.build_request(
+                    "POST",
                     str(self.base_url).rstrip("/") + "/chat/completions",
                     json=body,
                     headers={"Authorization": "Bearer " + key},
                 )
+                await capture_payload("request.http", request.content)
+                response = await capture_http_response(await client.send(request, stream=True))
             except httpx.TransportError as exc:
-                error = AdapterError("Provider transport failed")
+                error = AdapterError(
+                    "Provider transport failed", details={"remote_outcome": "unknown"}
+                )
                 error.retryable = True
                 raise error from exc
         if response.status_code >= 400:
@@ -153,10 +160,19 @@ class HTTPCompletionProvider:
             value = response.json()
             if value["choices"][0].get("finish_reason") not in ("stop", None):
                 raise ValueError("Incomplete response")
+            usage = value.get("usage") or {}
+            if self.provider == "openrouter" and isinstance(usage, dict):
+                metadata = {
+                    "is_byok",
+                    "cost_details",
+                    "prompt_tokens_details",
+                    "completion_tokens_details",
+                }
+                usage = {key: item for key, item in usage.items() if key not in metadata}
             return Completion(
                 json_loads(value["choices"][0]["message"]["content"]),
                 value["model"],
-                value.get("usage") or {},
+                usage,
                 value.get("id"),
                 len(response.content),
             )
